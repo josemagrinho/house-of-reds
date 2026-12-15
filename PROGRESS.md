@@ -16,8 +16,8 @@ This file is the single source of truth for project status. It lives in the repo
 |---|---|---|---|---|---|
 | M0 | Foundations: scaffold, CI, empty site on Pages | none | 🟩 Done | `main` | Scaffold, placeholder shell, CI & Pages deploy live |
 | M1 | Data: schemas, import, parity tests | M0 | 🟩 Done | `main` | Zod schemas, validator, Season 4 data & parity tests |
-| M2 | Stats engine | M1 | ⬜ Not started | | Ready to start |
-| M3 | Public site | M2 | ⬜ Not started | | |
+| M2 | Stats engine | M1 | 🟩 Done | `main` | Pure `src/domain` rules + stats engine, CLI, unit & parity tests |
+| M3 | Public site | M2 | ⬜ Not started | | Ready to start |
 | M4 | Admin shell: PAT login, commit engine | M0, M1 schemas | ⬜ Not started | | Can run in parallel with M2/M3 |
 | M5 | Admin round workflow | M2, M4 | ⬜ Not started | | |
 | M6 | Cutover: round 20 in the new system | M3, M5 | ⬜ Not started | | |
@@ -63,6 +63,28 @@ How to verify: <exact commands or URLs>
 Known issues / follow-ups: <bullets>
 Next session needs to know: <anything non-obvious>
 ```
+
+### M2 — Stats engine — 2026-12-15
+Status: Done
+Branch or PR: `main`
+What was built:
+- Implemented pure derived-value rules in `src/domain/rules.ts` (`roundCents`, `calcWinRate`, `calcTipLossFine`, `calcMultipleOutcome` with booster override and `push`/`no_bet` handling, `calcPlayerMoney`, `calcMoneySummary` with separate + combined debt and group bank).
+- Implemented pure master-data indexer and display helper in `src/domain/loader.ts` (`indexMasterData`, `getSeasonDataset`, `formatTipLabel`).
+- Implemented all `plan.md` §7.1–§7.3 stats in `src/domain/stats.ts` (`computeGlobalStats`, `computeLeaderboard`, `computeClubBreakdown`, `computeMarketBreakdown`, `computeCompetitionBreakdown`, `computeOddsRangeBreakdown`, `computeRoundBreakdown`, `computePlayerStats`), exported via `src/domain/index.ts`. Zero React/DOM/Node dependencies.
+- Added `scripts/stats.ts` (`pnpm stats`, `--player <slug>`, `--round <n>`, `--club <slug>`, `--season <id>`) for spot-checking Season 4 numbers from the terminal.
+- Added hand-made fixture unit tests in `tests/domain.test.ts` covering every §6.6 rule and §7.1–§7.3 stat, and updated `tests/parity.test.ts` so all Season 4 parity checks run directly through `src/domain`.
+Decisions made (and why): none (followed D-1 through D-11).
+Deviations from plan.md: none.
+Tests: `pnpm test` passes all 41 tests (7 in `tests/domain.test.ts`, 8 in `tests/parity.test.ts`, 9 in `tests/schema.test.ts`, 17 in `tests/routes.test.tsx`). `pnpm typecheck`, `pnpm lint`, `pnpm format:check`, `pnpm validate`, `pnpm stats --player jose-magrinho`, and `pnpm build` all pass.
+How to verify:
+- Local: `pnpm typecheck && pnpm lint && pnpm format:check && pnpm validate && pnpm test && pnpm build`
+- CLI spot-checks: `pnpm stats`, `pnpm stats --player jose-magrinho`, `pnpm stats --round 1`, `pnpm stats --club sporting-cp`
+Known issues / follow-ups:
+- `scripts/build-data.ts` and `src/data/` runtime fetchers are next in **M3 — Public site**.
+- §7.4 extras (form, streaks, cumulative bankroll/win-rate curves, implied win rate, player × club matrix) are intentionally deferred per M2 scope.
+Next session needs to know:
+- Ready to start **M3 — Public site** (`scripts/build-data.ts`, `src/data/`, public pages in `plan.md` §9) or **M4 — Admin shell** in parallel.
+- All stats and money calculations are pure functions in `src/domain` and accept `Dataset` / `SeasonDataset` directly.
 
 ### M1 — Data — 2026-12-15
 Status: Done

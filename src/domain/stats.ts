@@ -1,0 +1,671 @@
+import { isActiveTip, type ActiveTip, type Dataset, type SeasonDataset } from '../../schema';
+import { getSeasonDataset, indexMasterData } from './loader';
+import {
+  calcMoneySummary,
+  calcMultipleOutcome,
+  calcTipLossFine,
+  calcWinRate,
+  roundCents,
+  type MultipleOutcome,
+  type PlayerMoney,
+} from './rules';
+
+export interface GlobalStats {
+  seasonId: string;
+  roundsCount: number;
+  settledRoundsCount: number;
+  /** All tip slots across rounds, including pushes and no_bet (Decision D-3: 266 in S4). */
+  totalTips: number;
+  /** Active bets placed, excluding no_bet (Decision D-3: 264 in S4). */
+  realBets: number;
+  greens: number;
+  reds: number;
+  pushes: number;
+  noBets: number;
+  pending: number;
+  /** greens / (greens + reds) (Decision D-2). */
+  winRate: number | null;
+  totalStaked: number;
+  totalReturns: number;
+  profit: number;
+  multiplesWon: number;
+  multiplesLost: number;
+  multiplesPending: number;
+  totalLossFines: number;
+  /** Paid loss fines (matches sheet's Group bank, §6.6). */
+  groupBank: number;
+  lateFinesCount: number;
+  totalLateFines: number;
+  paidLateFinesCount: number;
+  paidLateFines: number;
+  /** Group bank + paid late fines (§6.6). */
+  combinedBank: number;
+}
+
+export function computeGlobalStats(seasonDataset: SeasonDataset): GlobalStats {
+  const { season, rounds } = seasonDataset;
+  const { rules } = season;
+
+  let totalTips = 0;
+  let realBets = 0;
+  let greens = 0;
+  let reds = 0;
+  let pushes = 0;
+  let noBets = 0;
+  let pending = 0;
+
+  let totalStaked = 0;
+  let totalReturns = 0;
+  let multiplesWon = 0;
+  let multiplesLost = 0;
+  let multiplesPending = 0;
+
+  for (const round of rounds) {
+    for (const tip of round.tips) {
+      totalTips += 1;
+      if (!isActiveTip(tip)) {
+        noBets += 1;
+        continue;
+      }
+      realBets += 1;
+      if (tip.status === 'won') greens += 1;
+      else if (tip.status === 'lost') reds += 1;
+      else if (tip.status === 'push') pushes += 1;
+      else pending += 1;
+    }
+
+    for (const letter of ['A', 'B'] as const) {
+      const outcome = calcMultipleOutcome(round, letter, rules);
+      totalStaked = roundCents(totalStaked + outcome.stake);
+      totalReturns = roundCents(totalReturns + outcome.returnAmount);
+      if (outcome.status === 'won') multiplesWon += 1;
+      else if (outcome.status === 'lost') multiplesLost += 1;
+      else if (outcome.status === 'pending') multiplesPending += 1;
+    }
+  }
+
+  const money = calcMoneySummary(seasonDataset);
+
+  return {
+    seasonId: season.id,
+    roundsCount: rounds.length,
+    settledRoundsCount: rounds.filter((r) => r.status === 'settled').length,
+    totalTips,
+    realBets,
+    greens,
+    reds,
+    pushes,
+    noBets,
+    pending,
+    winRate: calcWinRate(greens, reds),
+    totalStaked,
+    totalReturns,
+    profit: roundCents(totalReturns - totalStaked),
+    multiplesWon,
+    multiplesLost,
+    multiplesPending,
+    totalLossFines: money.totalLossFinesOwed,
+    groupBank: money.groupBank,
+    lateFinesCount: money.totalLateFinesCount,
+    totalLateFines: money.totalLateFinesOwed,
+    paidLateFinesCount: money.paidLateFinesCount,
+    paidLateFines: money.paidLateFines,
+    combinedBank: money.combinedBank,
+  };
+}
+
+export interface LeaderboardRow {
+  playerId: string;
+  playerName: string;
+  playerSlug: string;
+  tips: number;
+  bets: number;
+  won: number;
+  lost: number;
+  push: number;
+  noBet: number;
+  pending: number;
+  winRate: number | null;
+  avgOdds: number | null;
+  avgWonOdds: number | null;
+  /** Product of odds across all won tips (null if 0 wins). */
+  wonOddsMultiplier: number | null;
+  finesPaid: number;
+  pendingDebt: number;
+  lateFinesCount: number;
+  lateFinesAmount: number;
+  unpaidLateFines: number;
+  combinedTotalOwed: number;
+}
+
+/**
+ * Classification / leaderboard (§7.2).
+ * Default sort: greens (won) desc, then winRate desc, then bets desc, then playerName asc.
+ */
+export function computeLeaderboard(dataset: Dataset, seasonId: string): LeaderboardRow[] {
+  const master = indexMasterData(dataset);
+  const seasonDataset = getSeasonDataset(dataset, seasonId);
+  const moneySummary = calcMoneySummary(seasonDataset);
+  const moneyByPlayer = new Map(moneySummary.players.map((m) => [m.playerId, m]));
+
+  const rows: LeaderboardRow[] = seasonDataset.season.players.map((playerId) => {
+    const player = master.playersById.get(playerId);
+    const money = moneyByPlayer.get(playerId);
+
+    let tips = 0;
+    let bets = 0;
+    let won = 0;
+    let lost = 0;
+    let push = 0;
+    let noBet = 0;
+    let pending = 0;
+    let oddsSum = 0;
+    let wonOddsSum = 0;
+    let wonOddsProduct = 1;
+
+    for (const round of seasonDataset.rounds) {
+      for (const tip of round.tips) {
+        if (tip.player !== playerId) continue;
+        tips += 1;
+        if (!isActiveTip(tip)) {
+          noBet += 1;
+          continue;
+        }
+        bets += 1;
+        oddsSum += tip.odds;
+        if (tip.status === 'won') {
+          won += 1;
+          wonOddsSum += tip.odds;
+          wonOddsProduct *= tip.odds;
+        } else if (tip.status === 'lost') {
+          lost += 1;
+        } else if (tip.status === 'push') {
+          push += 1;
+        } else {
+          pending += 1;
+        }
+      }
+    }
+
+    return {
+      playerId,
+      playerName: player?.name ?? playerId,
+      playerSlug: player?.slug ?? playerId,
+      tips,
+      bets,
+      won,
+      lost,
+      push,
+      noBet,
+      pending,
+      winRate: calcWinRate(won, lost),
+      avgOdds: bets > 0 ? oddsSum / bets : null,
+      avgWonOdds: won > 0 ? wonOddsSum / won : null,
+      wonOddsMultiplier: won > 0 ? wonOddsProduct : null,
+      finesPaid: money?.lossFinesPaid ?? 0,
+      pendingDebt: money?.pendingDebt ?? 0,
+      lateFinesCount: money?.lateFinesCount ?? 0,
+      lateFinesAmount: money?.lateFinesOwed ?? 0,
+      unpaidLateFines: money?.unpaidLateFines ?? 0,
+      combinedTotalOwed: money?.combinedTotalOwed ?? 0,
+    };
+  });
+
+  rows.sort((a, b) => {
+    if (b.won !== a.won) return b.won - a.won;
+    const wrA = a.winRate ?? -1;
+    const wrB = b.winRate ?? -1;
+    if (wrB !== wrA) return wrB - wrA;
+    if (b.bets !== a.bets) return b.bets - a.bets;
+    return a.playerName.localeCompare(b.playerName, 'pt');
+  });
+
+  return rows;
+}
+
+function collectActiveTips(seasonDataset: SeasonDataset, playerId?: string): ActiveTip[] {
+  const result: ActiveTip[] = [];
+  for (const round of seasonDataset.rounds) {
+    for (const tip of round.tips) {
+      if (!isActiveTip(tip)) continue;
+      if (playerId !== undefined && tip.player !== playerId) continue;
+      result.push(tip);
+    }
+  }
+  return result;
+}
+
+export interface ClubBreakdownRow {
+  teamId: string;
+  teamName: string;
+  bets: number;
+  home: number;
+  away: number;
+  greens: number;
+  reds: number;
+  pushes: number;
+  winRate: number | null;
+  avgOdds: number;
+  minOdds: number;
+  maxOdds: number;
+  bestWonOdd: number | null;
+}
+
+/**
+ * Club breakdown (§7.3): counts every active tip whose match involves that club (home or away).
+ */
+export function computeClubBreakdown(
+  dataset: Dataset,
+  seasonId: string,
+  playerId?: string,
+): ClubBreakdownRow[] {
+  const master = indexMasterData(dataset);
+  const seasonDataset = getSeasonDataset(dataset, seasonId);
+  const activeTips = collectActiveTips(seasonDataset, playerId);
+
+  const acc = new Map<
+    string,
+    {
+      bets: number;
+      home: number;
+      away: number;
+      greens: number;
+      reds: number;
+      pushes: number;
+      oddsSum: number;
+      minOdds: number;
+      maxOdds: number;
+      bestWonOdd: number | null;
+    }
+  >();
+
+  function record(teamId: string, side: 'home' | 'away', tip: ActiveTip): void {
+    let entry = acc.get(teamId);
+    if (!entry) {
+      entry = {
+        bets: 0,
+        home: 0,
+        away: 0,
+        greens: 0,
+        reds: 0,
+        pushes: 0,
+        oddsSum: 0,
+        minOdds: tip.odds,
+        maxOdds: tip.odds,
+        bestWonOdd: null,
+      };
+      acc.set(teamId, entry);
+    }
+    entry.bets += 1;
+    if (side === 'home') entry.home += 1;
+    else entry.away += 1;
+    entry.oddsSum += tip.odds;
+    if (tip.odds < entry.minOdds) entry.minOdds = tip.odds;
+    if (tip.odds > entry.maxOdds) entry.maxOdds = tip.odds;
+
+    if (tip.status === 'won') {
+      entry.greens += 1;
+      if (entry.bestWonOdd === null || tip.odds > entry.bestWonOdd) {
+        entry.bestWonOdd = tip.odds;
+      }
+    } else if (tip.status === 'lost') {
+      entry.reds += 1;
+    } else if (tip.status === 'push') {
+      entry.pushes += 1;
+    }
+  }
+
+  for (const tip of activeTips) {
+    record(tip.home, 'home', tip);
+    record(tip.away, 'away', tip);
+  }
+
+  const rows: ClubBreakdownRow[] = [...acc.entries()].map(([teamId, stats]) => ({
+    teamId,
+    teamName: master.teamsById.get(teamId)?.name ?? teamId,
+    bets: stats.bets,
+    home: stats.home,
+    away: stats.away,
+    greens: stats.greens,
+    reds: stats.reds,
+    pushes: stats.pushes,
+    winRate: calcWinRate(stats.greens, stats.reds),
+    avgOdds: stats.oddsSum / stats.bets,
+    minOdds: stats.minOdds,
+    maxOdds: stats.maxOdds,
+    bestWonOdd: stats.bestWonOdd,
+  }));
+
+  rows.sort((a, b) => {
+    if (b.bets !== a.bets) return b.bets - a.bets;
+    if (b.greens !== a.greens) return b.greens - a.greens;
+    return a.teamName.localeCompare(b.teamName, 'pt');
+  });
+
+  return rows;
+}
+
+export interface MarketBreakdownRow {
+  marketId: string;
+  marketLabel: string;
+  bets: number;
+  greens: number;
+  reds: number;
+  pushes: number;
+  winRate: number | null;
+  avgOdds: number;
+  maxOdds: number;
+}
+
+export function computeMarketBreakdown(
+  dataset: Dataset,
+  seasonId: string,
+  playerId?: string,
+): MarketBreakdownRow[] {
+  const master = indexMasterData(dataset);
+  const seasonDataset = getSeasonDataset(dataset, seasonId);
+  const activeTips = collectActiveTips(seasonDataset, playerId);
+
+  const acc = new Map<
+    string,
+    { bets: number; greens: number; reds: number; pushes: number; oddsSum: number; maxOdds: number }
+  >();
+
+  for (const tip of activeTips) {
+    let entry = acc.get(tip.market);
+    if (!entry) {
+      entry = { bets: 0, greens: 0, reds: 0, pushes: 0, oddsSum: 0, maxOdds: tip.odds };
+      acc.set(tip.market, entry);
+    }
+    entry.bets += 1;
+    entry.oddsSum += tip.odds;
+    if (tip.odds > entry.maxOdds) entry.maxOdds = tip.odds;
+    if (tip.status === 'won') entry.greens += 1;
+    else if (tip.status === 'lost') entry.reds += 1;
+    else if (tip.status === 'push') entry.pushes += 1;
+  }
+
+  const rows: MarketBreakdownRow[] = [...acc.entries()].map(([marketId, stats]) => ({
+    marketId,
+    marketLabel: master.marketsById.get(marketId)?.label ?? marketId,
+    bets: stats.bets,
+    greens: stats.greens,
+    reds: stats.reds,
+    pushes: stats.pushes,
+    winRate: calcWinRate(stats.greens, stats.reds),
+    avgOdds: stats.oddsSum / stats.bets,
+    maxOdds: stats.maxOdds,
+  }));
+
+  rows.sort((a, b) => {
+    if (b.bets !== a.bets) return b.bets - a.bets;
+    if (b.greens !== a.greens) return b.greens - a.greens;
+    return a.marketLabel.localeCompare(b.marketLabel, 'pt');
+  });
+
+  return rows;
+}
+
+export interface CompetitionBreakdownRow {
+  competitionId: string;
+  competitionName: string;
+  country: string;
+  bets: number;
+  greens: number;
+  reds: number;
+  pushes: number;
+  winRate: number | null;
+  avgOdds: number;
+}
+
+export function computeCompetitionBreakdown(
+  dataset: Dataset,
+  seasonId: string,
+  playerId?: string,
+): CompetitionBreakdownRow[] {
+  const master = indexMasterData(dataset);
+  const seasonDataset = getSeasonDataset(dataset, seasonId);
+  const activeTips = collectActiveTips(seasonDataset, playerId);
+
+  const acc = new Map<
+    string,
+    { bets: number; greens: number; reds: number; pushes: number; oddsSum: number }
+  >();
+
+  for (const tip of activeTips) {
+    let entry = acc.get(tip.competition);
+    if (!entry) {
+      entry = { bets: 0, greens: 0, reds: 0, pushes: 0, oddsSum: 0 };
+      acc.set(tip.competition, entry);
+    }
+    entry.bets += 1;
+    entry.oddsSum += tip.odds;
+    if (tip.status === 'won') entry.greens += 1;
+    else if (tip.status === 'lost') entry.reds += 1;
+    else if (tip.status === 'push') entry.pushes += 1;
+  }
+
+  const rows: CompetitionBreakdownRow[] = [...acc.entries()].map(([competitionId, stats]) => {
+    const comp = master.competitionsById.get(competitionId);
+    return {
+      competitionId,
+      competitionName: comp?.name ?? competitionId,
+      country: comp?.country ?? '',
+      bets: stats.bets,
+      greens: stats.greens,
+      reds: stats.reds,
+      pushes: stats.pushes,
+      winRate: calcWinRate(stats.greens, stats.reds),
+      avgOdds: stats.oddsSum / stats.bets,
+    };
+  });
+
+  rows.sort((a, b) => {
+    if (b.bets !== a.bets) return b.bets - a.bets;
+    if (b.greens !== a.greens) return b.greens - a.greens;
+    return a.competitionName.localeCompare(b.competitionName, 'pt');
+  });
+
+  return rows;
+}
+
+export interface OddsRangeBucketDef {
+  label: string;
+  min: number;
+  /** Exclusive upper bound, or null for open-ended (3.00+). */
+  max: number | null;
+}
+
+export const ODDS_RANGES: readonly OddsRangeBucketDef[] = [
+  { label: '1.00–1.29', min: 1.0, max: 1.3 },
+  { label: '1.30–1.49', min: 1.3, max: 1.5 },
+  { label: '1.50–1.69', min: 1.5, max: 1.7 },
+  { label: '1.70–1.89', min: 1.7, max: 1.9 },
+  { label: '1.90–2.09', min: 1.9, max: 2.1 },
+  { label: '2.10–2.99', min: 2.1, max: 3.0 },
+  { label: '3.00+', min: 3.0, max: null },
+] as const;
+
+export interface OddsRangeBreakdownRow {
+  label: string;
+  min: number;
+  max: number | null;
+  bets: number;
+  greens: number;
+  reds: number;
+  pushes: number;
+  winRate: number | null;
+  avgOdds: number | null;
+}
+
+export function computeOddsRangeBreakdown(
+  dataset: Dataset,
+  seasonId: string,
+  playerId?: string,
+): OddsRangeBreakdownRow[] {
+  const seasonDataset = getSeasonDataset(dataset, seasonId);
+  const activeTips = collectActiveTips(seasonDataset, playerId);
+
+  return ODDS_RANGES.map((bucket) => {
+    let bets = 0;
+    let greens = 0;
+    let reds = 0;
+    let pushes = 0;
+    let oddsSum = 0;
+
+    for (const tip of activeTips) {
+      const inLower = tip.odds >= bucket.min;
+      const inUpper = bucket.max === null ? true : tip.odds < bucket.max;
+      if (!inLower || !inUpper) continue;
+
+      bets += 1;
+      oddsSum += tip.odds;
+      if (tip.status === 'won') greens += 1;
+      else if (tip.status === 'lost') reds += 1;
+      else if (tip.status === 'push') pushes += 1;
+    }
+
+    return {
+      label: bucket.label,
+      min: bucket.min,
+      max: bucket.max,
+      bets,
+      greens,
+      reds,
+      pushes,
+      winRate: calcWinRate(greens, reds),
+      avgOdds: bets > 0 ? oddsSum / bets : null,
+    };
+  });
+}
+
+export interface RoundBreakdownRow {
+  roundNumber: number;
+  status: string;
+  opensAt: string | null;
+  closesAt: string | null;
+  tips: number;
+  bets: number;
+  won: number;
+  lost: number;
+  push: number;
+  noBet: number;
+  pending: number;
+  winRate: number | null;
+  maxOdds: number | null;
+  minOdds: number | null;
+  avgOdds: number | null;
+  uniqueCompetitions: number;
+  fines: number;
+  lateFinesCount: number;
+  lateFinesAmount: number;
+  multiples: {
+    A: MultipleOutcome;
+    B: MultipleOutcome;
+  };
+}
+
+export function computeRoundBreakdown(dataset: Dataset, seasonId: string): RoundBreakdownRow[] {
+  const seasonDataset = getSeasonDataset(dataset, seasonId);
+  const { rules } = seasonDataset.season;
+
+  return [...seasonDataset.rounds]
+    .sort((a, b) => a.number - b.number)
+    .map((round) => {
+      let bets = 0;
+      let won = 0;
+      let lost = 0;
+      let push = 0;
+      let noBet = 0;
+      let pending = 0;
+      let oddsSum = 0;
+      let minOdds: number | null = null;
+      let maxOdds: number | null = null;
+      let fines = 0;
+      const competitions = new Set<string>();
+
+      for (const tip of round.tips) {
+        if (!isActiveTip(tip)) {
+          noBet += 1;
+          continue;
+        }
+        bets += 1;
+        oddsSum += tip.odds;
+        if (minOdds === null || tip.odds < minOdds) minOdds = tip.odds;
+        if (maxOdds === null || tip.odds > maxOdds) maxOdds = tip.odds;
+        competitions.add(tip.competition);
+
+        if (tip.status === 'won') won += 1;
+        else if (tip.status === 'lost') {
+          lost += 1;
+          fines = roundCents(fines + calcTipLossFine(tip, rules));
+        } else if (tip.status === 'push') push += 1;
+        else pending += 1;
+      }
+
+      const lateFinesCount = round.lateFines.length;
+
+      return {
+        roundNumber: round.number,
+        status: round.status,
+        opensAt: round.opensAt,
+        closesAt: round.closesAt,
+        tips: round.tips.length,
+        bets,
+        won,
+        lost,
+        push,
+        noBet,
+        pending,
+        winRate: calcWinRate(won, lost),
+        maxOdds,
+        minOdds,
+        avgOdds: bets > 0 ? oddsSum / bets : null,
+        uniqueCompetitions: competitions.size,
+        fines,
+        lateFinesCount,
+        lateFinesAmount: roundCents(lateFinesCount * rules.lateFine),
+        multiples: {
+          A: calcMultipleOutcome(round, 'A', rules),
+          B: calcMultipleOutcome(round, 'B', rules),
+        },
+      };
+    });
+}
+
+export interface PlayerStatsBundle {
+  summary: LeaderboardRow;
+  money: PlayerMoney;
+  clubs: ClubBreakdownRow[];
+  markets: MarketBreakdownRow[];
+  competitions: CompetitionBreakdownRow[];
+  oddsRanges: OddsRangeBreakdownRow[];
+}
+
+export function computePlayerStats(
+  dataset: Dataset,
+  seasonId: string,
+  playerId: string,
+): PlayerStatsBundle {
+  const leaderboard = computeLeaderboard(dataset, seasonId);
+  const summary = leaderboard.find((row) => row.playerId === playerId);
+  if (!summary) {
+    throw new Error(`Player "${playerId}" not found in season "${seasonId}"`);
+  }
+
+  const seasonDataset = getSeasonDataset(dataset, seasonId);
+  const moneySummary = calcMoneySummary(seasonDataset);
+  const money = moneySummary.players.find((m) => m.playerId === playerId);
+  if (!money) {
+    throw new Error(`Money summary for player "${playerId}" not found in season "${seasonId}"`);
+  }
+
+  return {
+    summary,
+    money,
+    clubs: computeClubBreakdown(dataset, seasonId, playerId),
+    markets: computeMarketBreakdown(dataset, seasonId, playerId),
+    competitions: computeCompetitionBreakdown(dataset, seasonId, playerId),
+    oddsRanges: computeOddsRangeBreakdown(dataset, seasonId, playerId),
+  };
+}

@@ -1,0 +1,430 @@
+import { describe, expect, it } from 'vitest';
+import type { Dataset, Round, SeasonRules } from '../schema';
+import {
+  calcMoneySummary,
+  calcMultipleOutcome,
+  calcPlayerMoney,
+  calcTipLossFine,
+  calcWinRate,
+  computeClubBreakdown,
+  computeCompetitionBreakdown,
+  computeGlobalStats,
+  computeLeaderboard,
+  computeMarketBreakdown,
+  computeOddsRangeBreakdown,
+  computePlayerStats,
+  computeRoundBreakdown,
+  formatTipLabel,
+  indexMasterData,
+} from '../src/domain';
+
+const RULES: SeasonRules = {
+  feePerTip: 2,
+  stakePerMultiple: 14,
+  tipsPerMultiple: 2,
+  fine: { min: 5, oddsThreshold: 2, multiplier: 5 },
+  lateFine: 5,
+  pushOdds: 1,
+};
+
+function makeFixtureDataset(): Dataset {
+  return {
+    players: {
+      players: [
+        { id: 'alice', name: 'Alice', slug: 'alice', aliases: [] },
+        { id: 'bob', name: 'Bob', slug: 'bob', aliases: [] },
+        { id: 'carol', name: 'Carol', slug: 'carol', aliases: [] },
+        { id: 'dave', name: 'Dave', slug: 'dave', aliases: [] },
+      ],
+    },
+    teams: {
+      teams: [
+        { id: 'sporting-cp', name: 'Sporting CP', aliases: [] },
+        { id: 'sl-benfica', name: 'SL Benfica', aliases: [] },
+        { id: 'fc-porto', name: 'FC Porto', aliases: [] },
+        { id: 'sc-braga', name: 'SC Braga', aliases: [] },
+      ],
+    },
+    competitions: {
+      competitions: [
+        { id: 'primeira-liga', name: 'Primeira Liga', country: 'Portugal', aliases: [] },
+        { id: 'premier-league', name: 'Premier League', country: 'England', aliases: [] },
+      ],
+    },
+    markets: {
+      markets: [
+        {
+          id: 'resultado',
+          label: 'Resultado',
+          aliases: [],
+          allowedPeriods: ['TR'],
+          selections: ['Casa', 'Fora'],
+        },
+        {
+          id: 'golos',
+          label: 'Golos',
+          aliases: [],
+          allowedPeriods: ['TR'],
+          selections: ['Acima 2.5'],
+        },
+      ],
+    },
+    seasons: [
+      {
+        season: {
+          id: 's-test',
+          name: 'Test Season',
+          currency: 'EUR',
+          players: ['alice', 'bob', 'carol', 'dave'],
+          rounds: [1, 2],
+          rules: RULES,
+        },
+        rounds: [
+          {
+            number: 1,
+            status: 'settled',
+            opensAt: null,
+            closesAt: null,
+            draw: { seed: null, A: ['alice', 'bob'], B: ['carol', 'dave'] },
+            tips: [
+              // Multiple A: Alice won (1.50), Bob push (2.10 -> 1.0), booster override 2.00
+              {
+                player: 'alice',
+                multiple: 'A',
+                competition: 'primeira-liga',
+                home: 'sporting-cp',
+                away: 'sl-benfica',
+                market: 'resultado',
+                period: 'TR',
+                selection: 'Casa',
+                odds: 1.5,
+                kickoffAt: null,
+                note: null,
+                status: 'won',
+              },
+              {
+                player: 'bob',
+                multiple: 'A',
+                competition: 'primeira-liga',
+                home: 'fc-porto',
+                away: 'sc-braga',
+                market: 'golos',
+                period: 'TR',
+                selection: 'Acima 2.5',
+                odds: 2.1,
+                kickoffAt: null,
+                note: null,
+                status: 'push',
+              },
+              // Multiple B: Carol won (3.20), Dave lost (2.35 -> fine 11.75)
+              {
+                player: 'carol',
+                multiple: 'B',
+                competition: 'premier-league',
+                home: 'sc-braga',
+                away: 'sporting-cp',
+                market: 'resultado',
+                period: 'TR',
+                selection: 'Fora',
+                odds: 3.2,
+                kickoffAt: null,
+                note: null,
+                status: 'won',
+              },
+              {
+                player: 'dave',
+                multiple: 'B',
+                competition: 'primeira-liga',
+                home: 'sl-benfica',
+                away: 'fc-porto',
+                market: 'golos',
+                period: 'TR',
+                selection: 'Acima 2.5',
+                odds: 2.35,
+                kickoffAt: null,
+                note: null,
+                status: 'lost',
+              },
+            ],
+            // Dave also had a late fine in R1 AND lost (owes BOTH €5 late fine + €11.75 loss fine, D-4)
+            lateFines: [{ player: 'dave' }],
+            multipleOverrides: {
+              A: { totalOdds: 2.0, reason: 'booster' },
+            },
+          },
+          {
+            number: 2,
+            status: 'settled',
+            opensAt: null,
+            closesAt: null,
+            draw: { seed: null, A: ['alice', 'carol'], B: ['bob', 'dave'] },
+            tips: [
+              // Multiple A: Alice won (1.80), Carol no_bet (counts as 1.0 -> A wins at 1.80)
+              {
+                player: 'alice',
+                multiple: 'A',
+                competition: 'primeira-liga',
+                home: 'sporting-cp',
+                away: 'fc-porto',
+                market: 'resultado',
+                period: 'TR',
+                selection: 'Casa',
+                odds: 1.8,
+                kickoffAt: null,
+                note: null,
+                status: 'won',
+              },
+              {
+                player: 'carol',
+                multiple: 'A',
+                status: 'no_bet',
+              },
+              // Multiple B: Bob lost (1.40 -> min fine €5), Dave won (1.25)
+              {
+                player: 'bob',
+                multiple: 'B',
+                competition: 'premier-league',
+                home: 'sl-benfica',
+                away: 'sc-braga',
+                market: 'golos',
+                period: 'TR',
+                selection: 'Acima 2.5',
+                odds: 1.4,
+                kickoffAt: null,
+                note: null,
+                status: 'lost',
+              },
+              {
+                player: 'dave',
+                multiple: 'B',
+                competition: 'primeira-liga',
+                home: 'fc-porto',
+                away: 'sporting-cp',
+                market: 'resultado',
+                period: 'TR',
+                selection: 'Fora',
+                odds: 1.25,
+                kickoffAt: null,
+                note: null,
+                status: 'won',
+              },
+            ],
+            // Carol was late & no_bet -> owes €2 fee + €5 late fine (D-4)
+            lateFines: [{ player: 'carol' }],
+          },
+        ],
+        payments: {
+          payments: [
+            // R1 fees paid by everyone
+            { player: 'alice', round: 1, kind: 'fee', paidAt: null },
+            { player: 'bob', round: 1, kind: 'fee', paidAt: null },
+            { player: 'carol', round: 1, kind: 'fee', paidAt: null },
+            { player: 'dave', round: 1, kind: 'fee', paidAt: null },
+            // R1 Dave paid his loss fine (€11.75) and late fine (€5.00)
+            { player: 'dave', round: 1, kind: 'fine', paidAt: null },
+            { player: 'dave', round: 1, kind: 'late_fine', paidAt: null },
+            // R2 Alice paid fee; Bob/Carol/Dave did not pay R2 fees/fines/late_fines
+            { player: 'alice', round: 2, kind: 'fee', paidAt: null },
+          ],
+        },
+      },
+    ],
+  };
+}
+
+describe('derived rules (§6.6)', () => {
+  it('calculates win rate as greens / (greens + reds) and returns null when 0 decided', () => {
+    expect(calcWinRate(0, 0)).toBeNull();
+    expect(calcWinRate(3, 1)).toBe(0.75);
+  });
+
+  it('calculates loss fines with threshold and cent rounding', () => {
+    const baseTip = {
+      player: 'alice',
+      multiple: 'A' as const,
+      competition: 'primeira-liga',
+      home: 'sporting-cp',
+      away: 'sl-benfica',
+      market: 'resultado',
+      period: 'TR',
+      selection: 'Casa',
+      kickoffAt: null,
+      note: null,
+    };
+
+    expect(calcTipLossFine({ ...baseTip, odds: 1.99, status: 'lost' }, RULES)).toBe(5);
+    expect(calcTipLossFine({ ...baseTip, odds: 2.0, status: 'lost' }, RULES)).toBe(10);
+    expect(calcTipLossFine({ ...baseTip, odds: 2.35, status: 'lost' }, RULES)).toBe(11.75);
+    expect(calcTipLossFine({ ...baseTip, odds: 2.5, status: 'won' }, RULES)).toBe(0);
+    expect(calcTipLossFine({ ...baseTip, odds: 2.5, status: 'push' }, RULES)).toBe(0);
+    expect(calcTipLossFine({ ...baseTip, odds: 2.5, status: 'pending' }, RULES)).toBe(0);
+    expect(calcTipLossFine({ player: 'alice', multiple: 'A', status: 'no_bet' }, RULES)).toBe(0);
+  });
+
+  it('calculates multiple outcomes with push, no_bet, pending, and booster override', () => {
+    const ds = makeFixtureDataset();
+    const s = ds.seasons[0]!;
+
+    // R1 Multiple A: Alice won 1.50, Bob push (1.0), booster 2.00
+    const r1a = calcMultipleOutcome(s.rounds[0]!, 'A', RULES);
+    expect(r1a.status).toBe('won');
+    expect(r1a.rawOdds).toBeCloseTo(1.5, 6);
+    expect(r1a.effectiveOdds).toBe(2.0);
+    expect(r1a.isOverridden).toBe(true);
+    expect(r1a.overrideReason).toBe('booster');
+    expect(r1a.returnAmount).toBe(28);
+    expect(r1a.profit).toBe(14);
+
+    // R1 Multiple B: Carol won, Dave lost -> lost
+    const r1b = calcMultipleOutcome(s.rounds[0]!, 'B', RULES);
+    expect(r1b.status).toBe('lost');
+    expect(r1b.returnAmount).toBe(0);
+    expect(r1b.profit).toBe(-14);
+
+    // R2 Multiple A: Alice won 1.80, Carol no_bet (1.0) -> won at 1.80
+    const r2a = calcMultipleOutcome(s.rounds[1]!, 'A', RULES);
+    expect(r2a.status).toBe('won');
+    expect(r2a.effectiveOdds).toBeCloseTo(1.8, 6);
+    expect(r2a.returnAmount).toBe(25.2);
+    expect(r2a.profit).toBe(11.2);
+
+    // Pending multiple (1 won, 1 pending)
+    const pendingRound: Round = {
+      number: 3,
+      status: 'closed',
+      opensAt: null,
+      closesAt: null,
+      draw: { seed: null, A: ['alice', 'bob'], B: ['carol', 'dave'] },
+      tips: [
+        { ...s.rounds[0]!.tips[0]!, status: 'won' } as Round['tips'][number],
+        { ...s.rounds[0]!.tips[1]!, status: 'pending' } as Round['tips'][number],
+      ],
+      lateFines: [],
+    };
+    const r3a = calcMultipleOutcome(pendingRound, 'A', RULES);
+    expect(r3a.status).toBe('pending');
+    expect(r3a.returnAmount).toBe(0);
+  });
+
+  it('tracks fees on no_bet, combined debt, late fines, and group bank (D-4, D-6)', () => {
+    const ds = makeFixtureDataset();
+    const s = ds.seasons[0]!;
+
+    // Carol: R1 fee paid; R2 no_bet -> still owes €2 fee + €5 unpaid late fine = €7 combined
+    const carol = calcPlayerMoney('carol', s);
+    expect(carol.feesOwed).toBe(4);
+    expect(carol.unpaidFees).toBe(2);
+    expect(carol.pendingDebt).toBe(2);
+    expect(carol.unpaidLateFines).toBe(5);
+    expect(carol.combinedTotalOwed).toBe(7);
+
+    // Dave: R1 paid fee + loss fine (€11.75) + late fine (€5); R2 unpaid fee (€2)
+    const dave = calcPlayerMoney('dave', s);
+    expect(dave.lossFinesOwed).toBe(11.75);
+    expect(dave.lossFinesPaid).toBe(11.75);
+    expect(dave.lateFinesPaid).toBe(5);
+    expect(dave.pendingDebt).toBe(2);
+    expect(dave.combinedTotalOwed).toBe(2);
+
+    // Bob: R2 unpaid fee (€2) + R2 unpaid loss fine (€5) = €7 pending debt
+    const bob = calcPlayerMoney('bob', s);
+    expect(bob.pendingDebt).toBe(7);
+    expect(bob.combinedTotalOwed).toBe(7);
+
+    const summary = calcMoneySummary(s);
+    expect(summary.groupBank).toBe(11.75);
+    expect(summary.paidLateFines).toBe(5);
+    expect(summary.combinedBank).toBe(16.75);
+    expect(summary.totalPendingDebt).toBe(11); // Bob 7 + Carol 2 + Dave 2
+    expect(summary.totalCombinedOwed).toBe(16); // + Carol €5 late fine
+  });
+});
+
+describe('stats engine (§7.1–§7.3)', () => {
+  const ds = makeFixtureDataset();
+  const s = ds.seasons[0]!;
+
+  it('computes global stats', () => {
+    const g = computeGlobalStats(s);
+    expect(g.totalTips).toBe(8);
+    expect(g.realBets).toBe(7);
+    expect(g.greens).toBe(4);
+    expect(g.reds).toBe(2);
+    expect(g.pushes).toBe(1);
+    expect(g.noBets).toBe(1);
+    expect(g.winRate).toBeCloseTo(4 / 6, 6);
+    expect(g.totalStaked).toBe(56); // 4 multiples × €14
+    expect(g.totalReturns).toBe(53.2); // 28.00 + 25.20
+    expect(g.profit).toBe(-2.8);
+    expect(g.groupBank).toBe(11.75);
+    expect(g.combinedBank).toBe(16.75);
+  });
+
+  it('computes leaderboard sorted by greens desc then winRate desc', () => {
+    const lb = computeLeaderboard(ds, 's-test');
+    expect(lb.map((r) => r.playerId)).toEqual(['alice', 'carol', 'dave', 'bob']);
+
+    const alice = lb[0]!;
+    expect(alice.won).toBe(2);
+    expect(alice.lost).toBe(0);
+    expect(alice.winRate).toBe(1);
+    expect(alice.wonOddsMultiplier).toBeCloseTo(1.5 * 1.8, 6);
+
+    const bob = lb[3]!;
+    expect(bob.won).toBe(0);
+    expect(bob.lost).toBe(1);
+    expect(bob.push).toBe(1);
+    expect(bob.winRate).toBe(0);
+    expect(bob.wonOddsMultiplier).toBeNull();
+  });
+
+  it('computes club, market, competition, odds-range, round, and single-player breakdowns', () => {
+    const clubs = computeClubBreakdown(ds, 's-test');
+    const sporting = clubs.find((c) => c.teamId === 'sporting-cp')!;
+    expect(sporting.bets).toBe(4);
+    expect(sporting.home).toBe(2);
+    expect(sporting.away).toBe(2);
+    expect(sporting.greens).toBe(4);
+    expect(sporting.reds).toBe(0);
+    expect(sporting.bestWonOdd).toBe(3.2);
+
+    const markets = computeMarketBreakdown(ds, 's-test');
+    expect(markets[0]).toMatchObject({ marketId: 'resultado', bets: 4, greens: 4, reds: 0 });
+    expect(markets[1]).toMatchObject({ marketId: 'golos', bets: 3, greens: 0, reds: 2, pushes: 1 });
+
+    const comps = computeCompetitionBreakdown(ds, 's-test');
+    expect(comps[0]).toMatchObject({ competitionId: 'primeira-liga', bets: 5 });
+    expect(comps[1]).toMatchObject({ competitionId: 'premier-league', bets: 2 });
+
+    const ranges = computeOddsRangeBreakdown(ds, 's-test');
+    expect(ranges).toHaveLength(7);
+    expect(ranges.find((r) => r.label === '1.00–1.29')?.bets).toBe(1); // 1.25
+    expect(ranges.find((r) => r.label === '1.30–1.49')?.bets).toBe(1); // 1.40
+    expect(ranges.find((r) => r.label === '1.50–1.69')?.bets).toBe(1); // 1.50
+    expect(ranges.find((r) => r.label === '1.70–1.89')?.bets).toBe(1); // 1.80
+    expect(ranges.find((r) => r.label === '1.90–2.09')?.bets).toBe(0);
+    expect(ranges.find((r) => r.label === '2.10–2.99')?.bets).toBe(2); // 2.10, 2.35
+    expect(ranges.find((r) => r.label === '3.00+')?.bets).toBe(1); // 3.20
+
+    const rounds = computeRoundBreakdown(ds, 's-test');
+    expect(rounds).toHaveLength(2);
+    expect(rounds[0]).toMatchObject({
+      roundNumber: 1,
+      tips: 4,
+      won: 2,
+      lost: 1,
+      push: 1,
+      uniqueCompetitions: 2,
+      fines: 11.75,
+      lateFinesCount: 1,
+    });
+
+    const aliceBundle = computePlayerStats(ds, 's-test', 'alice');
+    expect(aliceBundle.summary.bets).toBe(2);
+    expect(aliceBundle.clubs.find((c) => c.teamId === 'sporting-cp')?.home).toBe(2);
+
+    const master = indexMasterData(ds);
+    expect(formatTipLabel(s.rounds[0]!.tips[0]!, master.marketsById)).toBe('Resultado | TR | Casa');
+    expect(formatTipLabel(s.rounds[1]!.tips[1]!, master.marketsById)).toBe('No bet');
+  });
+});
