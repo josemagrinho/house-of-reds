@@ -1,0 +1,88 @@
+{
+  "players": [
+    {
+      "id": "jose-magrinho",
+      "name": "José Magrinho",
+      "slug": "jose-magrinho",
+      "aliases": []
+    },
+    {
+      "id": "joao-facas",
+      "name": "João Facas",
+      "slug": "joao-facas",
+      "aliases": []
+    },
+    {
+      "id": "david-freixa",
+      "name": "David Freixa",
+      "slug": "david-freixa",
+      "aliases": []
+    },
+    {
+      "id": "ricardo-pe-leve",
+      "name": "Ricardo Pé-Leve",
+      "slug": "ricardo-pe-leve",
+      "aliases": []
+    },
+    {
+      "id": "carlos-carvalho",
+      "name": "Carlos Carvalho",
+      "slug": "carlos-carvalho",
+      "aliases": []
+    },
+    {
+      "id": "diogo-cardinhos",
+      "name": "Diogo Cardinhos",
+      "slug": "diogo-cardinhos",
+      "aliases": []
+    },
+    {
+      "id": "pedro-lascas",
+      "name": "Pedro Lascas",
+      "slug": "pedro-lascas",
+      "aliases": []
+    },
+    {
+      "id": "pedro-regouga",
+      "name": "Pedro Regouga",
+      "slug": "pedro-regouga",
+      "aliases": []
+    },
+    {
+      "id": "joao-ovelheira",
+      "name": "João Ovelheira",
+      "slug": "joao-ovelheira",
+      "aliases": []
+    },
+    {
+      "id": "filipe-galveias",
+      "name": "Filipe Galveias",
+      "slug": "filipe-galveias",
+      "aliases": []
+    },
+    {
+      "id": "pedro-gaitas",
+      "name": "Pedro Gaitas",
+      "slug": "pedro-gaitas",
+      "aliases": []
+    },
+    {
+      "id": "miguel-fradinho",
+      "name": "Miguel Fradinho",
+      "slug": "miguel-fradinho",
+      "aliases": []
+    },
+    {
+      "id": "alexandre-rodrigues",
+      "name": "Alexandre Rodrigues",
+      "slug": "alexandre-rodrigues",
+      "aliases": []
+    },
+    {
+      "id": "ricardo-santos",
+      "name": "Ricardo Santos",
+      "slug": "ricardo-santos",
+      "aliases": []
+    }
+  ]
+}

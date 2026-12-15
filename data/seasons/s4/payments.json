@@ -1,0 +1,1949 @@
+{
+  "payments": [
+    {
+      "player": "diogo-cardinhos",
+      "round": 1,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "filipe-galveias",
+      "round": 1,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "pedro-gaitas",
+      "round": 1,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "pedro-gaitas",
+      "round": 1,
+      "kind": "fine",
+      "paidAt": null
+    },
+    {
+      "player": "ricardo-pe-leve",
+      "round": 1,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "carlos-carvalho",
+      "round": 1,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "alexandre-rodrigues",
+      "round": 1,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "alexandre-rodrigues",
+      "round": 1,
+      "kind": "fine",
+      "paidAt": null
+    },
+    {
+      "player": "jose-magrinho",
+      "round": 1,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "miguel-fradinho",
+      "round": 1,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "joao-ovelheira",
+      "round": 1,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "joao-ovelheira",
+      "round": 1,
+      "kind": "fine",
+      "paidAt": null
+    },
+    {
+      "player": "ricardo-santos",
+      "round": 1,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "pedro-regouga",
+      "round": 1,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "david-freixa",
+      "round": 1,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "pedro-lascas",
+      "round": 1,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "joao-facas",
+      "round": 1,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "pedro-regouga",
+      "round": 2,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "ricardo-pe-leve",
+      "round": 2,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "alexandre-rodrigues",
+      "round": 2,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "pedro-lascas",
+      "round": 2,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "pedro-lascas",
+      "round": 2,
+      "kind": "fine",
+      "paidAt": null
+    },
+    {
+      "player": "diogo-cardinhos",
+      "round": 2,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "diogo-cardinhos",
+      "round": 2,
+      "kind": "fine",
+      "paidAt": null
+    },
+    {
+      "player": "ricardo-santos",
+      "round": 2,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "ricardo-santos",
+      "round": 2,
+      "kind": "fine",
+      "paidAt": null
+    },
+    {
+      "player": "jose-magrinho",
+      "round": 2,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "david-freixa",
+      "round": 2,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "miguel-fradinho",
+      "round": 2,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "joao-facas",
+      "round": 2,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "filipe-galveias",
+      "round": 2,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "joao-ovelheira",
+      "round": 2,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "joao-ovelheira",
+      "round": 2,
+      "kind": "fine",
+      "paidAt": null
+    },
+    {
+      "player": "carlos-carvalho",
+      "round": 2,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "pedro-gaitas",
+      "round": 2,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "jose-magrinho",
+      "round": 3,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "jose-magrinho",
+      "round": 3,
+      "kind": "fine",
+      "paidAt": null
+    },
+    {
+      "player": "miguel-fradinho",
+      "round": 3,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "miguel-fradinho",
+      "round": 3,
+      "kind": "fine",
+      "paidAt": null
+    },
+    {
+      "player": "david-freixa",
+      "round": 3,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "filipe-galveias",
+      "round": 3,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "diogo-cardinhos",
+      "round": 3,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "diogo-cardinhos",
+      "round": 3,
+      "kind": "fine",
+      "paidAt": null
+    },
+    {
+      "player": "joao-ovelheira",
+      "round": 3,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "joao-ovelheira",
+      "round": 3,
+      "kind": "fine",
+      "paidAt": null
+    },
+    {
+      "player": "pedro-regouga",
+      "round": 3,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "pedro-regouga",
+      "round": 3,
+      "kind": "fine",
+      "paidAt": null
+    },
+    {
+      "player": "ricardo-pe-leve",
+      "round": 3,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "joao-facas",
+      "round": 3,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "alexandre-rodrigues",
+      "round": 3,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "carlos-carvalho",
+      "round": 3,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "pedro-lascas",
+      "round": 3,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "ricardo-santos",
+      "round": 3,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "pedro-gaitas",
+      "round": 3,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "joao-ovelheira",
+      "round": 4,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "miguel-fradinho",
+      "round": 4,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "miguel-fradinho",
+      "round": 4,
+      "kind": "fine",
+      "paidAt": null
+    },
+    {
+      "player": "ricardo-pe-leve",
+      "round": 4,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "ricardo-pe-leve",
+      "round": 4,
+      "kind": "fine",
+      "paidAt": null
+    },
+    {
+      "player": "pedro-regouga",
+      "round": 4,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "pedro-regouga",
+      "round": 4,
+      "kind": "fine",
+      "paidAt": null
+    },
+    {
+      "player": "joao-facas",
+      "round": 4,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "diogo-cardinhos",
+      "round": 4,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "jose-magrinho",
+      "round": 4,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "pedro-gaitas",
+      "round": 4,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "ricardo-santos",
+      "round": 4,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "filipe-galveias",
+      "round": 4,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "pedro-lascas",
+      "round": 4,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "pedro-lascas",
+      "round": 4,
+      "kind": "fine",
+      "paidAt": null
+    },
+    {
+      "player": "david-freixa",
+      "round": 4,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "alexandre-rodrigues",
+      "round": 4,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "carlos-carvalho",
+      "round": 4,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "carlos-carvalho",
+      "round": 4,
+      "kind": "fine",
+      "paidAt": null
+    },
+    {
+      "player": "diogo-cardinhos",
+      "round": 5,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "diogo-cardinhos",
+      "round": 5,
+      "kind": "fine",
+      "paidAt": null
+    },
+    {
+      "player": "joao-facas",
+      "round": 5,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "pedro-regouga",
+      "round": 5,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "pedro-regouga",
+      "round": 5,
+      "kind": "fine",
+      "paidAt": null
+    },
+    {
+      "player": "miguel-fradinho",
+      "round": 5,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "pedro-lascas",
+      "round": 5,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "joao-ovelheira",
+      "round": 5,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "jose-magrinho",
+      "round": 5,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "david-freixa",
+      "round": 5,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "david-freixa",
+      "round": 5,
+      "kind": "fine",
+      "paidAt": null
+    },
+    {
+      "player": "pedro-gaitas",
+      "round": 5,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "pedro-gaitas",
+      "round": 5,
+      "kind": "fine",
+      "paidAt": null
+    },
+    {
+      "player": "ricardo-pe-leve",
+      "round": 5,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "alexandre-rodrigues",
+      "round": 5,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "ricardo-santos",
+      "round": 5,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "carlos-carvalho",
+      "round": 5,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "carlos-carvalho",
+      "round": 5,
+      "kind": "fine",
+      "paidAt": null
+    },
+    {
+      "player": "filipe-galveias",
+      "round": 5,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "jose-magrinho",
+      "round": 6,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "jose-magrinho",
+      "round": 6,
+      "kind": "fine",
+      "paidAt": null
+    },
+    {
+      "player": "miguel-fradinho",
+      "round": 6,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "pedro-regouga",
+      "round": 6,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "pedro-regouga",
+      "round": 6,
+      "kind": "fine",
+      "paidAt": null
+    },
+    {
+      "player": "joao-ovelheira",
+      "round": 6,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "david-freixa",
+      "round": 6,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "joao-facas",
+      "round": 6,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "alexandre-rodrigues",
+      "round": 6,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "ricardo-santos",
+      "round": 6,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "ricardo-pe-leve",
+      "round": 6,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "filipe-galveias",
+      "round": 6,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "filipe-galveias",
+      "round": 6,
+      "kind": "fine",
+      "paidAt": null
+    },
+    {
+      "player": "diogo-cardinhos",
+      "round": 6,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "pedro-gaitas",
+      "round": 6,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "pedro-lascas",
+      "round": 6,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "pedro-lascas",
+      "round": 6,
+      "kind": "fine",
+      "paidAt": null
+    },
+    {
+      "player": "carlos-carvalho",
+      "round": 6,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "carlos-carvalho",
+      "round": 6,
+      "kind": "fine",
+      "paidAt": null
+    },
+    {
+      "player": "david-freixa",
+      "round": 7,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "david-freixa",
+      "round": 7,
+      "kind": "fine",
+      "paidAt": null
+    },
+    {
+      "player": "miguel-fradinho",
+      "round": 7,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "pedro-regouga",
+      "round": 7,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "filipe-galveias",
+      "round": 7,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "carlos-carvalho",
+      "round": 7,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "joao-facas",
+      "round": 7,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "pedro-lascas",
+      "round": 7,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "pedro-lascas",
+      "round": 7,
+      "kind": "fine",
+      "paidAt": null
+    },
+    {
+      "player": "jose-magrinho",
+      "round": 7,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "jose-magrinho",
+      "round": 7,
+      "kind": "fine",
+      "paidAt": null
+    },
+    {
+      "player": "diogo-cardinhos",
+      "round": 7,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "joao-ovelheira",
+      "round": 7,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "joao-ovelheira",
+      "round": 7,
+      "kind": "fine",
+      "paidAt": null
+    },
+    {
+      "player": "ricardo-pe-leve",
+      "round": 7,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "alexandre-rodrigues",
+      "round": 7,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "alexandre-rodrigues",
+      "round": 7,
+      "kind": "fine",
+      "paidAt": null
+    },
+    {
+      "player": "pedro-gaitas",
+      "round": 7,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "pedro-gaitas",
+      "round": 7,
+      "kind": "fine",
+      "paidAt": null
+    },
+    {
+      "player": "ricardo-santos",
+      "round": 7,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "jose-magrinho",
+      "round": 8,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "jose-magrinho",
+      "round": 8,
+      "kind": "fine",
+      "paidAt": null
+    },
+    {
+      "player": "pedro-lascas",
+      "round": 8,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "joao-facas",
+      "round": 8,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "david-freixa",
+      "round": 8,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "miguel-fradinho",
+      "round": 8,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "diogo-cardinhos",
+      "round": 8,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "carlos-carvalho",
+      "round": 8,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "alexandre-rodrigues",
+      "round": 8,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "pedro-regouga",
+      "round": 8,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "joao-ovelheira",
+      "round": 8,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "ricardo-pe-leve",
+      "round": 8,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "ricardo-santos",
+      "round": 8,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "ricardo-santos",
+      "round": 8,
+      "kind": "fine",
+      "paidAt": null
+    },
+    {
+      "player": "filipe-galveias",
+      "round": 8,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "filipe-galveias",
+      "round": 8,
+      "kind": "fine",
+      "paidAt": null
+    },
+    {
+      "player": "pedro-gaitas",
+      "round": 8,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "miguel-fradinho",
+      "round": 9,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "joao-facas",
+      "round": 9,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "david-freixa",
+      "round": 9,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "david-freixa",
+      "round": 9,
+      "kind": "fine",
+      "paidAt": null
+    },
+    {
+      "player": "pedro-lascas",
+      "round": 9,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "pedro-lascas",
+      "round": 9,
+      "kind": "fine",
+      "paidAt": null
+    },
+    {
+      "player": "pedro-regouga",
+      "round": 9,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "filipe-galveias",
+      "round": 9,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "carlos-carvalho",
+      "round": 9,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "jose-magrinho",
+      "round": 9,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "jose-magrinho",
+      "round": 9,
+      "kind": "fine",
+      "paidAt": null
+    },
+    {
+      "player": "ricardo-pe-leve",
+      "round": 9,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "diogo-cardinhos",
+      "round": 9,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "diogo-cardinhos",
+      "round": 9,
+      "kind": "fine",
+      "paidAt": null
+    },
+    {
+      "player": "alexandre-rodrigues",
+      "round": 9,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "joao-ovelheira",
+      "round": 9,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "pedro-gaitas",
+      "round": 9,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "pedro-gaitas",
+      "round": 9,
+      "kind": "fine",
+      "paidAt": null
+    },
+    {
+      "player": "ricardo-santos",
+      "round": 9,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "ricardo-santos",
+      "round": 9,
+      "kind": "fine",
+      "paidAt": null
+    },
+    {
+      "player": "david-freixa",
+      "round": 10,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "alexandre-rodrigues",
+      "round": 10,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "joao-facas",
+      "round": 10,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "joao-facas",
+      "round": 10,
+      "kind": "fine",
+      "paidAt": null
+    },
+    {
+      "player": "pedro-lascas",
+      "round": 10,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "pedro-gaitas",
+      "round": 10,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "pedro-gaitas",
+      "round": 10,
+      "kind": "fine",
+      "paidAt": null
+    },
+    {
+      "player": "pedro-regouga",
+      "round": 10,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "carlos-carvalho",
+      "round": 10,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "carlos-carvalho",
+      "round": 10,
+      "kind": "fine",
+      "paidAt": null
+    },
+    {
+      "player": "joao-ovelheira",
+      "round": 10,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "joao-ovelheira",
+      "round": 10,
+      "kind": "fine",
+      "paidAt": null
+    },
+    {
+      "player": "miguel-fradinho",
+      "round": 10,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "ricardo-pe-leve",
+      "round": 10,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "filipe-galveias",
+      "round": 10,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "diogo-cardinhos",
+      "round": 10,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "diogo-cardinhos",
+      "round": 10,
+      "kind": "fine",
+      "paidAt": null
+    },
+    {
+      "player": "ricardo-santos",
+      "round": 10,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "ricardo-santos",
+      "round": 10,
+      "kind": "fine",
+      "paidAt": null
+    },
+    {
+      "player": "jose-magrinho",
+      "round": 10,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "david-freixa",
+      "round": 11,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "david-freixa",
+      "round": 11,
+      "kind": "fine",
+      "paidAt": null
+    },
+    {
+      "player": "diogo-cardinhos",
+      "round": 11,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "filipe-galveias",
+      "round": 11,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "miguel-fradinho",
+      "round": 11,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "pedro-regouga",
+      "round": 11,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "joao-facas",
+      "round": 11,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "jose-magrinho",
+      "round": 11,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "ricardo-pe-leve",
+      "round": 11,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "ricardo-pe-leve",
+      "round": 11,
+      "kind": "fine",
+      "paidAt": null
+    },
+    {
+      "player": "joao-ovelheira",
+      "round": 11,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "pedro-lascas",
+      "round": 11,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "carlos-carvalho",
+      "round": 11,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "carlos-carvalho",
+      "round": 11,
+      "kind": "fine",
+      "paidAt": null
+    },
+    {
+      "player": "alexandre-rodrigues",
+      "round": 11,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "ricardo-santos",
+      "round": 11,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "pedro-gaitas",
+      "round": 11,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "pedro-gaitas",
+      "round": 11,
+      "kind": "fine",
+      "paidAt": null
+    },
+    {
+      "player": "pedro-lascas",
+      "round": 12,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "filipe-galveias",
+      "round": 12,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "filipe-galveias",
+      "round": 12,
+      "kind": "fine",
+      "paidAt": null
+    },
+    {
+      "player": "carlos-carvalho",
+      "round": 12,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "miguel-fradinho",
+      "round": 12,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "pedro-regouga",
+      "round": 12,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "joao-ovelheira",
+      "round": 12,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "diogo-cardinhos",
+      "round": 12,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "joao-facas",
+      "round": 12,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "david-freixa",
+      "round": 12,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "ricardo-pe-leve",
+      "round": 12,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "pedro-gaitas",
+      "round": 12,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "ricardo-santos",
+      "round": 12,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "ricardo-santos",
+      "round": 12,
+      "kind": "fine",
+      "paidAt": null
+    },
+    {
+      "player": "alexandre-rodrigues",
+      "round": 12,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "alexandre-rodrigues",
+      "round": 12,
+      "kind": "fine",
+      "paidAt": null
+    },
+    {
+      "player": "jose-magrinho",
+      "round": 12,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "pedro-regouga",
+      "round": 13,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "pedro-regouga",
+      "round": 13,
+      "kind": "fine",
+      "paidAt": null
+    },
+    {
+      "player": "miguel-fradinho",
+      "round": 13,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "diogo-cardinhos",
+      "round": 13,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "pedro-lascas",
+      "round": 13,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "david-freixa",
+      "round": 13,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "filipe-galveias",
+      "round": 13,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "ricardo-pe-leve",
+      "round": 13,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "jose-magrinho",
+      "round": 13,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "jose-magrinho",
+      "round": 13,
+      "kind": "fine",
+      "paidAt": null
+    },
+    {
+      "player": "carlos-carvalho",
+      "round": 13,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "carlos-carvalho",
+      "round": 13,
+      "kind": "fine",
+      "paidAt": null
+    },
+    {
+      "player": "alexandre-rodrigues",
+      "round": 13,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "alexandre-rodrigues",
+      "round": 13,
+      "kind": "fine",
+      "paidAt": null
+    },
+    {
+      "player": "pedro-gaitas",
+      "round": 13,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "pedro-gaitas",
+      "round": 13,
+      "kind": "fine",
+      "paidAt": null
+    },
+    {
+      "player": "ricardo-santos",
+      "round": 13,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "ricardo-santos",
+      "round": 13,
+      "kind": "fine",
+      "paidAt": null
+    },
+    {
+      "player": "joao-facas",
+      "round": 13,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "joao-facas",
+      "round": 13,
+      "kind": "fine",
+      "paidAt": null
+    },
+    {
+      "player": "joao-ovelheira",
+      "round": 13,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "miguel-fradinho",
+      "round": 14,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "pedro-lascas",
+      "round": 14,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "pedro-lascas",
+      "round": 14,
+      "kind": "fine",
+      "paidAt": null
+    },
+    {
+      "player": "alexandre-rodrigues",
+      "round": 14,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "ricardo-pe-leve",
+      "round": 14,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "diogo-cardinhos",
+      "round": 14,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "filipe-galveias",
+      "round": 14,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "pedro-regouga",
+      "round": 14,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "pedro-regouga",
+      "round": 14,
+      "kind": "fine",
+      "paidAt": null
+    },
+    {
+      "player": "jose-magrinho",
+      "round": 14,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "jose-magrinho",
+      "round": 14,
+      "kind": "fine",
+      "paidAt": null
+    },
+    {
+      "player": "david-freixa",
+      "round": 14,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "david-freixa",
+      "round": 14,
+      "kind": "fine",
+      "paidAt": null
+    },
+    {
+      "player": "carlos-carvalho",
+      "round": 14,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "joao-facas",
+      "round": 14,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "joao-ovelheira",
+      "round": 14,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "joao-ovelheira",
+      "round": 14,
+      "kind": "fine",
+      "paidAt": null
+    },
+    {
+      "player": "pedro-gaitas",
+      "round": 14,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "ricardo-santos",
+      "round": 14,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "pedro-gaitas",
+      "round": 15,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "pedro-gaitas",
+      "round": 15,
+      "kind": "fine",
+      "paidAt": null
+    },
+    {
+      "player": "miguel-fradinho",
+      "round": 15,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "filipe-galveias",
+      "round": 15,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "carlos-carvalho",
+      "round": 15,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "carlos-carvalho",
+      "round": 15,
+      "kind": "fine",
+      "paidAt": null
+    },
+    {
+      "player": "ricardo-pe-leve",
+      "round": 15,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "alexandre-rodrigues",
+      "round": 15,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "alexandre-rodrigues",
+      "round": 15,
+      "kind": "fine",
+      "paidAt": null
+    },
+    {
+      "player": "jose-magrinho",
+      "round": 15,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "ricardo-santos",
+      "round": 15,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "pedro-regouga",
+      "round": 15,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "pedro-regouga",
+      "round": 15,
+      "kind": "fine",
+      "paidAt": null
+    },
+    {
+      "player": "joao-facas",
+      "round": 15,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "diogo-cardinhos",
+      "round": 15,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "diogo-cardinhos",
+      "round": 15,
+      "kind": "fine",
+      "paidAt": null
+    },
+    {
+      "player": "pedro-lascas",
+      "round": 15,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "pedro-lascas",
+      "round": 15,
+      "kind": "fine",
+      "paidAt": null
+    },
+    {
+      "player": "joao-ovelheira",
+      "round": 15,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "joao-ovelheira",
+      "round": 15,
+      "kind": "fine",
+      "paidAt": null
+    },
+    {
+      "player": "david-freixa",
+      "round": 15,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "diogo-cardinhos",
+      "round": 16,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "miguel-fradinho",
+      "round": 16,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "miguel-fradinho",
+      "round": 16,
+      "kind": "fine",
+      "paidAt": null
+    },
+    {
+      "player": "joao-ovelheira",
+      "round": 16,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "joao-ovelheira",
+      "round": 16,
+      "kind": "fine",
+      "paidAt": null
+    },
+    {
+      "player": "pedro-regouga",
+      "round": 16,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "david-freixa",
+      "round": 16,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "ricardo-pe-leve",
+      "round": 16,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "jose-magrinho",
+      "round": 16,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "alexandre-rodrigues",
+      "round": 16,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "alexandre-rodrigues",
+      "round": 16,
+      "kind": "fine",
+      "paidAt": null
+    },
+    {
+      "player": "joao-facas",
+      "round": 16,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "joao-facas",
+      "round": 16,
+      "kind": "fine",
+      "paidAt": null
+    },
+    {
+      "player": "filipe-galveias",
+      "round": 16,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "pedro-lascas",
+      "round": 16,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "pedro-lascas",
+      "round": 16,
+      "kind": "fine",
+      "paidAt": null
+    },
+    {
+      "player": "carlos-carvalho",
+      "round": 16,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "ricardo-santos",
+      "round": 16,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "ricardo-santos",
+      "round": 16,
+      "kind": "fine",
+      "paidAt": null
+    },
+    {
+      "player": "pedro-gaitas",
+      "round": 16,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "pedro-gaitas",
+      "round": 16,
+      "kind": "fine",
+      "paidAt": null
+    },
+    {
+      "player": "jose-magrinho",
+      "round": 17,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "jose-magrinho",
+      "round": 17,
+      "kind": "fine",
+      "paidAt": null
+    },
+    {
+      "player": "joao-ovelheira",
+      "round": 17,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "pedro-regouga",
+      "round": 17,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "carlos-carvalho",
+      "round": 17,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "carlos-carvalho",
+      "round": 17,
+      "kind": "fine",
+      "paidAt": null
+    },
+    {
+      "player": "filipe-galveias",
+      "round": 17,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "miguel-fradinho",
+      "round": 17,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "miguel-fradinho",
+      "round": 17,
+      "kind": "fine",
+      "paidAt": null
+    },
+    {
+      "player": "alexandre-rodrigues",
+      "round": 17,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "alexandre-rodrigues",
+      "round": 17,
+      "kind": "fine",
+      "paidAt": null
+    },
+    {
+      "player": "pedro-gaitas",
+      "round": 17,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "pedro-lascas",
+      "round": 17,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "pedro-lascas",
+      "round": 17,
+      "kind": "fine",
+      "paidAt": null
+    },
+    {
+      "player": "ricardo-santos",
+      "round": 17,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "ricardo-pe-leve",
+      "round": 17,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "david-freixa",
+      "round": 17,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "joao-facas",
+      "round": 17,
+      "kind": "fee",
+      "paidAt": null
+    },
+    {
+      "player": "diogo-cardinhos",
+      "round": 17,
+      "kind": "late_fine",
+      "paidAt": null,
+      "note": "imported from Season 4 workbook"
+    }
+  ]
+}

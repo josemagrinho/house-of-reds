@@ -1,0 +1,1014 @@
+{
+  "teams": [
+    {
+      "id": "ac-milan",
+      "name": "AC Milan",
+      "aliases": []
+    },
+    {
+      "id": "academica",
+      "name": "Academica",
+      "aliases": []
+    },
+    {
+      "id": "academico-de-viseu",
+      "name": "Academico de Viseu",
+      "aliases": []
+    },
+    {
+      "id": "aek-athens",
+      "name": "AEK Athens",
+      "aliases": []
+    },
+    {
+      "id": "agf-aarhus",
+      "name": "AGF Aarhus",
+      "aliases": []
+    },
+    {
+      "id": "al-ahli",
+      "name": "Al Ahli",
+      "aliases": []
+    },
+    {
+      "id": "al-hilal",
+      "name": "Al Hilal",
+      "aliases": []
+    },
+    {
+      "id": "al-nasr",
+      "name": "Al Nasr",
+      "aliases": []
+    },
+    {
+      "id": "al-shabab",
+      "name": "Al Shabab",
+      "aliases": []
+    },
+    {
+      "id": "alaves",
+      "name": "Alaves",
+      "aliases": []
+    },
+    {
+      "id": "alverca",
+      "name": "Alverca",
+      "aliases": []
+    },
+    {
+      "id": "amed-sportif-faaliyetler",
+      "name": "Amed Sportif Faaliyetler",
+      "aliases": []
+    },
+    {
+      "id": "anderlecht",
+      "name": "Anderlecht",
+      "aliases": []
+    },
+    {
+      "id": "andorra",
+      "name": "Andorra",
+      "aliases": []
+    },
+    {
+      "id": "ararat-armenia",
+      "name": "Ararat Armenia",
+      "aliases": []
+    },
+    {
+      "id": "arouca",
+      "name": "Arouca",
+      "aliases": []
+    },
+    {
+      "id": "arsenal",
+      "name": "Arsenal",
+      "aliases": []
+    },
+    {
+      "id": "as-roma",
+      "name": "AS Roma",
+      "aliases": []
+    },
+    {
+      "id": "aston-villa",
+      "name": "Aston Villa",
+      "aliases": []
+    },
+    {
+      "id": "atalanta",
+      "name": "Atalanta",
+      "aliases": []
+    },
+    {
+      "id": "athletic-bilbao",
+      "name": "Athletic Bilbao",
+      "aliases": []
+    },
+    {
+      "id": "atletico-madrid",
+      "name": "Atletico Madrid",
+      "aliases": ["Atletico de Madrid"]
+    },
+    {
+      "id": "augsburg",
+      "name": "Augsburg",
+      "aliases": []
+    },
+    {
+      "id": "auxerre",
+      "name": "Auxerre",
+      "aliases": []
+    },
+    {
+      "id": "az-alkmaar",
+      "name": "AZ Alkmaar",
+      "aliases": []
+    },
+    {
+      "id": "barcelona",
+      "name": "Barcelona",
+      "aliases": []
+    },
+    {
+      "id": "bayer-leverkusen",
+      "name": "Bayer Leverkusen",
+      "aliases": []
+    },
+    {
+      "id": "bayern-munique",
+      "name": "Bayern Munique",
+      "aliases": []
+    },
+    {
+      "id": "beitar-jerusalem",
+      "name": "Beitar Jerusalem",
+      "aliases": []
+    },
+    {
+      "id": "benfica",
+      "name": "Benfica",
+      "aliases": []
+    },
+    {
+      "id": "besiktas",
+      "name": "Besiktas",
+      "aliases": []
+    },
+    {
+      "id": "beveren",
+      "name": "Beveren",
+      "aliases": []
+    },
+    {
+      "id": "birmingham",
+      "name": "Birmingham",
+      "aliases": []
+    },
+    {
+      "id": "boca-juniors",
+      "name": "Boca Juniors",
+      "aliases": []
+    },
+    {
+      "id": "bodo-glimt",
+      "name": "Bodo/Glimt",
+      "aliases": ["Bodo/Glint"]
+    },
+    {
+      "id": "bologna",
+      "name": "Bologna",
+      "aliases": []
+    },
+    {
+      "id": "bolton",
+      "name": "Bolton",
+      "aliases": []
+    },
+    {
+      "id": "borussia-dortmund",
+      "name": "Borussia Dortmund",
+      "aliases": []
+    },
+    {
+      "id": "bournemouth",
+      "name": "Bournemouth",
+      "aliases": []
+    },
+    {
+      "id": "boyaca-chico",
+      "name": "Boyaca Chico",
+      "aliases": []
+    },
+    {
+      "id": "braga",
+      "name": "Braga",
+      "aliases": []
+    },
+    {
+      "id": "brentford",
+      "name": "Brentford",
+      "aliases": []
+    },
+    {
+      "id": "brest",
+      "name": "Brest",
+      "aliases": []
+    },
+    {
+      "id": "brighton",
+      "name": "Brighton",
+      "aliases": []
+    },
+    {
+      "id": "brondby-if",
+      "name": "Brondby IF",
+      "aliases": []
+    },
+    {
+      "id": "burgos",
+      "name": "Burgos",
+      "aliases": []
+    },
+    {
+      "id": "burnley",
+      "name": "Burnley",
+      "aliases": []
+    },
+    {
+      "id": "cagliari",
+      "name": "Cagliari",
+      "aliases": []
+    },
+    {
+      "id": "casa-pia",
+      "name": "Casa Pia",
+      "aliases": []
+    },
+    {
+      "id": "celta-vigo",
+      "name": "Celta Vigo",
+      "aliases": []
+    },
+    {
+      "id": "celtic",
+      "name": "Celtic",
+      "aliases": []
+    },
+    {
+      "id": "central-cordoba",
+      "name": "Central Cordoba",
+      "aliases": []
+    },
+    {
+      "id": "chelsea",
+      "name": "Chelsea",
+      "aliases": []
+    },
+    {
+      "id": "club-brugge",
+      "name": "Club Brugge",
+      "aliases": []
+    },
+    {
+      "id": "como",
+      "name": "Como",
+      "aliases": []
+    },
+    {
+      "id": "corvinul-hunedoara",
+      "name": "Corvinul Hunedoara",
+      "aliases": []
+    },
+    {
+      "id": "coventry",
+      "name": "Coventry",
+      "aliases": []
+    },
+    {
+      "id": "crystal-palace",
+      "name": "Crystal Palace",
+      "aliases": []
+    },
+    {
+      "id": "cska-sofia",
+      "name": "CSKA Sofia",
+      "aliases": []
+    },
+    {
+      "id": "darmstadt",
+      "name": "Darmstadt",
+      "aliases": []
+    },
+    {
+      "id": "deportivo-coruna",
+      "name": "Deportivo Coruna",
+      "aliases": []
+    },
+    {
+      "id": "dinamo-dresden",
+      "name": "Dinamo Dresden",
+      "aliases": []
+    },
+    {
+      "id": "dinamo-zagreb",
+      "name": "Dinamo Zagreb",
+      "aliases": []
+    },
+    {
+      "id": "diriyah-club",
+      "name": "Diriyah Club",
+      "aliases": []
+    },
+    {
+      "id": "dunkerque",
+      "name": "Dunkerque",
+      "aliases": ["Dunkerkue"]
+    },
+    {
+      "id": "el-gounah",
+      "name": "El Gounah",
+      "aliases": []
+    },
+    {
+      "id": "elche",
+      "name": "Elche",
+      "aliases": []
+    },
+    {
+      "id": "elversberg",
+      "name": "Elversberg",
+      "aliases": []
+    },
+    {
+      "id": "espanhol",
+      "name": "Espanhol",
+      "aliases": []
+    },
+    {
+      "id": "estoril",
+      "name": "Estoril",
+      "aliases": []
+    },
+    {
+      "id": "estrasburgo",
+      "name": "Estrasburgo",
+      "aliases": []
+    },
+    {
+      "id": "estrela-amadora",
+      "name": "Estrela Amadora",
+      "aliases": []
+    },
+    {
+      "id": "estugarda",
+      "name": "Estugarda",
+      "aliases": []
+    },
+    {
+      "id": "everton",
+      "name": "Everton",
+      "aliases": []
+    },
+    {
+      "id": "famalicao",
+      "name": "Famalicao",
+      "aliases": []
+    },
+    {
+      "id": "fc-dinamo-bucuresti",
+      "name": "FC Dinamo Bucuresti",
+      "aliases": []
+    },
+    {
+      "id": "felgueiras",
+      "name": "Felgueiras",
+      "aliases": []
+    },
+    {
+      "id": "fenerbahce",
+      "name": "Fenerbahce",
+      "aliases": []
+    },
+    {
+      "id": "ferencvaros",
+      "name": "Ferencváros",
+      "aliases": []
+    },
+    {
+      "id": "feyenoord",
+      "name": "Feyenoord",
+      "aliases": []
+    },
+    {
+      "id": "fiorentina",
+      "name": "Fiorentina",
+      "aliases": []
+    },
+    {
+      "id": "fortuna-sittard",
+      "name": "Fortuna Sittard",
+      "aliases": []
+    },
+    {
+      "id": "friburgo",
+      "name": "Friburgo",
+      "aliases": []
+    },
+    {
+      "id": "frosinone",
+      "name": "Frosinone",
+      "aliases": []
+    },
+    {
+      "id": "galatasaray",
+      "name": "Galatasaray",
+      "aliases": []
+    },
+    {
+      "id": "genk",
+      "name": "Genk",
+      "aliases": []
+    },
+    {
+      "id": "genova",
+      "name": "Génova",
+      "aliases": []
+    },
+    {
+      "id": "gent",
+      "name": "Gent",
+      "aliases": []
+    },
+    {
+      "id": "gil-vicente",
+      "name": "Gil Vicente",
+      "aliases": []
+    },
+    {
+      "id": "hajduk-split",
+      "name": "Hajduk Split",
+      "aliases": []
+    },
+    {
+      "id": "hamburgo-hsv",
+      "name": "Hamburgo HSV",
+      "aliases": []
+    },
+    {
+      "id": "hapoel-beer-sheva",
+      "name": "Hapoel Beer Sheva",
+      "aliases": []
+    },
+    {
+      "id": "hapoel-katamon",
+      "name": "Hapoel Katamon",
+      "aliases": []
+    },
+    {
+      "id": "hertha-berlim",
+      "name": "Hertha Berlim",
+      "aliases": []
+    },
+    {
+      "id": "hoffenheim",
+      "name": "Hoffenheim",
+      "aliases": []
+    },
+    {
+      "id": "hull",
+      "name": "Hull",
+      "aliases": []
+    },
+    {
+      "id": "inter-milan",
+      "name": "Inter Milan",
+      "aliases": []
+    },
+    {
+      "id": "internacional-de-bogota",
+      "name": "Internacional de Bogota",
+      "aliases": []
+    },
+    {
+      "id": "ironi-kiryat-shmona",
+      "name": "Ironi Kiryat Shmona",
+      "aliases": []
+    },
+    {
+      "id": "ironi-tiberias",
+      "name": "Ironi Tiberias",
+      "aliases": []
+    },
+    {
+      "id": "jablonec",
+      "name": "Jablonec",
+      "aliases": []
+    },
+    {
+      "id": "juventus",
+      "name": "Juventus",
+      "aliases": []
+    },
+    {
+      "id": "karlsruhe",
+      "name": "Karlsruhe",
+      "aliases": []
+    },
+    {
+      "id": "kashiwa-reysol",
+      "name": "Kashiwa Reysol",
+      "aliases": []
+    },
+    {
+      "id": "konyaspor",
+      "name": "Konyaspor",
+      "aliases": []
+    },
+    {
+      "id": "kortrijk",
+      "name": "Kortrijk",
+      "aliases": []
+    },
+    {
+      "id": "ks-wieczysta-krakow",
+      "name": "KS Wieczysta Krakow",
+      "aliases": []
+    },
+    {
+      "id": "lask-linz",
+      "name": "LASK Linz",
+      "aliases": []
+    },
+    {
+      "id": "lazio",
+      "name": "Lazio",
+      "aliases": []
+    },
+    {
+      "id": "le-havre",
+      "name": "Le Havre",
+      "aliases": []
+    },
+    {
+      "id": "le-mans-fc",
+      "name": "Le Mans FC",
+      "aliases": []
+    },
+    {
+      "id": "lecce",
+      "name": "Lecce",
+      "aliases": []
+    },
+    {
+      "id": "lech-poznan",
+      "name": "Lech Poznan",
+      "aliases": []
+    },
+    {
+      "id": "leeds",
+      "name": "Leeds",
+      "aliases": []
+    },
+    {
+      "id": "legia-varsovia",
+      "name": "Legia Varsovia",
+      "aliases": []
+    },
+    {
+      "id": "lens",
+      "name": "Lens",
+      "aliases": []
+    },
+    {
+      "id": "levante",
+      "name": "Levante",
+      "aliases": []
+    },
+    {
+      "id": "levski-sofia",
+      "name": "Levski Sofia",
+      "aliases": []
+    },
+    {
+      "id": "lille",
+      "name": "Lille",
+      "aliases": []
+    },
+    {
+      "id": "lillestrom",
+      "name": "Lillestrom",
+      "aliases": []
+    },
+    {
+      "id": "linfield",
+      "name": "Linfield",
+      "aliases": []
+    },
+    {
+      "id": "liverpool",
+      "name": "Liverpool",
+      "aliases": []
+    },
+    {
+      "id": "llandudno-fc",
+      "name": "Llandudno FC",
+      "aliases": []
+    },
+    {
+      "id": "lorient",
+      "name": "Lorient",
+      "aliases": []
+    },
+    {
+      "id": "lusitania-lourosa",
+      "name": "Lusitania Lourosa",
+      "aliases": []
+    },
+    {
+      "id": "lyon",
+      "name": "Lyon",
+      "aliases": []
+    },
+    {
+      "id": "maccabi-netanya",
+      "name": "Maccabi Netanya",
+      "aliases": []
+    },
+    {
+      "id": "maccabi-tel-aviv",
+      "name": "Maccabi Tel-Aviv",
+      "aliases": []
+    },
+    {
+      "id": "machida-zelvia",
+      "name": "Machida Zelvia",
+      "aliases": []
+    },
+    {
+      "id": "mainz",
+      "name": "Mainz",
+      "aliases": []
+    },
+    {
+      "id": "manchester-city",
+      "name": "Manchester City",
+      "aliases": []
+    },
+    {
+      "id": "manchester-united",
+      "name": "Manchester United",
+      "aliases": []
+    },
+    {
+      "id": "maritimo",
+      "name": "Maritimo",
+      "aliases": []
+    },
+    {
+      "id": "marselha",
+      "name": "Marselha",
+      "aliases": []
+    },
+    {
+      "id": "modena",
+      "name": "Modena",
+      "aliases": []
+    },
+    {
+      "id": "monaco",
+      "name": "Monaco",
+      "aliases": []
+    },
+    {
+      "id": "monza",
+      "name": "Monza",
+      "aliases": []
+    },
+    {
+      "id": "moreirense",
+      "name": "Moreirense",
+      "aliases": []
+    },
+    {
+      "id": "nacional",
+      "name": "Nacional",
+      "aliases": []
+    },
+    {
+      "id": "napoles",
+      "name": "Napoles",
+      "aliases": []
+    },
+    {
+      "id": "nk-slaven-belupo",
+      "name": "NK Slaven Belupo",
+      "aliases": []
+    },
+    {
+      "id": "nottingham-forest",
+      "name": "Nottingham Forest",
+      "aliases": []
+    },
+    {
+      "id": "nuremberg",
+      "name": "Nuremberg",
+      "aliases": ["Nurembeg"]
+    },
+    {
+      "id": "ofi-crete",
+      "name": "OFI Crete",
+      "aliases": []
+    },
+    {
+      "id": "omonia-nicosia",
+      "name": "Omonia Nicosia",
+      "aliases": []
+    },
+    {
+      "id": "padova",
+      "name": "Padova",
+      "aliases": []
+    },
+    {
+      "id": "paris-fc",
+      "name": "Paris FC",
+      "aliases": []
+    },
+    {
+      "id": "parma",
+      "name": "Parma",
+      "aliases": []
+    },
+    {
+      "id": "pec-zwolle",
+      "name": "PEC Zwolle",
+      "aliases": []
+    },
+    {
+      "id": "penafiel",
+      "name": "Penafiel",
+      "aliases": []
+    },
+    {
+      "id": "philadelphia-union",
+      "name": "Philadelphia Union",
+      "aliases": []
+    },
+    {
+      "id": "portadown",
+      "name": "Portadown",
+      "aliases": []
+    },
+    {
+      "id": "porto",
+      "name": "Porto",
+      "aliases": []
+    },
+    {
+      "id": "psg",
+      "name": "PSG",
+      "aliases": []
+    },
+    {
+      "id": "psv-eindhoven",
+      "name": "PSV Eindhoven",
+      "aliases": []
+    },
+    {
+      "id": "racing-santander",
+      "name": "Racing Santander",
+      "aliases": []
+    },
+    {
+      "id": "randers-fc",
+      "name": "Randers FC",
+      "aliases": []
+    },
+    {
+      "id": "rayo-vallecano",
+      "name": "Rayo Vallecano",
+      "aliases": []
+    },
+    {
+      "id": "rb-leipzig",
+      "name": "RB Leipzig",
+      "aliases": []
+    },
+    {
+      "id": "rb-salzburg",
+      "name": "RB Salzburg",
+      "aliases": []
+    },
+    {
+      "id": "real-betis",
+      "name": "Real Betis",
+      "aliases": []
+    },
+    {
+      "id": "real-madrid",
+      "name": "Real Madrid",
+      "aliases": []
+    },
+    {
+      "id": "real-sociedad",
+      "name": "Real Sociedad",
+      "aliases": []
+    },
+    {
+      "id": "rennes",
+      "name": "Rennes",
+      "aliases": []
+    },
+    {
+      "id": "riga-fc",
+      "name": "Riga FC",
+      "aliases": []
+    },
+    {
+      "id": "rio-ave",
+      "name": "Rio Ave",
+      "aliases": []
+    },
+    {
+      "id": "sabah-fk",
+      "name": "Sabah FK",
+      "aliases": []
+    },
+    {
+      "id": "saint-etienne",
+      "name": "Saint-Etienne",
+      "aliases": []
+    },
+    {
+      "id": "santa-clara",
+      "name": "Santa Clara",
+      "aliases": []
+    },
+    {
+      "id": "sassuolo",
+      "name": "Sassuolo",
+      "aliases": []
+    },
+    {
+      "id": "sc-heerenveen",
+      "name": "SC Heerenveen",
+      "aliases": []
+    },
+    {
+      "id": "schalke-04",
+      "name": "Schalke 04",
+      "aliases": []
+    },
+    {
+      "id": "shakhtar-donetsk",
+      "name": "Shakhtar Donetsk",
+      "aliases": []
+    },
+    {
+      "id": "slavia-prague",
+      "name": "Slavia Prague",
+      "aliases": []
+    },
+    {
+      "id": "slovan-bratislava",
+      "name": "Slovan Bratislava",
+      "aliases": []
+    },
+    {
+      "id": "smouha-sc",
+      "name": "Smouha SC",
+      "aliases": []
+    },
+    {
+      "id": "sparta-prague",
+      "name": "Sparta Prague",
+      "aliases": []
+    },
+    {
+      "id": "sporting-cp",
+      "name": "Sporting CP",
+      "aliases": []
+    },
+    {
+      "id": "sporting-kansas-city",
+      "name": "Sporting Kansas City",
+      "aliases": []
+    },
+    {
+      "id": "sturm-graz",
+      "name": "Sturm Graz",
+      "aliases": []
+    },
+    {
+      "id": "sunderland",
+      "name": "Sunderland",
+      "aliases": []
+    },
+    {
+      "id": "swansea",
+      "name": "Swansea",
+      "aliases": []
+    },
+    {
+      "id": "the-new-saints-fc",
+      "name": "The New Saints FC",
+      "aliases": []
+    },
+    {
+      "id": "tondela",
+      "name": "Tondela",
+      "aliases": []
+    },
+    {
+      "id": "torino",
+      "name": "Torino",
+      "aliases": []
+    },
+    {
+      "id": "torreense",
+      "name": "Torreense",
+      "aliases": []
+    },
+    {
+      "id": "tottenham",
+      "name": "Tottenham",
+      "aliases": []
+    },
+    {
+      "id": "toulouse",
+      "name": "Toulouse",
+      "aliases": []
+    },
+    {
+      "id": "trabzonspor",
+      "name": "Trabzonspor",
+      "aliases": []
+    },
+    {
+      "id": "udinese",
+      "name": "Udinese",
+      "aliases": []
+    },
+    {
+      "id": "union-berlin",
+      "name": "Union Berlin",
+      "aliases": []
+    },
+    {
+      "id": "union-saint-gilloise",
+      "name": "Union Saint-Gilloise",
+      "aliases": []
+    },
+    {
+      "id": "valencia",
+      "name": "Valencia",
+      "aliases": []
+    },
+    {
+      "id": "venezia",
+      "name": "Venezia",
+      "aliases": []
+    },
+    {
+      "id": "viking-fk",
+      "name": "Viking FK",
+      "aliases": []
+    },
+    {
+      "id": "viktoria-plzen",
+      "name": "Viktoria Plzen",
+      "aliases": []
+    },
+    {
+      "id": "villarreal",
+      "name": "Villarreal",
+      "aliases": []
+    },
+    {
+      "id": "vitoria-de-guimaraes",
+      "name": "Vitoria de Guimaraes",
+      "aliases": []
+    },
+    {
+      "id": "wisla-krakow",
+      "name": "Wisla Krakow",
+      "aliases": []
+    },
+    {
+      "id": "wolfsburgo",
+      "name": "Wolfsburgo",
+      "aliases": []
+    },
+    {
+      "id": "wolves",
+      "name": "Wolves",
+      "aliases": []
+    },
+    {
+      "id": "zulte-waregem",
+      "name": "Zulte Waregem",
+      "aliases": []
+    }
+  ]
+}

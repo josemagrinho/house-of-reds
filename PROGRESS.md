@@ -15,8 +15,8 @@ This file is the single source of truth for project status. It lives in the repo
 | ID | Milestone | Depends on | Status | Session / PR | Notes |
 |---|---|---|---|---|---|
 | M0 | Foundations: scaffold, CI, empty site on Pages | none | 🟩 Done | `main` | Scaffold, placeholder shell, CI & Pages deploy live |
-| M1 | Data: schemas, import, parity tests | M0 | ⬜ Not started | | Ready to start |
-| M2 | Stats engine | M1 | ⬜ Not started | | |
+| M1 | Data: schemas, import, parity tests | M0 | 🟩 Done | `main` | Zod schemas, validator, Season 4 data & parity tests |
+| M2 | Stats engine | M1 | ⬜ Not started | | Ready to start |
 | M3 | Public site | M2 | ⬜ Not started | | |
 | M4 | Admin shell: PAT login, commit engine | M0, M1 schemas | ⬜ Not started | | Can run in parallel with M2/M3 |
 | M5 | Admin round workflow | M2, M4 | ⬜ Not started | | |
@@ -63,6 +63,29 @@ How to verify: <exact commands or URLs>
 Known issues / follow-ups: <bullets>
 Next session needs to know: <anything non-obvious>
 ```
+
+### M1 — Data — 2026-12-15
+Status: Done
+Branch or PR: `main`
+What was built:
+- Added Zod v4 schemas (`schema/common.ts`, `schema/master.ts`, `schema/season.ts`, `schema/round.ts`, `schema/payments.ts`, `schema/index.ts`) covering all master files, season config, rounds (including `note`, `kickoffAt`, `no_bet`, `lateFines`, `multipleOverrides`), and payments.
+- Implemented cross-file invariant checker (`schema/invariants.ts`) and CLI validator (`scripts/validate.ts`, `pnpm validate`) checking uniqueness, foreign keys, `home !== away`, `odds >= 1.01`, draw/tip alignment, settled-round completeness, market period/selection validity, payment-to-owed-item integrity, and duplicate-match soft warnings.
+- Implemented `scripts/import-xlsx.ts` using `exceljs` to import `House_of_Reds___Season_4.xlsx` with explicit competition mapping, team deduplication/alias/casing cleanup, lossless tip string splitting (`market`/`period`/`selection`), column M notes, inferred `no_bet` multiples, Multiple 1A booster override (`19.49`), late fines, and filtered payments (ignoring 152 spurious `Fine Paid = TRUE` cells on non-lost rows).
+- Generated and committed Season 4 JSON dataset under `data/master/*.json` and `data/seasons/s4/` (14 players, 202 teams, 30 competitions, 24 markets, 19 rounds, 266 tips, 3 late fines, 324 payments) after user approval of the import report.
+- Added unit tests for schemas/invariants (`tests/schema.test.ts`) and full Season 4 parity tests (`tests/parity.test.ts`) verifying every `plan.md` §12 benchmark target.
+Decisions made (and why): none (followed D-1 through D-11).
+Deviations from plan.md: none.
+Tests: `pnpm test` passes all 34 tests (9 in `tests/schema.test.ts`, 8 in `tests/parity.test.ts`, 17 in `tests/routes.test.tsx`). `pnpm typecheck`, `pnpm lint`, `pnpm format:check`, `pnpm validate`, and `pnpm build` all pass with 0 errors and 0 warnings.
+How to verify:
+- Local: `pnpm typecheck && pnpm lint && pnpm format:check && pnpm validate && pnpm test && pnpm build`
+- Re-run import: `pnpm exec tsx scripts/import-xlsx.ts <path-to-House_of_Reds___Season_4.xlsx>`
+Known issues / follow-ups:
+- `scripts/build-data.ts` remains a placeholder until M3 (public site data bundle).
+- `src/domain` stats engine is next (M2); `tests/parity.test.ts` currently uses inline calculations for M1 data verification and can be complemented or expanded by M2 domain tests.
+Next session needs to know:
+- Ready to start **M2 — Stats engine** (`src/domain/`, `plan.md` §7 & §12) or **M4 — Admin shell** in parallel.
+- `schema/` exports all Zod schemas, TypeScript types, `isActiveTip`, and `validateDataset`; `scripts/validate.ts` exports `loadAndValidateDataDir`.
+- `tsconfig.json` has `noUncheckedIndexedAccess` enabled.
 
 ### M0 — Foundations — 2026-12-15
 Status: Done

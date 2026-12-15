@@ -1,0 +1,191 @@
+{
+  "markets": [
+    {
+      "id": "ambas-marcam",
+      "label": "Ambas Marcam",
+      "aliases": [],
+      "allowedPeriods": ["1a Parte & 2a Parte", "TR"],
+      "selections": ["Não & Sim", "Sim"]
+    },
+    {
+      "id": "ambas-marcam-golos",
+      "label": "Ambas Marcam & Golos",
+      "aliases": [],
+      "allowedPeriods": ["TR"],
+      "selections": ["Sim & Acima 2.5"]
+    },
+    {
+      "id": "ambas-marcam-resultado-duplo",
+      "label": "Ambas Marcam & Resultado Duplo",
+      "aliases": [],
+      "allowedPeriods": [null],
+      "selections": ["Não & Empate ou Fora", "Sim & Casa ou Empate", "Sim & Empate ou Fora"]
+    },
+    {
+      "id": "ambas-marcam-ou-golos",
+      "label": "Ambas Marcam OU Golos",
+      "aliases": [],
+      "allowedPeriods": ["TR"],
+      "selections": ["Sim & Acima 2.5 (betclic)"]
+    },
+    {
+      "id": "cantos",
+      "label": "Cantos",
+      "aliases": [],
+      "allowedPeriods": ["1a Parte"],
+      "selections": ["Abaixo 4.5"]
+    },
+    {
+      "id": "cantos-handicap",
+      "label": "Cantos Handicap",
+      "aliases": [],
+      "allowedPeriods": ["TR"],
+      "selections": ["Fora (-2.5)"]
+    },
+    {
+      "id": "duo-de-jogadores-marca-acima-de-1-5",
+      "label": "Duo de jogadores marca acima de 1.5",
+      "aliases": [],
+      "allowedPeriods": [null],
+      "selections": [null]
+    },
+    {
+      "id": "early-win",
+      "label": "Early Win",
+      "aliases": [],
+      "allowedPeriods": [null],
+      "selections": ["Casa", "Fora"]
+    },
+    {
+      "id": "golos",
+      "label": "Golos",
+      "aliases": [],
+      "allowedPeriods": ["2a Parte", "TR"],
+      "selections": [
+        "Abaixo 2.5",
+        "Abaixo 3.5",
+        "Abaixo 5.5",
+        "Acima 0.5",
+        "Acima 1.5",
+        "Acima 2.5"
+      ]
+    },
+    {
+      "id": "golos-equipa",
+      "label": "Golos Equipa",
+      "aliases": ["Golos Equipas"],
+      "allowedPeriods": [null, "1a Parte", "TR"],
+      "selections": ["Casa Acima 0.5", "Casa Acima 1.5", "Fora Acima 0.5"]
+    },
+    {
+      "id": "golos-partes",
+      "label": "Golos Partes",
+      "aliases": [],
+      "allowedPeriods": [null],
+      "selections": ["2a Parte tem mais Golos", "Fora marca em ambas as partes"]
+    },
+    {
+      "id": "jogador-marca-e-equipa-ganha",
+      "label": "Jogador Marca e Equipa Ganha",
+      "aliases": [],
+      "allowedPeriods": [null],
+      "selections": ["Sim"]
+    },
+    {
+      "id": "marcador",
+      "label": "Marcador",
+      "aliases": [],
+      "allowedPeriods": [null],
+      "selections": [null, "Um dos jogadores Marca"]
+    },
+    {
+      "id": "primeira-equipa-a-marcar",
+      "label": "Primeira Equipa a Marcar",
+      "aliases": [],
+      "allowedPeriods": ["2a Parte", "TR"],
+      "selections": ["Casa", "Fora"]
+    },
+    {
+      "id": "resultado",
+      "label": "Resultado",
+      "aliases": [],
+      "allowedPeriods": ["1a Parte", "TR"],
+      "selections": ["Casa", "Empate", "Fora"]
+    },
+    {
+      "id": "resultado-golos",
+      "label": "Resultado & Golos",
+      "aliases": [],
+      "allowedPeriods": ["TR"],
+      "selections": [
+        "Casa & Abaixo 4.5",
+        "Casa & Acima 1.5",
+        "Casa & Acima 2.5",
+        "Fora & Acima 1.5"
+      ]
+    },
+    {
+      "id": "resultado-correto",
+      "label": "Resultado Correto",
+      "aliases": [],
+      "allowedPeriods": ["1a Parte"],
+      "selections": [null]
+    },
+    {
+      "id": "resultado-duplo",
+      "label": "Resultado Duplo",
+      "aliases": [],
+      "allowedPeriods": ["TR"],
+      "selections": ["Casa ou Empate", "Empate ou Fora"]
+    },
+    {
+      "id": "resultado-duplo-golos",
+      "label": "Resultado Duplo & Golos",
+      "aliases": [],
+      "allowedPeriods": ["TR"],
+      "selections": [
+        "Casa ou Empate & Abaixo 4.5",
+        "Casa ou Empate & Acima 1.5",
+        "Casa ou Empate & Acima 2.5",
+        "Casa ou Fora & Abaixo 4.5",
+        "Empate ou Fora & Acima 1.5",
+        "Empate ou Fora & Acima 2.5"
+      ]
+    },
+    {
+      "id": "resultado-equipas",
+      "label": "Resultado Equipas",
+      "aliases": [],
+      "allowedPeriods": [null],
+      "selections": ["Equipa Ganha uma Parte"]
+    },
+    {
+      "id": "resultado-handicap",
+      "label": "Resultado Handicap",
+      "aliases": [],
+      "allowedPeriods": ["TR"],
+      "selections": ["Casa (-1)", "Casa (-2)", "Casa (+2)", "Fora (-1)", "Fora (+5)"]
+    },
+    {
+      "id": "resultado-partes",
+      "label": "Resultado Partes",
+      "aliases": [],
+      "allowedPeriods": ["HT e TR"],
+      "selections": ["Casa e Casa", "Fora e Fora"]
+    },
+    {
+      "id": "sem-sofrer-golos",
+      "label": "Sem Sofrer Golos",
+      "aliases": [],
+      "allowedPeriods": ["2a Parte"],
+      "selections": ["Sim | Casa"]
+    },
+    {
+      "id": "super-sub",
+      "label": "Super Sub",
+      "aliases": [],
+      "allowedPeriods": [null],
+      "selections": [null, "Um dos jogadores Marca"]
+    }
+  ]
+}

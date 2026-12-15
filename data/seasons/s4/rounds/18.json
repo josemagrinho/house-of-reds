@@ -1,0 +1,221 @@
+{
+  "number": 18,
+  "status": "settled",
+  "opensAt": null,
+  "closesAt": null,
+  "draw": {
+    "seed": null,
+    "A": [
+      "jose-magrinho",
+      "pedro-regouga",
+      "pedro-lascas",
+      "david-freixa",
+      "alexandre-rodrigues",
+      "joao-ovelheira",
+      "miguel-fradinho"
+    ],
+    "B": [
+      "filipe-galveias",
+      "joao-facas",
+      "ricardo-santos",
+      "ricardo-pe-leve",
+      "pedro-gaitas",
+      "diogo-cardinhos",
+      "carlos-carvalho"
+    ]
+  },
+  "tips": [
+    {
+      "player": "jose-magrinho",
+      "multiple": "A",
+      "competition": "liga-croacia",
+      "home": "nk-slaven-belupo",
+      "away": "hajduk-split",
+      "market": "early-win",
+      "period": null,
+      "selection": "Fora",
+      "odds": 1.48,
+      "kickoffAt": null,
+      "note": null,
+      "status": "push"
+    },
+    {
+      "player": "pedro-regouga",
+      "multiple": "A",
+      "competition": "primeira-liga",
+      "home": "sporting-cp",
+      "away": "maritimo",
+      "market": "super-sub",
+      "period": null,
+      "selection": null,
+      "odds": 1.45,
+      "kickoffAt": null,
+      "note": null,
+      "status": "lost"
+    },
+    {
+      "player": "pedro-lascas",
+      "multiple": "A",
+      "competition": "serie-a",
+      "home": "monza",
+      "away": "como",
+      "market": "super-sub",
+      "period": null,
+      "selection": "Um dos jogadores Marca",
+      "odds": 1.53,
+      "kickoffAt": null,
+      "note": null,
+      "status": "won"
+    },
+    {
+      "player": "david-freixa",
+      "multiple": "A",
+      "competition": "primeira-liga",
+      "home": "santa-clara",
+      "away": "porto",
+      "market": "early-win",
+      "period": null,
+      "selection": "Fora",
+      "odds": 1.41,
+      "kickoffAt": null,
+      "note": null,
+      "status": "won"
+    },
+    {
+      "player": "alexandre-rodrigues",
+      "multiple": "A",
+      "competition": "ligue-1",
+      "home": "paris-fc",
+      "away": "le-mans-fc",
+      "market": "resultado",
+      "period": "TR",
+      "selection": "Casa",
+      "odds": 1.41,
+      "kickoffAt": null,
+      "note": null,
+      "status": "lost"
+    },
+    {
+      "player": "joao-ovelheira",
+      "multiple": "A",
+      "competition": "serie-a",
+      "home": "lazio",
+      "away": "atalanta",
+      "market": "early-win",
+      "period": null,
+      "selection": "Casa",
+      "odds": 1.85,
+      "kickoffAt": null,
+      "note": null,
+      "status": "lost"
+    },
+    {
+      "player": "miguel-fradinho",
+      "multiple": "A",
+      "competition": "primeira-liga",
+      "home": "estrela-amadora",
+      "away": "gil-vicente",
+      "market": "resultado-duplo",
+      "period": "TR",
+      "selection": "Empate ou Fora",
+      "odds": 1.37,
+      "kickoffAt": null,
+      "note": null,
+      "status": "lost"
+    },
+    {
+      "player": "filipe-galveias",
+      "multiple": "B",
+      "competition": "premier-league",
+      "home": "bournemouth",
+      "away": "hull",
+      "market": "marcador",
+      "period": null,
+      "selection": null,
+      "odds": 2.12,
+      "kickoffAt": null,
+      "note": null,
+      "status": "lost"
+    },
+    {
+      "player": "joao-facas",
+      "multiple": "B",
+      "competition": "la-liga",
+      "home": "racing-santander",
+      "away": "deportivo-coruna",
+      "market": "duo-de-jogadores-marca-acima-de-1-5",
+      "period": null,
+      "selection": null,
+      "odds": 2.65,
+      "kickoffAt": null,
+      "note": null,
+      "status": "lost"
+    },
+    {
+      "player": "ricardo-santos",
+      "multiple": "B",
+      "competition": "ligue-1",
+      "home": "estrasburgo",
+      "away": "lorient",
+      "market": "primeira-equipa-a-marcar",
+      "period": "2a Parte",
+      "selection": "Casa",
+      "odds": 1.96,
+      "kickoffAt": null,
+      "note": null,
+      "status": "lost"
+    },
+    {
+      "player": "ricardo-pe-leve",
+      "multiple": "B",
+      "competition": "premier-league",
+      "home": "brentford",
+      "away": "manchester-city",
+      "market": "resultado",
+      "period": "TR",
+      "selection": "Empate",
+      "odds": 3.7,
+      "kickoffAt": null,
+      "note": null,
+      "status": "won"
+    },
+    {
+      "player": "pedro-gaitas",
+      "multiple": "B",
+      "competition": "primeira-liga",
+      "home": "braga",
+      "away": "arouca",
+      "market": "resultado-duplo-golos",
+      "period": "TR",
+      "selection": "Casa ou Empate & Acima 2.5",
+      "odds": 1.97,
+      "kickoffAt": null,
+      "note": null,
+      "status": "won"
+    },
+    {
+      "player": "diogo-cardinhos",
+      "multiple": "B",
+      "competition": "primeira-liga",
+      "home": "estoril",
+      "away": "vitoria-de-guimaraes",
+      "market": "resultado-duplo",
+      "period": "TR",
+      "selection": "Casa ou Empate",
+      "odds": 1.6,
+      "kickoffAt": null,
+      "note": null,
+      "status": "won"
+    },
+    {
+      "player": "carlos-carvalho",
+      "multiple": "B",
+      "status": "no_bet"
+    }
+  ],
+  "lateFines": [
+    {
+      "player": "carlos-carvalho"
+    }
+  ]
+}

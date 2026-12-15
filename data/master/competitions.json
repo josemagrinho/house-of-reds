@@ -1,0 +1,184 @@
+{
+  "competitions": [
+    {
+      "id": "premier-league",
+      "name": "Premier League",
+      "country": "England",
+      "aliases": []
+    },
+    {
+      "id": "la-liga",
+      "name": "La Liga",
+      "country": "Spain",
+      "aliases": []
+    },
+    {
+      "id": "serie-a",
+      "name": "Serie A",
+      "country": "Italy",
+      "aliases": []
+    },
+    {
+      "id": "bundesliga",
+      "name": "Bundesliga",
+      "country": "Germany",
+      "aliases": []
+    },
+    {
+      "id": "ligue-1",
+      "name": "Ligue 1",
+      "country": "France",
+      "aliases": []
+    },
+    {
+      "id": "primeira-liga",
+      "name": "Primeira Liga",
+      "country": "Portugal",
+      "aliases": []
+    },
+    {
+      "id": "eredivisie",
+      "name": "Eredivisie",
+      "country": "Netherlands",
+      "aliases": []
+    },
+    {
+      "id": "jupiler-pro-league",
+      "name": "Jupiler Pro League",
+      "country": "Belgium",
+      "aliases": ["Jupiler Belgian Pro League"]
+    },
+    {
+      "id": "uefa-champions-league",
+      "name": "UEFA Champions League",
+      "country": "Europe",
+      "aliases": []
+    },
+    {
+      "id": "uefa-europa-league",
+      "name": "UEFA Europa League",
+      "country": "Europe",
+      "aliases": []
+    },
+    {
+      "id": "uefa-conference-league",
+      "name": "UEFA Conference League",
+      "country": "Europe",
+      "aliases": []
+    },
+    {
+      "id": "liga-portugal-2",
+      "name": "Liga Portugal 2",
+      "country": "Portugal",
+      "aliases": []
+    },
+    {
+      "id": "superliga-romenia",
+      "name": "Superliga Roménia",
+      "country": "Romania",
+      "aliases": []
+    },
+    {
+      "id": "liga-arabia-saudita",
+      "name": "Liga Arábia Saudita",
+      "country": "Saudi Arabia",
+      "aliases": []
+    },
+    {
+      "id": "championship",
+      "name": "Championship",
+      "country": "England",
+      "aliases": []
+    },
+    {
+      "id": "liga-argentina",
+      "name": "Liga Argentina",
+      "country": "Argentina",
+      "aliases": []
+    },
+    {
+      "id": "cymru-premier",
+      "name": "Cymru Premier",
+      "country": "Wales",
+      "aliases": ["Liga País de gales Cymru premier"]
+    },
+    {
+      "id": "mls",
+      "name": "MLS",
+      "country": "United States",
+      "aliases": []
+    },
+    {
+      "id": "liga-israel",
+      "name": "Liga Israel",
+      "country": "Israel",
+      "aliases": []
+    },
+    {
+      "id": "liga-japao",
+      "name": "Liga Japão",
+      "country": "Japan",
+      "aliases": []
+    },
+    {
+      "id": "liga-egito",
+      "name": "Liga Egito",
+      "country": "Egypt",
+      "aliases": []
+    },
+    {
+      "id": "liga-turquia",
+      "name": "Liga Turquia",
+      "country": "Turkey",
+      "aliases": []
+    },
+    {
+      "id": "liga-polonia",
+      "name": "Liga Polónia",
+      "country": "Poland",
+      "aliases": []
+    },
+    {
+      "id": "la-liga-2",
+      "name": "La Liga 2",
+      "country": "Spain",
+      "aliases": []
+    },
+    {
+      "id": "liga-dinamarca",
+      "name": "Liga Dinamarca",
+      "country": "Denmark",
+      "aliases": []
+    },
+    {
+      "id": "liga-irlanda-do-norte",
+      "name": "Liga Irlanda do Norte",
+      "country": "Northern Ireland",
+      "aliases": []
+    },
+    {
+      "id": "bundesliga-2",
+      "name": "Bundesliga 2",
+      "country": "Germany",
+      "aliases": []
+    },
+    {
+      "id": "liga-colombia",
+      "name": "Liga Colômbia",
+      "country": "Colombia",
+      "aliases": ["Liga Colombia"]
+    },
+    {
+      "id": "serie-b",
+      "name": "Serie B",
+      "country": "Italy",
+      "aliases": []
+    },
+    {
+      "id": "liga-croacia",
+      "name": "Liga Croácia",
+      "country": "Croatia",
+      "aliases": []
+    }
+  ]
+}
