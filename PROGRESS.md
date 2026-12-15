@@ -14,8 +14,8 @@ This file is the single source of truth for project status. It lives in the repo
 
 | ID | Milestone | Depends on | Status | Session / PR | Notes |
 |---|---|---|---|---|---|
-| M0 | Foundations: scaffold, CI, empty site on Pages | none | ⬜ Not started | | Ready to start (all decisions locked in) |
-| M1 | Data: schemas, import, parity tests | M0 | ⬜ Not started | | Ready once M0 is done |
+| M0 | Foundations: scaffold, CI, empty site on Pages | none | 🟩 Done | `main` | Scaffold, placeholder shell, CI & Pages deploy live |
+| M1 | Data: schemas, import, parity tests | M0 | ⬜ Not started | | Ready to start |
 | M2 | Stats engine | M1 | ⬜ Not started | | |
 | M3 | Public site | M2 | ⬜ Not started | | |
 | M4 | Admin shell: PAT login, commit engine | M0, M1 schemas | ⬜ Not started | | Can run in parallel with M2/M3 |
@@ -63,6 +63,32 @@ How to verify: <exact commands or URLs>
 Known issues / follow-ups: <bullets>
 Next session needs to know: <anything non-obvious>
 ```
+
+### M0 — Foundations — 2026-12-15
+Status: Done
+Branch or PR: `main`
+What was built:
+- Scaffolded Vite 8 + React 19 + TypeScript 6 (strict) + pnpm 12 + Tailwind CSS v4 + shadcn/ui (`radix-nova`, `button`, `sheet`) + React Router 7 (`HashRouter`) + ESLint + Prettier + Vitest (`jsdom` + Testing Library).
+- Created the repository folder layout from `plan.md` §5 (`data/master`, `data/seasons/s4/rounds`, `schema`, `scripts/`, `src/domain`, `src/data`, `src/admin`, `src/i18n`, `src/pages`, `src/components`, `tests`).
+- Added `.github/workflows/ci.yml` (`typecheck`, `lint`, `format:check`, `validate`, `test`, `build`) and `.github/workflows/deploy.yml` (`validate` -> `build` -> `deploy` to GitHub Pages with `base: "/house-of-reds/"`, `pages` concurrency group, and `workflow_dispatch`), and enabled GitHub Pages (`build_type: workflow`).
+- Built the responsive placeholder app shell (`AppShell`) with desktop header nav and mobile drawer (`Sheet`) covering all routes in `plan.md` §9, English UI strings in `src/i18n/en.ts`, and placeholder pages rendering their route names/params.
+- Wrote `README.md` covering local dev commands, CI/deploy workflow, and generating a fine-grained PAT for `/#/admin`.
+Decisions made (and why): none (followed D-1 through D-11).
+Deviations from plan.md:
+- `ci.yml` triggers on `push` to `main` and `workflow_dispatch` in addition to `pull_request` so CI status runs and stays green on `main` as well as PRs.
+- Added `pnpm-workspace.yaml` (`allowBuilds: { esbuild: true }`) for pnpm 12 compatibility.
+- Added no-op placeholder stubs for `scripts/import-xlsx.ts`, `scripts/validate.ts`, and `scripts/build-data.ts` so `pnpm validate` and `deploy.yml` pass before M1/M3.
+Tests: `pnpm test` runs 17 tests in `tests/routes.test.tsx` covering every site-map route, parameter rendering, desktop header nav, mobile nav drawer, and `HashRouter`; all 17 pass. `pnpm typecheck`, `pnpm lint`, `pnpm format:check`, `pnpm validate`, and `pnpm build` also pass.
+How to verify:
+- Local: `pnpm typecheck && pnpm lint && pnpm format:check && pnpm validate && pnpm test && pnpm build` (use `pnpm.cmd` in Windows PowerShell if `.ps1` scripts are restricted).
+- Live: `https://josemagrinho.github.io/house-of-reds/` (plus `#/players`, `#/players/jose-magrinho`, `#/clubs`, `#/clubs/sporting-cp`, `#/tips`, `#/multiples`, `#/rounds`, `#/rounds/19`, `#/stats`, `#/money`, `#/admin`).
+Known issues / follow-ups:
+- `House_of_Reds___Season_4.xlsx` is needed locally for M1 (`scripts/import-xlsx.ts`).
+- `scripts/validate.ts`, `scripts/build-data.ts`, `schema/`, `src/domain/`, `src/data/`, and `src/admin/` are placeholders pending M1–M5.
+Next session needs to know:
+- Ready to start **M1 — Data** (`House_of_Reds___Season_4.xlsx` + `plan.md` §6, §12, §14).
+- Pinned `typescript` to `6.0.3` because `typescript-eslint@8.76.0` supports `<6.1.0`; omitted `baseUrl` from `tsconfig.json` as deprecated in TS 6.
+- pnpm 12 passes script flags directly without `--`, so keep strict flags like `--max-warnings 0` inside `package.json` scripts.
 
 ### Setup — Repo & finalized plans — 2026-12-15
 Status: Done
