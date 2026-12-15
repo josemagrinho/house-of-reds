@@ -1,37 +1,52 @@
+import { resolve } from 'node:path';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { fireEvent, render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { describe, expect, it } from 'vitest';
 import { App, AppRoutes } from '@/App';
+import { PreloadedDatasetProvider } from '@/data';
+import { loadAndValidateDataDir } from '../scripts/validate';
+
+const dataDir = resolve(import.meta.dirname, '..', 'data');
+const { dataset } = loadAndValidateDataDir(dataDir);
 
 function renderAt(path: string) {
+  const queryClient = new QueryClient({
+    defaultOptions: { queries: { retry: false } },
+  });
   return render(
-    <MemoryRouter initialEntries={[path]}>
-      <AppRoutes />
-    </MemoryRouter>,
+    <QueryClientProvider client={queryClient}>
+      <PreloadedDatasetProvider dataset={dataset!}>
+        <MemoryRouter initialEntries={[path]}>
+          <AppRoutes />
+        </MemoryRouter>
+      </PreloadedDatasetProvider>
+    </QueryClientProvider>,
   );
 }
 
-describe('App routes and shell', () => {
+describe('App routes, shell, and public pages (Season 4)', () => {
   it.each([
-    { path: '/', heading: 'Dashboard' },
-    { path: '/players', heading: 'Players' },
-    { path: '/players/jose-magrinho', heading: 'Player', meta: 'jose-magrinho' },
-    { path: '/clubs', heading: 'Clubs' },
-    { path: '/clubs/sporting-cp', heading: 'Club', meta: 'sporting-cp' },
-    { path: '/tips', heading: 'Tips Explorer' },
-    { path: '/multiples', heading: 'Multiples' },
-    { path: '/rounds', heading: 'Rounds' },
-    { path: '/rounds/19', heading: 'Round', meta: '19' },
-    { path: '/stats', heading: 'Overall Stats' },
-    { path: '/money', heading: 'Money' },
+    { path: '/', heading: 'Dashboard', expectedText: '€585.30' },
+    { path: '/players', heading: 'Players', expectedText: 'José Magrinho' },
+    { path: '/players/jose-magrinho', heading: 'José Magrinho', expectedText: '55.6%' },
+    { path: '/clubs', heading: 'Clubs', expectedText: 'Sporting CP' },
+    { path: '/clubs/sporting-cp', heading: 'Sporting CP', expectedText: '9H / 8A' },
+    { path: '/tips', heading: 'Tips Explorer', expectedText: '266' },
+    { path: '/multiples', heading: 'Multiples', expectedText: 'Boosted' },
+    { path: '/rounds', heading: 'Rounds', expectedText: 'Round 19' },
+    { path: '/rounds/1', heading: 'Round 1', expectedText: '19.49' },
+    { path: '/rounds/19', heading: 'Round 19', expectedText: 'Round 19' },
+    { path: '/stats', heading: 'Overall Stats', expectedText: 'By Market' },
+    { path: '/money', heading: 'Money', expectedText: '€590.30' },
     { path: '/admin', heading: 'Admin' },
-    { path: '/admin/draw', heading: 'Admin', meta: '/draw' },
+    { path: '/admin/draw', heading: 'Admin', expectedText: '/draw' },
     { path: '/does-not-exist', heading: 'Page Not Found' },
-  ])('renders $path -> $heading', ({ path, heading, meta }) => {
+  ])('renders $path -> $heading', ({ path, heading, expectedText }) => {
     renderAt(path);
     expect(screen.getByRole('heading', { level: 1, name: heading })).toBeInTheDocument();
-    if (meta) {
-      expect(screen.getByText(meta)).toBeInTheDocument();
+    if (expectedText) {
+      expect(screen.getAllByText(expectedText, { exact: false }).length).toBeGreaterThan(0);
     }
   });
 
@@ -71,7 +86,7 @@ describe('App routes and shell', () => {
 
   it('uses HashRouter at root App', () => {
     window.location.hash = '#/multiples';
-    render(<App />);
+    render(<App preloadedDataset={dataset!} />);
     expect(screen.getByRole('heading', { level: 1, name: 'Multiples' })).toBeInTheDocument();
   });
 });

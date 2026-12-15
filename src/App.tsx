@@ -1,5 +1,9 @@
+import { useState } from 'react';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { HashRouter, Route, Routes } from 'react-router-dom';
+import type { Dataset } from '../schema';
 import { AppShell } from '@/components/AppShell';
+import { PreloadedDatasetProvider } from '@/data';
 import {
   AdminPage,
   ClubDetailPage,
@@ -42,11 +46,33 @@ export function AppRoutes() {
   );
 }
 
-export function App() {
-  return (
+export function App({ preloadedDataset }: { preloadedDataset?: Dataset } = {}) {
+  const [queryClient] = useState(
+    () =>
+      new QueryClient({
+        defaultOptions: {
+          queries: {
+            retry: 1,
+            refetchOnWindowFocus: false,
+          },
+        },
+      }),
+  );
+
+  const router = (
     <HashRouter>
       <AppRoutes />
     </HashRouter>
+  );
+
+  return (
+    <QueryClientProvider client={queryClient}>
+      {preloadedDataset ? (
+        <PreloadedDatasetProvider dataset={preloadedDataset}>{router}</PreloadedDatasetProvider>
+      ) : (
+        router
+      )}
+    </QueryClientProvider>
   );
 }
 

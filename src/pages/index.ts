@@ -1,12 +1,12 @@
-export {
-  ClubsPage,
-  DashboardPage,
-  MoneyPage,
-  MultiplesPage,
-  NotFoundPage,
-  PlayersPage,
-  RoundsPage,
-  StatsPage,
-  TipsPage,
-} from './StaticPages';
-export { AdminPage, ClubDetailPage, PlayerDetailPage, RoundDetailPage } from './ParamPages';
+export { DashboardPage } from './DashboardPage';
+export { PlayersPage } from './PlayersPage';
+export { PlayerDetailPage } from './PlayerDetailPage';
+export { ClubsPage } from './ClubsPage';
+export { ClubDetailPage } from './ClubDetailPage';
+export { TipsPage } from './TipsPage';
+export { MultiplesPage } from './MultiplesPage';
+export { RoundsPage } from './RoundsPage';
+export { RoundDetailPage } from './RoundDetailPage';
+export { StatsPage } from './StatsPage';
+export { MoneyPage } from './MoneyPage';
+export { AdminPage, NotFoundPage } from './StaticPages';

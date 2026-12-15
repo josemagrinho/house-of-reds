@@ -17,8 +17,8 @@ This file is the single source of truth for project status. It lives in the repo
 | M0 | Foundations: scaffold, CI, empty site on Pages | none | 🟩 Done | `main` | Scaffold, placeholder shell, CI & Pages deploy live |
 | M1 | Data: schemas, import, parity tests | M0 | 🟩 Done | `main` | Zod schemas, validator, Season 4 data & parity tests |
 | M2 | Stats engine | M1 | 🟩 Done | `main` | Pure `src/domain` rules + stats engine, CLI, unit & parity tests |
-| M3 | Public site | M2 | ⬜ Not started | | Ready to start |
-| M4 | Admin shell: PAT login, commit engine | M0, M1 schemas | ⬜ Not started | | Can run in parallel with M2/M3 |
+| M3 | Public site | M2 | 🟩 Done | `main` | Data bundles, TanStack Query/Table, Recharts, all §9 public pages |
+| M4 | Admin shell: PAT login, commit engine | M0, M1 schemas | ⬜ Not started | | Ready to start |
 | M5 | Admin round workflow | M2, M4 | ⬜ Not started | | |
 | M6 | Cutover: round 20 in the new system | M3, M5 | ⬜ Not started | | |
 | M7 | Extras | M6 | ⬜ Not started | | Optional, pick as wanted |
@@ -63,6 +63,30 @@ How to verify: <exact commands or URLs>
 Known issues / follow-ups: <bullets>
 Next session needs to know: <anything non-obvious>
 ```
+
+### M3 — Public site — 2026-12-15
+Status: Done
+Branch or PR: `main`
+What was built:
+- Implemented `scripts/build-data.ts` generating two static bundles under `public/data/` (`dataset.json` with master + seasons + rounds and `payments.json` kept separate per D-1 / `plan.md` §11), gitignored `public/data/`, and added `predev` script so local dev always builds fresh data bundles.
+- Built runtime data loader in `src/data/` (`fetchDataset`, `useDataset`, `PreloadedDatasetProvider`) backed by `@tanstack/react-query` respecting Vite `BASE_URL`.
+- Built reusable UI primitives (`DataTable` on `@tanstack/react-table` v8 with sorting/search/horizontal scroll, `StatCard`, `StatusBadge`, `BoostBadge`, `MultipleCard`, `BreakdownColumns`, `PageState`, `src/lib/format.ts`) and expanded `src/i18n/en.ts` (D-10).
+- Built every public page from `plan.md` §9: Dashboard (`/#/`), Players (`/#/players`, `/#/players/:slug`), Clubs (`/#/clubs`, `/#/clubs/:slug`), Tips Explorer (`/#/tips` with multi-criteria filters), Multiples (`/#/multiples` with booster badges & Recharts cumulative profit curve), Rounds (`/#/rounds`, `/#/rounds/:n`), Overall Stats (`/#/stats` with Recharts odds-range bar chart + Market/Competition/Odds Range tables), and Money (`/#/money` with group bank, combined bank, separate + combined debt, and itemized open balances).
+- Updated `tests/routes.test.tsx` to render all routes against the real Season 4 dataset and verify key numbers (`€585.30`, `€590.30`, `Boosted`, `19.49`, `Sporting CP`, `9H / 8A`, `José Magrinho`, `55.6%`).
+Decisions made (and why):
+- Pinned `@tanstack/react-table` to `^8.21.3` (stable v8 API) instead of v9.
+Deviations from plan.md: none.
+Tests: `pnpm test` passes all 42 tests (18 in `tests/routes.test.tsx`, 7 in `tests/domain.test.ts`, 8 in `tests/parity.test.ts`, 9 in `tests/schema.test.ts`). `pnpm typecheck`, `pnpm lint`, `pnpm format:check`, `pnpm validate`, and `pnpm build` all pass.
+How to verify:
+- Local: `pnpm typecheck && pnpm lint && pnpm format:check && pnpm validate && pnpm test && pnpm build`
+- Live: `https://josemagrinho.github.io/house-of-reds/` (all public routes in `plan.md` §9).
+Known issues / follow-ups:
+- Production JS chunk is ~1,020 kB (mostly Recharts); route-level lazy loading can split it in a later pass if desired.
+- `/#/admin` remains a placeholder until **M4 — Admin shell** and **M5 — Admin round workflow**.
+- §7.4 extras (form, streaks, implied win rate, player × club matrix) remain deferred to M7.
+Next session needs to know:
+- Ready to start **M4 — Admin shell** (`/#/admin`, PAT login, Octokit client, atomic Git Data API commit engine, conflict handling, deploy polling).
+- `public/data/` is generated at build/dev time by `scripts/build-data.ts` and is gitignored; source of truth remains `data/`.
 
 ### M2 — Stats engine — 2026-12-15
 Status: Done
