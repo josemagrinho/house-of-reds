@@ -13,6 +13,7 @@ import {
   type Team,
   type Tip,
 } from '../../../schema';
+import { SearchableSelect } from '@/components/SearchableSelect';
 import { StatusBadge } from '@/components/StatusBadge';
 import { Button } from '@/components/ui/button';
 import { indexMasterData } from '@/domain';
@@ -219,9 +220,9 @@ export function TipEntryScreen({
     });
   }
 
-  function openQuickAdd(target: QuickAddTarget) {
+  function openQuickAdd(target: QuickAddTarget, initialValue = '') {
     setQuickAdd(target);
-    setQaValue('');
+    setQaValue(initialValue);
     setQaExtra('');
     setQaExtra2('');
   }
@@ -524,77 +525,68 @@ export function TipEntryScreen({
                   ) : null}
 
                   <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
-                    <label className="space-y-1 text-[11px] font-medium text-muted-foreground">
+                    <div className="space-y-1 text-[11px] font-medium text-muted-foreground">
                       <span>Competition</span>
-                      <select
+                      <SearchableSelect
                         disabled={locked}
                         value={activeTip.competition}
-                        onChange={(e) => {
-                          if (e.target.value === ADD_NEW_SENTINEL) {
-                            openQuickAdd({ playerId, multiple, kind: 'competition' });
-                            return;
-                          }
-                          upsertTip(playerId, multiple, {
-                            ...activeTip,
-                            competition: e.target.value,
-                          });
-                        }}
-                        className={selectClass}
-                      >
-                        {competitions.map((c) => (
-                          <option key={c.id} value={c.id}>
-                            {c.name}
-                          </option>
-                        ))}
-                        <option value={ADD_NEW_SENTINEL}>+ Add new competition…</option>
-                      </select>
-                    </label>
+                        options={competitions.map((c) => ({
+                          value: c.id,
+                          label: c.name,
+                          aliases: c.aliases,
+                        }))}
+                        searchPlaceholder="Search competition…"
+                        addNewLabel="+ Add new competition"
+                        onChange={(val) =>
+                          upsertTip(playerId, multiple, { ...activeTip, competition: val })
+                        }
+                        onAddNew={(typed) =>
+                          openQuickAdd({ playerId, multiple, kind: 'competition' }, typed)
+                        }
+                      />
+                    </div>
 
-                    <label className="space-y-1 text-[11px] font-medium text-muted-foreground">
+                    <div className="space-y-1 text-[11px] font-medium text-muted-foreground">
                       <span>Home Team</span>
-                      <select
+                      <SearchableSelect
                         disabled={locked}
                         value={activeTip.home}
-                        onChange={(e) => {
-                          if (e.target.value === ADD_NEW_SENTINEL) {
-                            openQuickAdd({ playerId, multiple, kind: 'home' });
-                            return;
-                          }
-                          upsertTip(playerId, multiple, { ...activeTip, home: e.target.value });
-                        }}
-                        className={selectClass}
-                      >
-                        {teams.map((tm) => (
-                          <option key={tm.id} value={tm.id}>
-                            {tm.name}
-                          </option>
-                        ))}
-                        <option value={ADD_NEW_SENTINEL}>+ Add new club…</option>
-                      </select>
-                    </label>
+                        options={teams.map((tm) => ({
+                          value: tm.id,
+                          label: tm.name,
+                          aliases: tm.aliases,
+                        }))}
+                        searchPlaceholder="Search club (e.g. milan, united)…"
+                        addNewLabel="+ Add new club"
+                        onChange={(val) =>
+                          upsertTip(playerId, multiple, { ...activeTip, home: val })
+                        }
+                        onAddNew={(typed) =>
+                          openQuickAdd({ playerId, multiple, kind: 'home' }, typed)
+                        }
+                      />
+                    </div>
 
-                    <label className="space-y-1 text-[11px] font-medium text-muted-foreground">
+                    <div className="space-y-1 text-[11px] font-medium text-muted-foreground">
                       <span>Away Team</span>
-                      <select
+                      <SearchableSelect
                         disabled={locked}
                         value={activeTip.away}
-                        onChange={(e) => {
-                          if (e.target.value === ADD_NEW_SENTINEL) {
-                            openQuickAdd({ playerId, multiple, kind: 'away' });
-                            return;
-                          }
-                          upsertTip(playerId, multiple, { ...activeTip, away: e.target.value });
-                        }}
-                        className={selectClass}
-                      >
-                        {teams.map((tm) => (
-                          <option key={tm.id} value={tm.id}>
-                            {tm.name}
-                          </option>
-                        ))}
-                        <option value={ADD_NEW_SENTINEL}>+ Add new club…</option>
-                      </select>
-                    </label>
+                        options={teams.map((tm) => ({
+                          value: tm.id,
+                          label: tm.name,
+                          aliases: tm.aliases,
+                        }))}
+                        searchPlaceholder="Search club (e.g. milan, united)…"
+                        addNewLabel="+ Add new club"
+                        onChange={(val) =>
+                          upsertTip(playerId, multiple, { ...activeTip, away: val })
+                        }
+                        onAddNew={(typed) =>
+                          openQuickAdd({ playerId, multiple, kind: 'away' }, typed)
+                        }
+                      />
+                    </div>
 
                     <label className="space-y-1 text-[11px] font-medium text-muted-foreground">
                       <span>Odds (≥ 1.01)</span>
@@ -615,34 +607,32 @@ export function TipEntryScreen({
                       />
                     </label>
 
-                    <label className="space-y-1 text-[11px] font-medium text-muted-foreground">
+                    <div className="space-y-1 text-[11px] font-medium text-muted-foreground">
                       <span>Market</span>
-                      <select
+                      <SearchableSelect
                         disabled={locked}
                         value={activeTip.market}
-                        onChange={(e) => {
-                          if (e.target.value === ADD_NEW_SENTINEL) {
-                            openQuickAdd({ playerId, multiple, kind: 'market' });
-                            return;
-                          }
-                          const nextMarket = marketsById.get(e.target.value);
+                        options={markets.map((m) => ({
+                          value: m.id,
+                          label: m.label,
+                          aliases: m.aliases,
+                        }))}
+                        searchPlaceholder="Search market…"
+                        addNewLabel="+ Add new market"
+                        onChange={(val) => {
+                          const nextMarket = marketsById.get(val);
                           upsertTip(playerId, multiple, {
                             ...activeTip,
-                            market: e.target.value,
+                            market: val,
                             period: nextMarket?.allowedPeriods[0] ?? null,
                             selection: nextMarket?.selections[0] ?? null,
                           });
                         }}
-                        className={selectClass}
-                      >
-                        {markets.map((m) => (
-                          <option key={m.id} value={m.id}>
-                            {m.label}
-                          </option>
-                        ))}
-                        <option value={ADD_NEW_SENTINEL}>+ Add new market…</option>
-                      </select>
-                    </label>
+                        onAddNew={(typed) =>
+                          openQuickAdd({ playerId, multiple, kind: 'market' }, typed)
+                        }
+                      />
+                    </div>
 
                     <label className="space-y-1 text-[11px] font-medium text-muted-foreground">
                       <span>Period</span>
