@@ -39,8 +39,8 @@ describe('App routes, shell, and public pages (Season 4)', () => {
     { path: '/rounds/19', heading: 'Round 19', expectedText: 'Round 19' },
     { path: '/stats', heading: 'Overall Stats', expectedText: 'By Market' },
     { path: '/money', heading: 'Money', expectedText: '€590.30' },
-    { path: '/admin', heading: 'Admin' },
-    { path: '/admin/draw', heading: 'Admin', expectedText: '/draw' },
+    { path: '/admin', heading: 'Admin', expectedText: 'Personal Access Token' },
+    { path: '/admin/draw', heading: 'Admin', expectedText: 'Sign in' },
     { path: '/does-not-exist', heading: 'Page Not Found' },
   ])('renders $path -> $heading', ({ path, heading, expectedText }) => {
     renderAt(path);

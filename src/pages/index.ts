@@ -9,4 +9,5 @@ export { RoundsPage } from './RoundsPage';
 export { RoundDetailPage } from './RoundDetailPage';
 export { StatsPage } from './StatsPage';
 export { MoneyPage } from './MoneyPage';
-export { AdminPage, NotFoundPage } from './StaticPages';
+export { AdminPage } from './AdminPage';
+export { NotFoundPage } from './StaticPages';

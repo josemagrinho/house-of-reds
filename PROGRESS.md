@@ -18,8 +18,8 @@ This file is the single source of truth for project status. It lives in the repo
 | M1 | Data: schemas, import, parity tests | M0 | 🟩 Done | `main` | Zod schemas, validator, Season 4 data & parity tests |
 | M2 | Stats engine | M1 | 🟩 Done | `main` | Pure `src/domain` rules + stats engine, CLI, unit & parity tests |
 | M3 | Public site | M2 | 🟩 Done | `main` | Data bundles, TanStack Query/Table, Recharts, all §9 public pages |
-| M4 | Admin shell: PAT login, commit engine | M0, M1 schemas | ⬜ Not started | | Ready to start |
-| M5 | Admin round workflow | M2, M4 | ⬜ Not started | | |
+| M4 | Admin shell: PAT login, commit engine | M0, M1 schemas | 🟩 Done | `main` | PAT login, Octokit client, atomic Git Data commit engine, diff/conflict UI, alias demo |
+| M5 | Admin round workflow | M2, M4 | ⬜ Not started | | Ready to start |
 | M6 | Cutover: round 20 in the new system | M3, M5 | ⬜ Not started | | |
 | M7 | Extras | M6 | ⬜ Not started | | Optional, pick as wanted |
 
@@ -63,6 +63,28 @@ How to verify: <exact commands or URLs>
 Known issues / follow-ups: <bullets>
 Next session needs to know: <anything non-obvious>
 ```
+
+### M4 — Admin shell — 2026-12-18
+Status: Done
+Branch or PR: `main`
+What was built:
+- Installed `@octokit/rest` and implemented token storage (`src/admin/auth.ts`: `localStorage` when "Remember me" is checked, else `sessionStorage`, never written to the repo).
+- Implemented browser GitHub client (`src/admin/github.ts`): `verifyToken` (verifies authenticated user and `permissions.push === true` on `josemagrinho/house-of-reds`), `readDatasetFromRepo` (reads latest `data/**/*.json` from `main` via Git Tree/Blob APIs), and `pollDeployStatus` (polls `deploy.yml` for the commit SHA with graceful fallback when `Actions: Read` is not granted).
+- Implemented browser-side M1 schema + invariant validator (`src/admin/validation.ts`), line-level diff preview (`src/admin/diff.ts`), and single-commit Git Data API engine (`src/admin/commitEngine.ts`: validates before saving, creates blobs → tree → commit → `updateRef(force: false)`, auto-retries on non-overlapping `main` moves, and returns a structured conflict when edited files overlap).
+- Built the `/#/admin` UI (`src/pages/AdminPage.tsx`, `AliasDemoEditor.tsx`, `DiffPreview.tsx`, `ConflictBanner.tsx`, `PublishStatusBanner.tsx`) with PAT login, reload/sign-out controls, live M1 validation feedback, diff preview, conflict screen, live `"Saved — publishing… → Live ✓"` deploy banner, and the Player Alias demo editor proving the end-to-end save path.
+- Added 9 mocked GitHub API tests in `tests/admin.test.ts` covering push permission checks, deploy polling fallback, diff preview, M1 validation blocking, atomic commit, non-overlapping auto-retry, and overlapping conflict handling.
+Decisions made (and why): none (followed D-1 through D-11).
+Deviations from plan.md: none.
+Tests: `pnpm test` passes all 51 tests (9 in `tests/admin.test.ts`, 18 in `tests/routes.test.tsx`, 7 in `tests/domain.test.ts`, 8 in `tests/parity.test.ts`, 9 in `tests/schema.test.ts`). `pnpm typecheck`, `pnpm lint`, `pnpm format:check`, `pnpm validate`, and `pnpm build` all pass.
+How to verify:
+- Local: `pnpm typecheck && pnpm lint && pnpm format:check && pnpm validate && pnpm test && pnpm build`
+- Live: open `https://josemagrinho.github.io/house-of-reds/#/admin`, paste a fine-grained PAT (`Contents: Read and write`, optional `Actions: Read`), add/remove a player alias, review the diff, commit, and watch the deploy status turn `Live ✓`.
+Known issues / follow-ups:
+- Round workflow screens (setup, seeded draw, WhatsApp messages, tip entry, close/settle, Money one-tap ledger, full master-data editor) are next in **M5 — Admin round workflow**.
+- Consider lazy-loading `/#/admin` and chart pages in a later pass to reduce the initial bundle size (~1,157 kB).
+Next session needs to know:
+- Ready to start **M5 — Admin round workflow** (`plan.md` §8.2, §8.4, §8.5).
+- `src/admin/` already provides `verifyToken`, `readDatasetFromRepo`, `validateRepoFiles`, `computeFileDiffs`, `commitRepoChanges`, `DiffPreview`, `ConflictBanner`, and `PublishStatusBanner` for all M5 screens to reuse directly.
 
 ### M3 — Public site — 2026-12-15
 Status: Done
