@@ -46,7 +46,9 @@
       "id": "jupiler-pro-league",
       "name": "Jupiler Pro League",
       "country": "Belgium",
-      "aliases": ["Jupiler Belgian Pro League"]
+      "aliases": [
+        "Jupiler Belgian Pro League"
+      ]
     },
     {
       "id": "uefa-champions-league",
@@ -100,7 +102,9 @@
       "id": "cymru-premier",
       "name": "Cymru Premier",
       "country": "Wales",
-      "aliases": ["Liga País de gales Cymru premier"]
+      "aliases": [
+        "Liga País de gales Cymru premier"
+      ]
     },
     {
       "id": "mls",
@@ -166,7 +170,9 @@
       "id": "liga-colombia",
       "name": "Liga Colômbia",
       "country": "Colombia",
-      "aliases": ["Liga Colombia"]
+      "aliases": [
+        "Liga Colombia"
+      ]
     },
     {
       "id": "serie-b",
@@ -178,6 +184,12 @@
       "id": "liga-croacia",
       "name": "Liga Croácia",
       "country": "Croatia",
+      "aliases": []
+    },
+    {
+      "id": "liga-republica-checa",
+      "name": "Liga República Checa",
+      "country": "República Checa",
       "aliases": []
     }
   ]

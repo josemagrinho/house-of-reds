@@ -24,6 +24,210 @@
       "ricardo-santos"
     ]
   },
-  "tips": [],
-  "lateFines": []
+  "tips": [
+    {
+      "player": "david-freixa",
+      "multiple": "A",
+      "competition": "primeira-liga",
+      "home": "gil-vicente",
+      "away": "sporting-cp",
+      "market": "early-win",
+      "period": null,
+      "selection": "Fora",
+      "odds": 1.62,
+      "kickoffAt": null,
+      "note": null,
+      "status": "pending"
+    },
+    {
+      "player": "jose-magrinho",
+      "multiple": "A",
+      "competition": "serie-a",
+      "home": "juventus",
+      "away": "monza",
+      "market": "early-win",
+      "period": null,
+      "selection": "Casa",
+      "odds": 1.33,
+      "kickoffAt": null,
+      "note": null,
+      "status": "pending"
+    },
+    {
+      "player": "pedro-regouga",
+      "multiple": "B",
+      "competition": "bundesliga",
+      "home": "borussia-m-gladbach",
+      "away": "eintrach-frankfurt",
+      "market": "resultado-duplo",
+      "period": "TR",
+      "selection": "Empate ou Fora",
+      "odds": 1.35,
+      "kickoffAt": null,
+      "note": null,
+      "status": "pending"
+    },
+    {
+      "player": "joao-ovelheira",
+      "multiple": "B",
+      "competition": "serie-a",
+      "home": "lazio",
+      "away": "as-roma",
+      "market": "ambas-marcam",
+      "period": "TR",
+      "selection": "Sim",
+      "odds": 1.43,
+      "kickoffAt": null,
+      "note": null,
+      "status": "pending"
+    },
+    {
+      "player": "ricardo-santos",
+      "multiple": "B",
+      "competition": "primeira-liga",
+      "home": "benfica",
+      "away": "braga",
+      "market": "golos-partes",
+      "period": null,
+      "selection": "Casa marca em ambas as partes",
+      "odds": 1.97,
+      "kickoffAt": null,
+      "note": null,
+      "status": "pending"
+    },
+    {
+      "player": "filipe-galveias",
+      "multiple": "B",
+      "competition": "la-liga",
+      "home": "malaga",
+      "away": "barcelona",
+      "market": "marcador",
+      "period": null,
+      "selection": "Marcador marca mais que a equipa adversária",
+      "odds": 2.2,
+      "kickoffAt": null,
+      "note": "Raphinha",
+      "status": "pending"
+    },
+    {
+      "player": "pedro-gaitas",
+      "multiple": "B",
+      "competition": "la-liga",
+      "home": "real-betis",
+      "away": "racing-santander",
+      "market": "super-sub",
+      "period": null,
+      "selection": null,
+      "odds": 2.3,
+      "kickoffAt": null,
+      "note": "Yassir Zabiri",
+      "status": "pending"
+    },
+    {
+      "player": "miguel-fradinho",
+      "multiple": "B",
+      "competition": "premier-league",
+      "home": "manchester-city",
+      "away": "chelsea",
+      "market": "ambas-marcam-ou-golos",
+      "period": "TR",
+      "selection": "Sim & Acima 2.5 (betclic)",
+      "odds": 1.2,
+      "kickoffAt": null,
+      "note": null,
+      "status": "pending"
+    },
+    {
+      "player": "carlos-carvalho",
+      "multiple": "A",
+      "competition": "serie-a",
+      "home": "inter-milan",
+      "away": "torino",
+      "market": "resultado",
+      "period": "TR",
+      "selection": "Casa",
+      "odds": 1.21,
+      "kickoffAt": null,
+      "note": null,
+      "status": "pending"
+    },
+    {
+      "player": "ricardo-pe-leve",
+      "multiple": "A",
+      "competition": "liga-republica-checa",
+      "home": "fk-teplice",
+      "away": "sparta-prague",
+      "market": "resultado",
+      "period": "TR",
+      "selection": "Fora",
+      "odds": 1.54,
+      "kickoffAt": null,
+      "note": null,
+      "status": "pending"
+    },
+    {
+      "player": "diogo-cardinhos",
+      "multiple": "A",
+      "competition": "primeira-liga",
+      "home": "estoril",
+      "away": "santa-clara",
+      "market": "ambas-marcam",
+      "period": "TR",
+      "selection": "Sim",
+      "odds": 1.68,
+      "kickoffAt": null,
+      "note": null,
+      "status": "pending"
+    },
+    {
+      "player": "alexandre-rodrigues",
+      "multiple": "B",
+      "competition": "premier-league",
+      "home": "hull",
+      "away": "tottenham",
+      "market": "golos-equipa",
+      "period": "TR",
+      "selection": "Casa Acima 0.5",
+      "odds": 1.41,
+      "kickoffAt": null,
+      "note": null,
+      "status": "pending"
+    },
+    {
+      "player": "pedro-lascas",
+      "multiple": "A",
+      "competition": "eredivisie",
+      "home": "sc-heerenveen",
+      "away": "go-ahead-eagles",
+      "market": "resultado-duplo-golos",
+      "period": "TR",
+      "selection": "Casa ou Empate & Acima 2.5",
+      "odds": 1.57,
+      "kickoffAt": null,
+      "note": null,
+      "status": "pending"
+    },
+    {
+      "player": "joao-facas",
+      "multiple": "A",
+      "competition": "liga-portugal-2",
+      "home": "lusitania-lourosa",
+      "away": "tondela",
+      "market": "resultado-duplo",
+      "period": "TR",
+      "selection": "Casa ou Empate",
+      "odds": 1.38,
+      "kickoffAt": null,
+      "note": null,
+      "status": "pending"
+    }
+  ],
+  "lateFines": [
+    {
+      "player": "joao-facas"
+    },
+    {
+      "player": "pedro-gaitas"
+    }
+  ]
 }

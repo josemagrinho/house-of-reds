@@ -108,7 +108,9 @@
     {
       "id": "atletico-madrid",
       "name": "Atletico Madrid",
-      "aliases": ["Atletico de Madrid"]
+      "aliases": [
+        "Atletico de Madrid"
+      ]
     },
     {
       "id": "augsburg",
@@ -173,7 +175,9 @@
     {
       "id": "bodo-glimt",
       "name": "Bodo/Glimt",
-      "aliases": ["Bodo/Glint"]
+      "aliases": [
+        "Bodo/Glint"
+      ]
     },
     {
       "id": "bologna",
@@ -188,6 +192,11 @@
     {
       "id": "borussia-dortmund",
       "name": "Borussia Dortmund",
+      "aliases": []
+    },
+    {
+      "id": "borussia-m-gladbach",
+      "name": "Borussia M'gladbach",
       "aliases": []
     },
     {
@@ -323,7 +332,14 @@
     {
       "id": "dunkerque",
       "name": "Dunkerque",
-      "aliases": ["Dunkerkue"]
+      "aliases": [
+        "Dunkerkue"
+      ]
+    },
+    {
+      "id": "eintrach-frankfurt",
+      "name": "Eintrach Frankfurt",
+      "aliases": []
     },
     {
       "id": "el-gounah",
@@ -406,6 +422,11 @@
       "aliases": []
     },
     {
+      "id": "fk-teplice",
+      "name": "FK Teplice",
+      "aliases": []
+    },
+    {
       "id": "fortuna-sittard",
       "name": "Fortuna Sittard",
       "aliases": []
@@ -443,6 +464,11 @@
     {
       "id": "gil-vicente",
       "name": "Gil Vicente",
+      "aliases": []
+    },
+    {
+      "id": "go-ahead-eagles",
+      "name": "Go Ahead Eagles",
       "aliases": []
     },
     {
@@ -651,6 +677,11 @@
       "aliases": []
     },
     {
+      "id": "malaga",
+      "name": "Málaga",
+      "aliases": []
+    },
+    {
       "id": "manchester-city",
       "name": "Manchester City",
       "aliases": []
@@ -713,7 +744,9 @@
     {
       "id": "nuremberg",
       "name": "Nuremberg",
-      "aliases": ["Nurembeg"]
+      "aliases": [
+        "Nurembeg"
+      ]
     },
     {
       "id": "ofi-crete",
