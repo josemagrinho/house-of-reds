@@ -6,28 +6,28 @@
   "draw": {
     "seed": null,
     "A": [
-      "jose-magrinho",
+      "miguel-fradinho",
+      "pedro-regouga",
       "joao-facas",
-      "david-freixa",
-      "ricardo-pe-leve",
-      "carlos-carvalho",
-      "diogo-cardinhos",
-      "pedro-lascas"
+      "joao-ovelheira",
+      "jose-magrinho",
+      "alexandre-rodrigues",
+      "carlos-carvalho"
     ],
     "B": [
-      "pedro-regouga",
-      "joao-ovelheira",
       "filipe-galveias",
       "pedro-gaitas",
-      "miguel-fradinho",
-      "alexandre-rodrigues",
-      "ricardo-santos"
+      "ricardo-santos",
+      "david-freixa",
+      "ricardo-pe-leve",
+      "diogo-cardinhos",
+      "pedro-lascas"
     ]
   },
   "tips": [
     {
       "player": "david-freixa",
-      "multiple": "A",
+      "multiple": "B",
       "competition": "primeira-liga",
       "home": "gil-vicente",
       "away": "sporting-cp",
@@ -55,7 +55,7 @@
     },
     {
       "player": "pedro-regouga",
-      "multiple": "B",
+      "multiple": "A",
       "competition": "bundesliga",
       "home": "borussia-m-gladbach",
       "away": "eintrach-frankfurt",
@@ -69,7 +69,7 @@
     },
     {
       "player": "joao-ovelheira",
-      "multiple": "B",
+      "multiple": "A",
       "competition": "serie-a",
       "home": "lazio",
       "away": "as-roma",
@@ -125,7 +125,7 @@
     },
     {
       "player": "miguel-fradinho",
-      "multiple": "B",
+      "multiple": "A",
       "competition": "premier-league",
       "home": "manchester-city",
       "away": "chelsea",
@@ -153,7 +153,7 @@
     },
     {
       "player": "ricardo-pe-leve",
-      "multiple": "A",
+      "multiple": "B",
       "competition": "liga-republica-checa",
       "home": "fk-teplice",
       "away": "sparta-prague",
@@ -167,7 +167,7 @@
     },
     {
       "player": "diogo-cardinhos",
-      "multiple": "A",
+      "multiple": "B",
       "competition": "primeira-liga",
       "home": "estoril",
       "away": "santa-clara",
@@ -181,7 +181,7 @@
     },
     {
       "player": "alexandre-rodrigues",
-      "multiple": "B",
+      "multiple": "A",
       "competition": "premier-league",
       "home": "hull",
       "away": "tottenham",
@@ -195,7 +195,7 @@
     },
     {
       "player": "pedro-lascas",
-      "multiple": "A",
+      "multiple": "B",
       "competition": "eredivisie",
       "home": "sc-heerenveen",
       "away": "go-ahead-eagles",
