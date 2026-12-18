@@ -165,18 +165,48 @@ export function canEditRoundTips(round: Round): boolean {
   return round.status === 'draft' || round.status === 'open';
 }
 
+export function validateManualDraw(
+  players: readonly string[],
+  A: readonly string[],
+  B: readonly string[],
+): { seed: null; A: string[]; B: string[] } {
+  if (players.length % 2 !== 0) {
+    throw new Error(`Expected an even number of players for A/B draw, got ${players.length}`);
+  }
+  const half = players.length / 2;
+  if (A.length !== half || B.length !== half) {
+    throw new Error(
+      `Manual draw must assign ${half} players to A and ${half} to B (got A=${A.length}, B=${B.length}).`,
+    );
+  }
+  const playerSet = new Set(players);
+  const combined = new Set([...A, ...B]);
+  if (combined.size !== players.length) {
+    throw new Error('Manual draw has duplicate or missing players.');
+  }
+  for (const id of combined) {
+    if (!playerSet.has(id)) {
+      throw new Error(`Unknown player "${id}" in manual draw.`);
+    }
+  }
+  return { seed: null, A: [...A], B: [...B] };
+}
+
 export function createNextRound(
   seasonDataset: SeasonDataset,
   options: {
     opensAt: string | null;
     closesAt: string | null;
-    seed: string;
+    seed?: string;
+    manualDraw?: { A: readonly string[]; B: readonly string[] };
     initialStatus?: 'draft' | 'open';
   },
 ): { season: Season; round: Round } {
   const maxRound = seasonDataset.season.rounds.reduce((max, n) => Math.max(max, n), 0);
   const nextNumber = maxRound + 1;
-  const draw = runSeededDraw(seasonDataset.season.players, options.seed);
+  const draw = options.manualDraw
+    ? validateManualDraw(seasonDataset.season.players, options.manualDraw.A, options.manualDraw.B)
+    : runSeededDraw(seasonDataset.season.players, options.seed ?? generateDrawSeed(nextNumber));
 
   const round: Round = {
     number: nextNumber,
@@ -203,6 +233,21 @@ export function redrawRound(round: Round, players: readonly string[], seed: stri
   return {
     ...round,
     draw: runSeededDraw(players, seed),
+  };
+}
+
+export function setManualDraw(
+  round: Round,
+  players: readonly string[],
+  A: readonly string[],
+  B: readonly string[],
+): Round {
+  if (!canRedrawRound(round)) {
+    throw new Error('Cannot edit draw once tips have been entered or round is closed/settled.');
+  }
+  return {
+    ...round,
+    draw: validateManualDraw(players, A, B),
   };
 }
 

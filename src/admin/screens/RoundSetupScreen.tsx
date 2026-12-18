@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
-import { Dices, Lock, LockOpen, PlusCircle } from 'lucide-react';
-import type { Round, Season, SeasonDataset } from '../../../schema';
+import { Dices, Hand, Lock, LockOpen, PlusCircle } from 'lucide-react';
+import type { MultipleLetter, Round, Season, SeasonDataset } from '../../../schema';
 import { StatusBadge } from '@/components/StatusBadge';
 import { Button } from '@/components/ui/button';
 import { indexMasterData } from '@/domain';
@@ -16,6 +16,7 @@ import {
   roundFilePath,
   seasonFilePath,
   serializeJson,
+  setManualDraw,
 } from '../workflow';
 
 function toLocalDateTimeInput(iso: string | null): string {
@@ -24,6 +25,86 @@ function toLocalDateTimeInput(iso: string | null): string {
   if (Number.isNaN(d.getTime())) return '';
   const pad = (n: number) => String(n).padStart(2, '0');
   return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+}
+
+function makeDefaultAssignments(
+  players: readonly string[],
+  existingDraw?: { A: readonly string[]; B: readonly string[] },
+): Record<string, MultipleLetter> {
+  const map: Record<string, MultipleLetter> = {};
+  if (existingDraw) {
+    for (const id of existingDraw.A) map[id] = 'A';
+    for (const id of existingDraw.B) map[id] = 'B';
+    return map;
+  }
+  const half = Math.floor(players.length / 2);
+  players.forEach((id, idx) => {
+    map[id] = idx < half ? 'A' : 'B';
+  });
+  return map;
+}
+
+function ManualDrawPicker({
+  players,
+  assignments,
+  onChange,
+  playerName,
+  targetPerMultiple,
+}: {
+  players: readonly string[];
+  assignments: Record<string, MultipleLetter>;
+  onChange: (playerId: string, multiple: MultipleLetter) => void;
+  playerName: (id: string) => string;
+  targetPerMultiple: number;
+}) {
+  const countA = players.filter((id) => assignments[id] === 'A').length;
+  const countB = players.filter((id) => assignments[id] === 'B').length;
+  const isBalanced = countA === targetPerMultiple && countB === targetPerMultiple;
+
+  return (
+    <div className="space-y-3 rounded-md border border-border bg-muted/20 p-3">
+      <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+        <span className="font-semibold">Assign each player to Multiple A or B</span>
+        <span
+          className={`font-semibold tabular-nums ${
+            isBalanced
+              ? 'text-emerald-600 dark:text-emerald-400'
+              : 'text-amber-600 dark:text-amber-400'
+          }`}
+        >
+          A: {countA}/{targetPerMultiple} · B: {countB}/{targetPerMultiple}
+        </span>
+      </div>
+
+      <div className="grid gap-2 sm:grid-cols-2">
+        {players.map((id) => {
+          const current = assignments[id] ?? 'A';
+          return (
+            <div
+              key={id}
+              className="flex items-center justify-between gap-2 rounded-md border border-border bg-card px-3 py-1.5 text-xs"
+            >
+              <span className="truncate font-medium">{playerName(id)}</span>
+              <div className="flex shrink-0 items-center gap-1">
+                {(['A', 'B'] as const).map((letter) => (
+                  <Button
+                    key={letter}
+                    type="button"
+                    size="sm"
+                    variant={current === letter ? 'default' : 'outline'}
+                    onClick={() => onChange(id, letter)}
+                    className="h-7 w-8 px-0 text-xs font-bold"
+                  >
+                    {letter}
+                  </Button>
+                ))}
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
 }
 
 export function RoundSetupScreen({
@@ -42,6 +123,7 @@ export function RoundSetupScreen({
   isReloading: boolean;
 }) {
   const seasonId = seasonDataset.season.id;
+  const targetPerMultiple = seasonDataset.season.rules.tipsPerMultiple;
   const master = useMemo(
     () => (snapshot.dataset ? indexMasterData(snapshot.dataset) : null),
     [snapshot.dataset],
@@ -57,9 +139,16 @@ export function RoundSetupScreen({
 
   // Create-new-round form state
   const [newClosesAt, setNewClosesAt] = useState('');
+  const [createDrawMode, setCreateDrawMode] = useState<'seeded' | 'manual'>('seeded');
   const [newSeed, setNewSeed] = useState(() => generateDrawSeed(nextRoundNum));
+  const [manualAssignments, setManualAssignments] = useState<Record<string, MultipleLetter>>(() =>
+    makeDefaultAssignments(seasonDataset.season.players),
+  );
 
-  // Pending modification state (for existing round actions or newly staged round)
+  // Existing-round manual draw editor toggle
+  const [showExistingManual, setShowExistingManual] = useState(false);
+
+  // Pending modification state
   const [stagedRound, setStagedRound] = useState<Round | null>(null);
   const [stagedSeason, setStagedSeason] = useState<Season | null>(null);
   const [defaultMessage, setDefaultMessage] = useState('');
@@ -88,22 +177,41 @@ export function RoundSetupScreen({
     setDefaultMessage('');
     setReopenReason('');
     setActionError(null);
+    setShowExistingManual(false);
   }
+
+  const manualA = seasonDataset.season.players.filter((id) => manualAssignments[id] === 'A');
+  const manualB = seasonDataset.season.players.filter((id) => manualAssignments[id] === 'B');
+  const isManualBalanced =
+    manualA.length === targetPerMultiple && manualB.length === targetPerMultiple;
 
   function handleStageCreateRound() {
     setActionError(null);
     try {
       const opensAt = new Date().toISOString();
       const closesAt = newClosesAt ? new Date(newClosesAt).toISOString() : null;
-      const created = createNextRound(seasonDataset, {
-        opensAt,
-        closesAt,
-        seed: newSeed,
-        initialStatus: 'open',
-      });
+      const created =
+        createDrawMode === 'manual'
+          ? createNextRound(seasonDataset, {
+              opensAt,
+              closesAt,
+              manualDraw: { A: manualA, B: manualB },
+              initialStatus: 'open',
+            })
+          : createNextRound(seasonDataset, {
+              opensAt,
+              closesAt,
+              seed: newSeed,
+              initialStatus: 'open',
+            });
+
       setStagedSeason(created.season);
       setStagedRound(created.round);
-      setDefaultMessage(`round ${created.round.number}: open + draw (seed ${newSeed})`);
+      setDefaultMessage(
+        createDrawMode === 'manual'
+          ? `round ${created.round.number}: open + manual draw`
+          : `round ${created.round.number}: open + draw (seed ${newSeed})`,
+      );
     } catch (err) {
       setActionError(err instanceof Error ? err.message : 'Failed to create round.');
     }
@@ -116,9 +224,23 @@ export function RoundSetupScreen({
       const freshSeed = generateDrawSeed(currentRound.number);
       const updated = redrawRound(currentRound, seasonDataset.season.players, freshSeed);
       setStagedRound(updated);
+      setShowExistingManual(false);
       setDefaultMessage(`round ${updated.number}: redraw (seed ${freshSeed})`);
     } catch (err) {
       setActionError(err instanceof Error ? err.message : 'Cannot redraw.');
+    }
+  }
+
+  function handleApplyExistingManualDraw() {
+    if (!currentRound) return;
+    setActionError(null);
+    try {
+      const updated = setManualDraw(currentRound, seasonDataset.season.players, manualA, manualB);
+      setStagedRound(updated);
+      setShowExistingManual(false);
+      setDefaultMessage(`round ${updated.number}: manual draw`);
+    } catch (err) {
+      setActionError(err instanceof Error ? err.message : 'Cannot apply manual draw.');
     }
   }
 
@@ -126,7 +248,7 @@ export function RoundSetupScreen({
     if (!currentRound) return;
     setActionError(null);
     try {
-      const expected = seasonDataset.season.rules.tipsPerMultiple * 2;
+      const expected = targetPerMultiple * 2;
       const closed = closeRound(currentRound, expected);
       setStagedRound(closed);
       setDefaultMessage(`round ${closed.number}: close entry`);
@@ -178,6 +300,7 @@ export function RoundSetupScreen({
             setMode('create');
             clearStaged();
             setNewSeed(generateDrawSeed(nextRoundNum));
+            setManualAssignments(makeDefaultAssignments(seasonDataset.season.players));
           }}
         >
           <PlusCircle className="mr-1.5 h-4 w-4" />
@@ -187,7 +310,30 @@ export function RoundSetupScreen({
 
       {mode === 'create' ? (
         <div className="space-y-4 rounded-lg border border-border bg-card p-4 shadow-xs">
-          <h2 className="text-base font-semibold">Create Round {nextRoundNum} + Seeded Draw</h2>
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h2 className="text-base font-semibold">Create Round {nextRoundNum}</h2>
+            <div className="flex items-center gap-1.5">
+              <Button
+                type="button"
+                size="sm"
+                variant={createDrawMode === 'seeded' ? 'default' : 'outline'}
+                onClick={() => setCreateDrawMode('seeded')}
+              >
+                <Dices className="mr-1.5 h-3.5 w-3.5" />
+                Random (Seeded)
+              </Button>
+              <Button
+                type="button"
+                size="sm"
+                variant={createDrawMode === 'manual' ? 'default' : 'outline'}
+                onClick={() => setCreateDrawMode('manual')}
+              >
+                <Hand className="mr-1.5 h-3.5 w-3.5" />
+                Manual Pick
+              </Button>
+            </div>
+          </div>
+
           <div className="grid gap-3 sm:grid-cols-2">
             <label className="space-y-1 text-xs font-medium text-muted-foreground">
               <span>Closing date &amp; time (optional)</span>
@@ -198,36 +344,65 @@ export function RoundSetupScreen({
                 className="h-9 w-full rounded-md border border-input bg-background px-2.5 text-sm text-foreground"
               />
             </label>
-            <div className="space-y-1">
-              <label
-                htmlFor="draw-seed-input"
-                className="text-xs font-medium text-muted-foreground"
-              >
-                Draw seed
-              </label>
-              <div className="flex gap-2">
-                <input
-                  id="draw-seed-input"
-                  type="text"
-                  value={newSeed}
-                  onChange={(e) => setNewSeed(e.target.value)}
-                  className="h-9 flex-1 rounded-md border border-input bg-background px-2.5 font-mono text-sm text-foreground"
-                />
-                <Button
-                  type="button"
-                  size="sm"
-                  variant="outline"
-                  onClick={() => setNewSeed(generateDrawSeed(nextRoundNum))}
+
+            {createDrawMode === 'seeded' ? (
+              <div className="space-y-1">
+                <label
+                  htmlFor="draw-seed-input"
+                  className="text-xs font-medium text-muted-foreground"
                 >
-                  <Dices className="h-4 w-4" />
-                </Button>
+                  Draw seed
+                </label>
+                <div className="flex gap-2">
+                  <input
+                    id="draw-seed-input"
+                    type="text"
+                    value={newSeed}
+                    onChange={(e) => setNewSeed(e.target.value)}
+                    className="h-9 flex-1 rounded-md border border-input bg-background px-2.5 font-mono text-sm text-foreground"
+                  />
+                  <Button
+                    type="button"
+                    size="sm"
+                    variant="outline"
+                    onClick={() => setNewSeed(generateDrawSeed(nextRoundNum))}
+                  >
+                    <Dices className="h-4 w-4" />
+                  </Button>
+                </div>
               </div>
-            </div>
+            ) : null}
           </div>
 
-          <Button type="button" size="sm" onClick={handleStageCreateRound}>
-            <Dices className="mr-1.5 h-4 w-4" />
-            Generate Round {nextRoundNum} &amp; Preview Draw
+          {createDrawMode === 'manual' ? (
+            <ManualDrawPicker
+              players={seasonDataset.season.players}
+              assignments={manualAssignments}
+              onChange={(playerId, letter) =>
+                setManualAssignments((prev) => ({ ...prev, [playerId]: letter }))
+              }
+              playerName={playerName}
+              targetPerMultiple={targetPerMultiple}
+            />
+          ) : null}
+
+          <Button
+            type="button"
+            size="sm"
+            disabled={createDrawMode === 'manual' && !isManualBalanced}
+            onClick={handleStageCreateRound}
+          >
+            {createDrawMode === 'manual' ? (
+              <>
+                <Hand className="mr-1.5 h-4 w-4" />
+                Stage Round {nextRoundNum} with Manual Draw
+              </>
+            ) : (
+              <>
+                <Dices className="mr-1.5 h-4 w-4" />
+                Generate Round {nextRoundNum} &amp; Preview Draw
+              </>
+            )}
           </Button>
         </div>
       ) : (
@@ -275,7 +450,22 @@ export function RoundSetupScreen({
                     onClick={handleRedraw}
                   >
                     <Dices className="mr-1.5 h-4 w-4" />
-                    Redraw A/B
+                    Random Redraw
+                  </Button>
+                  <Button
+                    type="button"
+                    size="sm"
+                    variant={showExistingManual ? 'default' : 'outline'}
+                    disabled={!canRedrawRound(currentRound)}
+                    onClick={() => {
+                      setManualAssignments(
+                        makeDefaultAssignments(seasonDataset.season.players, currentRound.draw),
+                      );
+                      setShowExistingManual((v) => !v);
+                    }}
+                  >
+                    <Hand className="mr-1.5 h-4 w-4" />
+                    Manual Pick
                   </Button>
                   {currentRound.status === 'open' || currentRound.status === 'draft' ? (
                     <Button type="button" size="sm" variant="outline" onClick={handleCloseRound}>
@@ -285,6 +475,28 @@ export function RoundSetupScreen({
                   ) : null}
                 </div>
               </div>
+
+              {showExistingManual && canRedrawRound(currentRound) ? (
+                <div className="space-y-3">
+                  <ManualDrawPicker
+                    players={seasonDataset.season.players}
+                    assignments={manualAssignments}
+                    onChange={(playerId, letter) =>
+                      setManualAssignments((prev) => ({ ...prev, [playerId]: letter }))
+                    }
+                    playerName={playerName}
+                    targetPerMultiple={targetPerMultiple}
+                  />
+                  <Button
+                    type="button"
+                    size="sm"
+                    disabled={!isManualBalanced}
+                    onClick={handleApplyExistingManualDraw}
+                  >
+                    Apply Manual Draw
+                  </Button>
+                </div>
+              ) : null}
 
               {currentRound.status === 'settled' ? (
                 <div className="space-y-2 rounded-md border border-amber-500/30 bg-amber-500/10 p-3">
@@ -331,7 +543,7 @@ export function RoundSetupScreen({
               Round {currentRound.number} Draw ({currentRound.tips.length} tips entered)
             </h3>
             <span className="font-mono text-xs text-muted-foreground">
-              seed: {currentRound.draw.seed ?? 'null (imported)'}
+              seed: {currentRound.draw.seed ?? 'null (manual / imported)'}
             </span>
           </div>
           <div className="grid gap-4 sm:grid-cols-2">

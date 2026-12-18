@@ -16,6 +16,7 @@ import {
   runSeededDraw,
   seasonFilePath,
   serializeJson,
+  setManualDraw,
   settleRound,
   summarizeSettlePreview,
   togglePaymentRecord,
@@ -56,6 +57,40 @@ describe('Seeded draw and WhatsApp messages (plan §8.2, §8.5)', () => {
     expect(draw1.B).toHaveLength(7);
     expect(new Set([...draw1.A, ...draw1.B]).size).toBe(14);
     expect(draw1.A).not.toEqual(draw3.A);
+  });
+
+  it('supports manual A/B draw on round creation and redraw, rejecting unbalanced splits', () => {
+    const dataDir = resolve(import.meta.dirname, '..', 'data');
+    const files = readAllDataFiles(dataDir);
+    const { dataset } = validateRepoFiles(files);
+    const s4 = dataset!.seasons.find((s) => s.season.id === 's4')!;
+
+    const manualA = s4.season.players.slice(0, 7);
+    const manualB = s4.season.players.slice(7, 14);
+
+    const created = createNextRound(s4, {
+      opensAt: '2026-12-19T10:00:00Z',
+      closesAt: null,
+      manualDraw: { A: manualA, B: manualB },
+    });
+    expect(created.round.draw.seed).toBeNull();
+    expect(created.round.draw.A).toEqual(manualA);
+    expect(created.round.draw.B).toEqual(manualB);
+
+    // Unbalanced 8/6 split must throw
+    expect(() =>
+      setManualDraw(
+        created.round,
+        s4.season.players,
+        s4.season.players.slice(0, 8),
+        s4.season.players.slice(8, 14),
+      ),
+    ).toThrow(/7 players to A and 7 to B/i);
+
+    // Valid swapped manual draw succeeds
+    const swapped = setManualDraw(created.round, s4.season.players, manualB, manualA);
+    expect(swapped.draw.seed).toBeNull();
+    expect(swapped.draw.A).toEqual(manualB);
   });
 
   it('formats Portuguese Round Open and Livro do Judeu messages', () => {
