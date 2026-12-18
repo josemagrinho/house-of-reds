@@ -233,13 +233,18 @@ describe('Full Round 20 lifecycle end-to-end (create -> draw -> tips -> close ->
     expect(settled.lost).toBe(3);
     expect(settled.noBet).toBe(1);
 
-    // 6. Reopen requires a non-empty reason
+    // 6. Reopen requires a non-empty reason for settled rounds and unlocks back to open
     expect(() => reopenRound(settled.round, '   ')).toThrow(/reason/i);
     const reopened = reopenRound(settled.round, 'fix wrong odds on tip 3');
-    expect(reopened.round.status).toBe('closed');
+    expect(reopened.round.status).toBe('open');
     expect(reopened.commitMessage).toBe(
       `round ${expectedNextNum}: reopen (fix wrong odds on tip 3)`,
     );
+
+    // Reopening a closed round also returns to open (reason optional)
+    const reclosed = closeRound(reopened.round, 14);
+    const reopenedFromClosed = reopenRound(reclosed, '');
+    expect(reopenedFromClosed.round.status).toBe('open');
 
     // 7. Re-settle and mark payments paid for one player
     const resettled = settleRound(reopened.round).round;

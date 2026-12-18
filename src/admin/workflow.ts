@@ -300,16 +300,18 @@ export function settleRound(round: Round): {
 }
 
 export function reopenRound(round: Round, reason: string): { round: Round; commitMessage: string } {
-  if (round.status !== 'settled') {
-    throw new Error('Only settled rounds can be reopened.');
+  if (round.status !== 'settled' && round.status !== 'closed') {
+    throw new Error('Only closed or settled rounds can be reopened.');
   }
   const trimmed = reason.trim();
-  if (!trimmed) {
+  if (round.status === 'settled' && !trimmed) {
     throw new Error('A reason is required to reopen a settled round.');
   }
   return {
-    round: { ...round, status: 'closed' },
-    commitMessage: `round ${round.number}: reopen (${trimmed})`,
+    round: { ...round, status: 'open' },
+    commitMessage: trimmed
+      ? `round ${round.number}: reopen (${trimmed})`
+      : `round ${round.number}: reopen entry`,
   };
 }
 

@@ -473,6 +473,12 @@ export function RoundSetupScreen({
                       Close entry
                     </Button>
                   ) : null}
+                  {currentRound.status === 'closed' ? (
+                    <Button type="button" size="sm" variant="outline" onClick={handleReopenRound}>
+                      <LockOpen className="mr-1.5 h-4 w-4" />
+                      Reopen for tip editing
+                    </Button>
+                  ) : null}
                 </div>
               </div>
 
