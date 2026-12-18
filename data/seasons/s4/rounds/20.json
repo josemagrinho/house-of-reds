@@ -1,0 +1,29 @@
+{
+  "number": 20,
+  "status": "open",
+  "opensAt": "2026-12-18T22:21:50.216Z",
+  "closesAt": null,
+  "draw": {
+    "seed": null,
+    "A": [
+      "jose-magrinho",
+      "joao-facas",
+      "david-freixa",
+      "ricardo-pe-leve",
+      "carlos-carvalho",
+      "diogo-cardinhos",
+      "pedro-lascas"
+    ],
+    "B": [
+      "pedro-regouga",
+      "joao-ovelheira",
+      "filipe-galveias",
+      "pedro-gaitas",
+      "miguel-fradinho",
+      "alexandre-rodrigues",
+      "ricardo-santos"
+    ]
+  },
+  "tips": [],
+  "lateFines": []
+}
