@@ -381,3 +381,45 @@ export function markAllPaidForPlayer(
 export function getPlayerMultipleFromDraw(round: Round, playerId: string): MultipleLetter {
   return round.draw.A.includes(playerId) ? 'A' : 'B';
 }
+
+/**
+ * Moves a player between Multiple A and B inside an open/draft round,
+ * keeping `round.draw` and any existing tip's `multiple` field in sync.
+ */
+export function setPlayerMultipleInRound(
+  round: Round,
+  playerId: string,
+  target: MultipleLetter,
+): Round {
+  if (!canEditRoundTips(round)) {
+    throw new Error('Cannot change multiple assignment on a closed or settled round.');
+  }
+  const inA = round.draw.A.includes(playerId);
+  const inB = round.draw.B.includes(playerId);
+  if ((target === 'A' && inA) || (target === 'B' && inB)) {
+    return round;
+  }
+
+  const nextA =
+    target === 'A'
+      ? [...round.draw.A.filter((id) => id !== playerId), playerId]
+      : round.draw.A.filter((id) => id !== playerId);
+  const nextB =
+    target === 'B'
+      ? [...round.draw.B.filter((id) => id !== playerId), playerId]
+      : round.draw.B.filter((id) => id !== playerId);
+
+  const nextTips = round.tips.map((tip) =>
+    tip.player === playerId ? { ...tip, multiple: target } : tip,
+  );
+
+  return {
+    ...round,
+    draw: {
+      seed: null,
+      A: nextA,
+      B: nextB,
+    },
+    tips: nextTips,
+  };
+}

@@ -17,6 +17,7 @@ import {
   seasonFilePath,
   serializeJson,
   setManualDraw,
+  setPlayerMultipleInRound,
   settleRound,
   summarizeSettlePreview,
   togglePaymentRecord,
@@ -91,6 +92,21 @@ describe('Seeded draw and WhatsApp messages (plan §8.2, §8.5)', () => {
     const swapped = setManualDraw(created.round, s4.season.players, manualB, manualA);
     expect(swapped.draw.seed).toBeNull();
     expect(swapped.draw.A).toEqual(manualB);
+
+    // Moving a player's multiple at tip-entry level keeps draw and tip.multiple in sync
+    const pFromA = swapped.draw.A[0]!;
+    const pFromB = swapped.draw.B[0]!;
+    const withOneTip: Round = {
+      ...swapped,
+      tips: [{ player: pFromA, multiple: 'A', status: 'no_bet' }],
+    };
+    const moved1 = setPlayerMultipleInRound(withOneTip, pFromA, 'B');
+    expect(moved1.draw.B).toContain(pFromA);
+    expect(moved1.tips[0]?.multiple).toBe('B');
+    const moved2 = setPlayerMultipleInRound(moved1, pFromB, 'A');
+    expect(moved2.draw.A).toHaveLength(7);
+    expect(moved2.draw.B).toHaveLength(7);
+    expect(moved2.draw.A).toContain(pFromB);
   });
 
   it('formats Portuguese Round Open and Livro do Judeu messages', () => {

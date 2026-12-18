@@ -20,7 +20,13 @@ import { indexMasterData } from '@/domain';
 import { AdminCommitBar } from '../components/AdminCommitBar';
 import { clearRoundDraft, loadRoundDraft, saveRoundDraft } from '../drafts';
 import type { GitHubApiClient, RepoSnapshot } from '../github';
-import { canEditRoundTips, roundFilePath, serializeJson, slugify } from '../workflow';
+import {
+  canEditRoundTips,
+  roundFilePath,
+  serializeJson,
+  setPlayerMultipleInRound,
+  slugify,
+} from '../workflow';
 
 const ADD_NEW_SENTINEL = '__add_new__';
 
@@ -169,10 +175,21 @@ export function TipEntryScreen({
   }
 
   const locked = !canEditRoundTips(activeRound);
-  const orderedPlayers: Array<{ playerId: string; multiple: MultipleLetter }> = [
-    ...activeRound.draw.A.map((playerId) => ({ playerId, multiple: 'A' as const })),
-    ...activeRound.draw.B.map((playerId) => ({ playerId, multiple: 'B' as const })),
-  ];
+  const targetPerMultiple = seasonDataset.season.rules.tipsPerMultiple;
+  const countA = activeRound.draw.A.length;
+  const countB = activeRound.draw.B.length;
+  const isBalanced = countA === targetPerMultiple && countB === targetPerMultiple;
+
+  const orderedPlayers: Array<{ playerId: string; multiple: MultipleLetter }> =
+    seasonDataset.season.players.map((playerId) => ({
+      playerId,
+      multiple: activeRound.draw.A.includes(playerId) ? 'A' : 'B',
+    }));
+
+  function handleChangeMultiple(playerId: string, target: MultipleLetter) {
+    if (locked) return;
+    updateRound((prev) => setPlayerMultipleInRound(prev, playerId, target));
+  }
 
   function upsertTip(playerId: string, multiple: MultipleLetter, nextTip: Tip) {
     updateRound((prev) => {
@@ -341,6 +358,15 @@ export function TipEntryScreen({
           <span className="text-xs text-muted-foreground tabular-nums">
             {activeRound.tips.length} / {seasonDataset.season.players.length} tips entered
           </span>
+          <span
+            className={`text-xs font-semibold tabular-nums ${
+              isBalanced
+                ? 'text-emerald-600 dark:text-emerald-400'
+                : 'text-amber-600 dark:text-amber-400'
+            }`}
+          >
+            A: {countA}/{targetPerMultiple} · B: {countB}/{targetPerMultiple}
+          </span>
         </div>
 
         {draftRound ? (
@@ -380,9 +406,27 @@ export function TipEntryScreen({
             >
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
-                  <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-primary/10 text-xs font-bold text-primary">
-                    {multiple}
-                  </span>
+                  <div
+                    className="inline-flex items-center gap-0.5"
+                    role="group"
+                    aria-label={`Multiple for ${playerName}`}
+                  >
+                    {(['A', 'B'] as const).map((letter) => (
+                      <button
+                        key={letter}
+                        type="button"
+                        disabled={locked}
+                        onClick={() => handleChangeMultiple(playerId, letter)}
+                        className={`inline-flex h-6 w-6 items-center justify-center rounded text-xs font-bold transition-colors disabled:opacity-50 ${
+                          multiple === letter
+                            ? 'bg-primary text-primary-foreground'
+                            : 'border border-border bg-muted/40 text-muted-foreground hover:text-foreground'
+                        }`}
+                      >
+                        {letter}
+                      </button>
+                    ))}
+                  </div>
                   <span className="text-sm font-semibold">{playerName}</span>
                   {tip ? (
                     <StatusBadge status={tip.status} />
