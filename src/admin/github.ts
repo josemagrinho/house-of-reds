@@ -122,7 +122,13 @@ export interface GitHubApiClient {
 }
 
 export function createGitHubClient(token: string): GitHubApiClient {
-  return new Octokit({ auth: token.trim() });
+  return new Octokit({
+    auth: token.trim(),
+    request: {
+      fetch: (url: RequestInfo | URL, init?: RequestInit) =>
+        globalThis.fetch(url, { ...init, cache: 'no-store' }),
+    },
+  });
 }
 
 export function decodeBase64Utf8(base64: string): string {
