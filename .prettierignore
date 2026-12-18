@@ -1,7 +1,7 @@
-dist
-node_modules
+/dist/
+/public/data/
+/data/
 pnpm-lock.yaml
-coverage
 plan.md
 PROGRESS.md
 SESSION_BRIEFS.md

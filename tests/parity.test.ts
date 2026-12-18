@@ -25,15 +25,32 @@ describe('Season 4 parity via src/domain stats engine (plan §12)', () => {
     expect(dataset).not.toBeNull();
   });
 
-  const s4 = getSeasonDataset(dataset!, 's4');
+  const fullS4 = getSeasonDataset(dataset!, 's4');
+  // Slice to Rounds 1–19 (the imported Season 4 workbook baseline) so parity tests
+  // remain stable as new rounds (Round 20+) are added live via the Admin UI.
+  const s4 = {
+    season: {
+      ...fullS4.season,
+      rounds: fullS4.season.rounds.filter((n) => n <= 19),
+    },
+    rounds: fullS4.rounds.filter((r) => r.number <= 19),
+    payments: {
+      payments: fullS4.payments.payments.filter((p) => p.round <= 19),
+    },
+  };
+  const workbookDataset = {
+    ...dataset!,
+    seasons: dataset!.seasons.map((s) => (s.season.id === 's4' ? s4 : s)),
+  };
+
   const globalStats = computeGlobalStats(s4);
-  const leaderboard = computeLeaderboard(dataset!, 's4');
+  const leaderboard = computeLeaderboard(workbookDataset, 's4');
   const money = calcMoneySummary(s4);
-  const rounds = computeRoundBreakdown(dataset!, 's4');
-  const clubs = computeClubBreakdown(dataset!, 's4');
-  const markets = computeMarketBreakdown(dataset!, 's4');
-  const competitions = computeCompetitionBreakdown(dataset!, 's4');
-  const oddsRanges = computeOddsRangeBreakdown(dataset!, 's4');
+  const rounds = computeRoundBreakdown(workbookDataset, 's4');
+  const clubs = computeClubBreakdown(workbookDataset, 's4');
+  const markets = computeMarketBreakdown(workbookDataset, 's4');
+  const competitions = computeCompetitionBreakdown(workbookDataset, 's4');
+  const oddsRanges = computeOddsRangeBreakdown(workbookDataset, 's4');
 
   it('matches global tips, real bets, greens, reds, pushes, no-bets, and win rate (D-2, D-3)', () => {
     expect(globalStats.roundsCount).toBe(19);
@@ -104,7 +121,7 @@ describe('Season 4 parity via src/domain stats engine (plan §12)', () => {
     expect(byId.get('miguel-fradinho')?.pendingDebt).toBe(14);
 
     // Late fines tracked separately and combined (D-6)
-    const jose = computePlayerStats(dataset!, 's4', 'jose-magrinho');
+    const jose = computePlayerStats(workbookDataset, 's4', 'jose-magrinho');
     expect(jose.money.unpaidLateFines).toBe(5);
     expect(jose.money.combinedTotalOwed).toBe(roundCents(jose.money.pendingDebt + 5));
   });

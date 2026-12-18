@@ -103,7 +103,20 @@ describe('Seeded draw and WhatsApp messages (plan §8.2, §8.5)', () => {
     const dataDir = resolve(import.meta.dirname, '..', 'data');
     const files = readAllDataFiles(dataDir);
     const { dataset } = validateRepoFiles(files);
-    const debtMsg = formatDebtMessage(dataset!, 's4');
+    const s4 = dataset!.seasons.find((s) => s.season.id === 's4')!;
+    const r19Dataset = {
+      ...dataset!,
+      seasons: dataset!.seasons.map((s) =>
+        s.season.id === 's4'
+          ? {
+              season: { ...s4.season, rounds: s4.season.rounds.filter((n) => n <= 19) },
+              rounds: s4.rounds.filter((r) => r.number <= 19),
+              payments: { payments: s4.payments.payments.filter((p) => p.round <= 19) },
+            }
+          : s,
+      ),
+    };
+    const debtMsg = formatDebtMessage(r19Dataset, 's4');
 
     expect(debtMsg).toContain('*Livro do Judeu:*');
     expect(debtMsg).toContain('José Magrinho - €4.00 + €5.00 (1x) multa atraso');
@@ -118,14 +131,16 @@ describe('Full Round 20 lifecycle end-to-end (create -> draw -> tips -> close ->
   const dataset = baseValidated.dataset!;
   const s4 = dataset.seasons.find((s) => s.season.id === 's4')!;
 
-  it('runs a full Round 20 from start to finish and passes M1 validation at every step', () => {
-    // 1. Create Round 20 with seeded draw
+  it('runs a full next-round lifecycle from start to finish and passes M1 validation at every step', () => {
+    const expectedNextNum = Math.max(...s4.season.rounds) + 1;
+
+    // 1. Create next round with seeded draw
     const created = createNextRound(s4, {
       opensAt: '2026-12-19T10:00:00Z',
       closesAt: '2026-12-20T14:00:00Z',
-      seed: 'r20-test-seed',
+      seed: 'next-round-test-seed',
     });
-    expect(created.round.number).toBe(20);
+    expect(created.round.number).toBe(expectedNextNum);
     expect(created.round.status).toBe('open');
     expect(canRedrawRound(created.round)).toBe(true);
 
@@ -206,13 +221,15 @@ describe('Full Round 20 lifecycle end-to-end (create -> draw -> tips -> close ->
     expect(() => reopenRound(settled.round, '   ')).toThrow(/reason/i);
     const reopened = reopenRound(settled.round, 'fix wrong odds on tip 3');
     expect(reopened.round.status).toBe('closed');
-    expect(reopened.commitMessage).toBe('round 20: reopen (fix wrong odds on tip 3)');
+    expect(reopened.commitMessage).toBe(
+      `round ${expectedNextNum}: reopen (fix wrong odds on tip 3)`,
+    );
 
     // 7. Re-settle and mark payments paid for one player
     const resettled = settleRound(reopened.round).round;
     const nextPayments = togglePaymentRecord(
       markAllPaidForPlayer(s4, 'jose-magrinho', '2026-12-21'),
-      { player: ordered[13]!.player, round: 20, kind: 'late_fine' },
+      { player: ordered[13]!.player, round: expectedNextNum, kind: 'late_fine' },
       true,
       '2026-12-21',
     );
@@ -220,7 +237,7 @@ describe('Full Round 20 lifecycle end-to-end (create -> draw -> tips -> close ->
     const nextFiles: Record<string, string> = {
       ...baseFiles,
       [seasonFilePath('s4')]: serializeJson(created.season),
-      [roundFilePath('s4', 20)]: serializeJson(resettled),
+      [roundFilePath('s4', expectedNextNum)]: serializeJson(resettled),
       [paymentsFilePath('s4')]: serializeJson(nextPayments),
     };
 
