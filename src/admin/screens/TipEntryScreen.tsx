@@ -1,13 +1,16 @@
 import { useMemo, useState } from 'react';
-import { Lock, Trash2 } from 'lucide-react';
+import { Lock, Plus, Trash2, X } from 'lucide-react';
 import {
   isActiveTip,
   type ActiveTip,
+  type Competition,
   type Dataset,
+  type Market,
   type MultipleLetter,
   type MultipleOverrides,
   type Round,
   type SeasonDataset,
+  type Team,
   type Tip,
 } from '../../../schema';
 import { StatusBadge } from '@/components/StatusBadge';
@@ -16,7 +19,15 @@ import { indexMasterData } from '@/domain';
 import { AdminCommitBar } from '../components/AdminCommitBar';
 import { clearRoundDraft, loadRoundDraft, saveRoundDraft } from '../drafts';
 import type { GitHubApiClient, RepoSnapshot } from '../github';
-import { canEditRoundTips, roundFilePath, serializeJson } from '../workflow';
+import { canEditRoundTips, roundFilePath, serializeJson, slugify } from '../workflow';
+
+const ADD_NEW_SENTINEL = '__add_new__';
+
+type QuickAddTarget =
+  | { playerId: string; multiple: MultipleLetter; kind: 'competition' }
+  | { playerId: string; multiple: MultipleLetter; kind: 'home' | 'away' }
+  | { playerId: string; multiple: MultipleLetter; kind: 'market' }
+  | { playerId: string; multiple: MultipleLetter; kind: 'period' | 'selection'; marketId: string };
 
 function toLocalDateTime(iso: string | null): string {
   if (!iso) return '';
@@ -85,6 +96,21 @@ export function TipEntryScreen({
     baseRound ? loadRoundDraft(seasonId, baseRound.number) : null,
   );
 
+  // Local working master lists so newly added clubs/competitions/markets commit atomically with the round
+  const [teams, setTeams] = useState<Team[]>(dataset.teams.teams);
+  const [competitions, setCompetitions] = useState<Competition[]>(
+    dataset.competitions.competitions,
+  );
+  const [markets, setMarkets] = useState<Market[]>(dataset.markets.markets);
+
+  // Inline quick-add form state
+  const [quickAdd, setQuickAdd] = useState<QuickAddTarget | null>(null);
+  const [qaValue, setQaValue] = useState('');
+  const [qaExtra, setQaExtra] = useState('');
+  const [qaExtra2, setQaExtra2] = useState('');
+
+  const marketsById = useMemo(() => new Map(markets.map((m) => [m.id, m])), [markets]);
+
   const activeRound = draftRound ?? baseRound;
 
   function selectRound(roundNum: number) {
@@ -103,15 +129,39 @@ export function TipEntryScreen({
     if (!baseRound) return;
     clearRoundDraft(seasonId, baseRound.number);
     setDraftRound(null);
+    setTeams(dataset.teams.teams);
+    setCompetitions(dataset.competitions.competitions);
+    setMarkets(dataset.markets.markets);
+    setQuickAdd(null);
   }
 
   const nextFiles = useMemo<Record<string, string>>(() => {
     if (!activeRound) return snapshot.files;
-    return {
+    const out: Record<string, string> = {
       ...snapshot.files,
       [roundFilePath(seasonId, activeRound.number)]: serializeJson(activeRound),
     };
-  }, [snapshot.files, activeRound, seasonId]);
+    if (teams !== dataset.teams.teams) {
+      out['data/master/teams.json'] = serializeJson({ teams });
+    }
+    if (competitions !== dataset.competitions.competitions) {
+      out['data/master/competitions.json'] = serializeJson({ competitions });
+    }
+    if (markets !== dataset.markets.markets) {
+      out['data/master/markets.json'] = serializeJson({ markets });
+    }
+    return out;
+  }, [
+    snapshot.files,
+    activeRound,
+    seasonId,
+    teams,
+    competitions,
+    markets,
+    dataset.teams.teams,
+    dataset.competitions.competitions,
+    dataset.markets.markets,
+  ]);
 
   if (!activeRound) {
     return <p className="text-sm text-muted-foreground">No rounds available.</p>;
@@ -169,6 +219,102 @@ export function TipEntryScreen({
     });
   }
 
+  function openQuickAdd(target: QuickAddTarget) {
+    setQuickAdd(target);
+    setQaValue('');
+    setQaExtra('');
+    setQaExtra2('');
+  }
+
+  function handleSubmitQuickAdd(activeTip: ActiveTip) {
+    if (!quickAdd) return;
+    const primary = qaValue.trim();
+    if (!primary) return;
+
+    if (quickAdd.kind === 'home' || quickAdd.kind === 'away') {
+      const id = slugify(primary);
+      if (!id) return;
+      if (!teams.some((t) => t.id === id)) {
+        setTeams((prev) =>
+          [...prev, { id, name: primary, aliases: [] }].sort((a, b) =>
+            a.name.localeCompare(b.name, 'pt'),
+          ),
+        );
+      }
+      upsertTip(quickAdd.playerId, quickAdd.multiple, {
+        ...activeTip,
+        [quickAdd.kind]: id,
+      });
+    } else if (quickAdd.kind === 'competition') {
+      const id = slugify(primary);
+      if (!id) return;
+      if (!competitions.some((c) => c.id === id)) {
+        setCompetitions((prev) => [
+          ...prev,
+          { id, name: primary, country: qaExtra.trim() || 'International', aliases: [] },
+        ]);
+      }
+      upsertTip(quickAdd.playerId, quickAdd.multiple, {
+        ...activeTip,
+        competition: id,
+      });
+    } else if (quickAdd.kind === 'market') {
+      const id = slugify(primary);
+      if (!id) return;
+      const periodVal = qaExtra.trim() || null;
+      const selectionVal = qaExtra2.trim() || null;
+      if (!markets.some((m) => m.id === id)) {
+        setMarkets((prev) =>
+          [
+            ...prev,
+            {
+              id,
+              label: primary,
+              aliases: [],
+              allowedPeriods: periodVal ? [periodVal, null] : [null],
+              selections: selectionVal ? [selectionVal, null] : [null],
+            },
+          ].sort((a, b) => a.label.localeCompare(b.label, 'pt')),
+        );
+      }
+      upsertTip(quickAdd.playerId, quickAdd.multiple, {
+        ...activeTip,
+        market: id,
+        period: periodVal,
+        selection: selectionVal,
+      });
+    } else if (quickAdd.kind === 'period') {
+      setMarkets((prev) =>
+        prev.map((m) =>
+          m.id === quickAdd.marketId && !m.allowedPeriods.includes(primary)
+            ? { ...m, allowedPeriods: [...m.allowedPeriods, primary] }
+            : m,
+        ),
+      );
+      upsertTip(quickAdd.playerId, quickAdd.multiple, {
+        ...activeTip,
+        period: primary,
+      });
+    } else if (quickAdd.kind === 'selection') {
+      setMarkets((prev) =>
+        prev.map((m) =>
+          m.id === quickAdd.marketId && !m.selections.includes(primary)
+            ? { ...m, selections: [...m.selections, primary] }
+            : m,
+        ),
+      );
+      upsertTip(quickAdd.playerId, quickAdd.multiple, {
+        ...activeTip,
+        selection: primary,
+      });
+    }
+
+    setQuickAdd(null);
+    setQaValue('');
+    setQaExtra('');
+    setQaExtra2('');
+  }
+
   const selectClass =
     'h-9 w-full rounded-md border border-input bg-background px-2 text-xs text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-50';
 
@@ -223,7 +369,8 @@ export function TipEntryScreen({
           const isLate = activeRound.lateFines.some((lf) => lf.player === playerId);
           const isNoBet = tip?.status === 'no_bet';
           const activeTip = tip && isActiveTip(tip) ? tip : null;
-          const marketObj = activeTip ? master.marketsById.get(activeTip.market) : undefined;
+          const marketObj = activeTip ? marketsById.get(activeTip.market) : undefined;
+          const isQuickAddHere = quickAdd?.playerId === playerId;
 
           return (
             <div
@@ -298,213 +445,337 @@ export function TipEntryScreen({
               </div>
 
               {activeTip ? (
-                <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
-                  <label className="space-y-1 text-[11px] font-medium text-muted-foreground">
-                    <span>Competition</span>
-                    <select
-                      disabled={locked}
-                      value={activeTip.competition}
-                      onChange={(e) =>
-                        upsertTip(playerId, multiple, { ...activeTip, competition: e.target.value })
-                      }
-                      className={selectClass}
-                    >
-                      {dataset.competitions.competitions.map((c) => (
-                        <option key={c.id} value={c.id}>
-                          {c.name}
-                        </option>
-                      ))}
-                    </select>
-                  </label>
+                <>
+                  {isQuickAddHere && quickAdd ? (
+                    <div className="space-y-2 rounded-md border border-primary/40 bg-primary/5 p-3">
+                      <div className="flex items-center justify-between text-xs font-semibold">
+                        <span>
+                          Add new{' '}
+                          {quickAdd.kind === 'home' || quickAdd.kind === 'away'
+                            ? `club (${quickAdd.kind})`
+                            : quickAdd.kind}
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() => setQuickAdd(null)}
+                          className="text-muted-foreground hover:text-foreground"
+                          aria-label="Cancel add new"
+                        >
+                          <X className="h-3.5 w-3.5" />
+                        </button>
+                      </div>
+                      <div className="flex flex-col gap-2 sm:flex-row">
+                        <input
+                          type="text"
+                          value={qaValue}
+                          onChange={(e) => setQaValue(e.target.value)}
+                          placeholder={
+                            quickAdd.kind === 'competition'
+                              ? 'Competition name (e.g. Taça de Portugal)'
+                              : quickAdd.kind === 'market'
+                                ? 'Market label (e.g. Remates à Baliza)'
+                                : quickAdd.kind === 'period'
+                                  ? 'Period (e.g. 1a Parte, TR)'
+                                  : quickAdd.kind === 'selection'
+                                    ? 'Selection (e.g. Casa Acima 2.5)'
+                                    : 'Club name (e.g. Alverca)'
+                          }
+                          className={selectClass}
+                        />
+                        {quickAdd.kind === 'competition' ? (
+                          <input
+                            type="text"
+                            value={qaExtra}
+                            onChange={(e) => setQaExtra(e.target.value)}
+                            placeholder="Country (e.g. Portugal)"
+                            className={selectClass}
+                          />
+                        ) : null}
+                        {quickAdd.kind === 'market' ? (
+                          <>
+                            <input
+                              type="text"
+                              value={qaExtra}
+                              onChange={(e) => setQaExtra(e.target.value)}
+                              placeholder="Period (optional, e.g. TR)"
+                              className={selectClass}
+                            />
+                            <input
+                              type="text"
+                              value={qaExtra2}
+                              onChange={(e) => setQaExtra2(e.target.value)}
+                              placeholder="Selection (optional, e.g. Sim)"
+                              className={selectClass}
+                            />
+                          </>
+                        ) : null}
+                        <Button
+                          type="button"
+                          size="sm"
+                          disabled={!qaValue.trim()}
+                          onClick={() => handleSubmitQuickAdd(activeTip)}
+                          className="shrink-0"
+                        >
+                          <Plus className="mr-1 h-3.5 w-3.5" />
+                          Add &amp; Select
+                        </Button>
+                      </div>
+                    </div>
+                  ) : null}
 
-                  <label className="space-y-1 text-[11px] font-medium text-muted-foreground">
-                    <span>Home Team</span>
-                    <select
-                      disabled={locked}
-                      value={activeTip.home}
-                      onChange={(e) =>
-                        upsertTip(playerId, multiple, { ...activeTip, home: e.target.value })
-                      }
-                      className={selectClass}
-                    >
-                      {dataset.teams.teams.map((tm) => (
-                        <option key={tm.id} value={tm.id}>
-                          {tm.name}
-                        </option>
-                      ))}
-                    </select>
-                  </label>
+                  <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
+                    <label className="space-y-1 text-[11px] font-medium text-muted-foreground">
+                      <span>Competition</span>
+                      <select
+                        disabled={locked}
+                        value={activeTip.competition}
+                        onChange={(e) => {
+                          if (e.target.value === ADD_NEW_SENTINEL) {
+                            openQuickAdd({ playerId, multiple, kind: 'competition' });
+                            return;
+                          }
+                          upsertTip(playerId, multiple, {
+                            ...activeTip,
+                            competition: e.target.value,
+                          });
+                        }}
+                        className={selectClass}
+                      >
+                        {competitions.map((c) => (
+                          <option key={c.id} value={c.id}>
+                            {c.name}
+                          </option>
+                        ))}
+                        <option value={ADD_NEW_SENTINEL}>+ Add new competition…</option>
+                      </select>
+                    </label>
 
-                  <label className="space-y-1 text-[11px] font-medium text-muted-foreground">
-                    <span>Away Team</span>
-                    <select
-                      disabled={locked}
-                      value={activeTip.away}
-                      onChange={(e) =>
-                        upsertTip(playerId, multiple, { ...activeTip, away: e.target.value })
-                      }
-                      className={selectClass}
-                    >
-                      {dataset.teams.teams.map((tm) => (
-                        <option key={tm.id} value={tm.id}>
-                          {tm.name}
-                        </option>
-                      ))}
-                    </select>
-                  </label>
+                    <label className="space-y-1 text-[11px] font-medium text-muted-foreground">
+                      <span>Home Team</span>
+                      <select
+                        disabled={locked}
+                        value={activeTip.home}
+                        onChange={(e) => {
+                          if (e.target.value === ADD_NEW_SENTINEL) {
+                            openQuickAdd({ playerId, multiple, kind: 'home' });
+                            return;
+                          }
+                          upsertTip(playerId, multiple, { ...activeTip, home: e.target.value });
+                        }}
+                        className={selectClass}
+                      >
+                        {teams.map((tm) => (
+                          <option key={tm.id} value={tm.id}>
+                            {tm.name}
+                          </option>
+                        ))}
+                        <option value={ADD_NEW_SENTINEL}>+ Add new club…</option>
+                      </select>
+                    </label>
 
-                  <label className="space-y-1 text-[11px] font-medium text-muted-foreground">
-                    <span>Odds (≥ 1.01)</span>
-                    <input
-                      type="number"
-                      step="0.01"
-                      min="1.01"
-                      disabled={locked}
-                      value={activeTip.odds}
-                      onChange={(e) => {
-                        const val = Number(e.target.value);
-                        upsertTip(playerId, multiple, {
-                          ...activeTip,
-                          odds: Number.isFinite(val) ? val : 1.01,
-                        });
-                      }}
-                      className={selectClass}
-                    />
-                  </label>
+                    <label className="space-y-1 text-[11px] font-medium text-muted-foreground">
+                      <span>Away Team</span>
+                      <select
+                        disabled={locked}
+                        value={activeTip.away}
+                        onChange={(e) => {
+                          if (e.target.value === ADD_NEW_SENTINEL) {
+                            openQuickAdd({ playerId, multiple, kind: 'away' });
+                            return;
+                          }
+                          upsertTip(playerId, multiple, { ...activeTip, away: e.target.value });
+                        }}
+                        className={selectClass}
+                      >
+                        {teams.map((tm) => (
+                          <option key={tm.id} value={tm.id}>
+                            {tm.name}
+                          </option>
+                        ))}
+                        <option value={ADD_NEW_SENTINEL}>+ Add new club…</option>
+                      </select>
+                    </label>
 
-                  <label className="space-y-1 text-[11px] font-medium text-muted-foreground">
-                    <span>Market</span>
-                    <select
-                      disabled={locked}
-                      value={activeTip.market}
-                      onChange={(e) => {
-                        const nextMarket = master.marketsById.get(e.target.value);
-                        upsertTip(playerId, multiple, {
-                          ...activeTip,
-                          market: e.target.value,
-                          period: nextMarket?.allowedPeriods[0] ?? null,
-                          selection: nextMarket?.selections[0] ?? null,
-                        });
-                      }}
-                      className={selectClass}
-                    >
-                      {dataset.markets.markets.map((m) => (
-                        <option key={m.id} value={m.id}>
-                          {m.label}
-                        </option>
-                      ))}
-                    </select>
-                  </label>
+                    <label className="space-y-1 text-[11px] font-medium text-muted-foreground">
+                      <span>Odds (≥ 1.01)</span>
+                      <input
+                        type="number"
+                        step="0.01"
+                        min="1.01"
+                        disabled={locked}
+                        value={activeTip.odds}
+                        onChange={(e) => {
+                          const val = Number(e.target.value);
+                          upsertTip(playerId, multiple, {
+                            ...activeTip,
+                            odds: Number.isFinite(val) ? val : 1.01,
+                          });
+                        }}
+                        className={selectClass}
+                      />
+                    </label>
 
-                  <label className="space-y-1 text-[11px] font-medium text-muted-foreground">
-                    <span>Period</span>
-                    <select
-                      disabled={locked}
-                      value={activeTip.period ?? ''}
-                      onChange={(e) =>
-                        upsertTip(playerId, multiple, {
-                          ...activeTip,
-                          period: e.target.value || null,
-                        })
-                      }
-                      className={selectClass}
-                    >
-                      {(marketObj?.allowedPeriods ?? [null]).map((p, idx) => (
-                        <option key={idx} value={p ?? ''}>
-                          {p ?? '— (none)'}
-                        </option>
-                      ))}
-                    </select>
-                  </label>
+                    <label className="space-y-1 text-[11px] font-medium text-muted-foreground">
+                      <span>Market</span>
+                      <select
+                        disabled={locked}
+                        value={activeTip.market}
+                        onChange={(e) => {
+                          if (e.target.value === ADD_NEW_SENTINEL) {
+                            openQuickAdd({ playerId, multiple, kind: 'market' });
+                            return;
+                          }
+                          const nextMarket = marketsById.get(e.target.value);
+                          upsertTip(playerId, multiple, {
+                            ...activeTip,
+                            market: e.target.value,
+                            period: nextMarket?.allowedPeriods[0] ?? null,
+                            selection: nextMarket?.selections[0] ?? null,
+                          });
+                        }}
+                        className={selectClass}
+                      >
+                        {markets.map((m) => (
+                          <option key={m.id} value={m.id}>
+                            {m.label}
+                          </option>
+                        ))}
+                        <option value={ADD_NEW_SENTINEL}>+ Add new market…</option>
+                      </select>
+                    </label>
 
-                  <label className="space-y-1 text-[11px] font-medium text-muted-foreground">
-                    <span>Selection</span>
-                    <select
-                      disabled={locked}
-                      value={activeTip.selection ?? ''}
-                      onChange={(e) =>
-                        upsertTip(playerId, multiple, {
-                          ...activeTip,
-                          selection: e.target.value || null,
-                        })
-                      }
-                      className={selectClass}
-                    >
-                      {(marketObj?.selections ?? [null]).map((s, idx) => (
-                        <option key={idx} value={s ?? ''}>
-                          {s ?? '— (none)'}
-                        </option>
-                      ))}
-                    </select>
-                  </label>
+                    <label className="space-y-1 text-[11px] font-medium text-muted-foreground">
+                      <span>Period</span>
+                      <select
+                        disabled={locked}
+                        value={activeTip.period ?? ''}
+                        onChange={(e) => {
+                          if (e.target.value === ADD_NEW_SENTINEL) {
+                            openQuickAdd({
+                              playerId,
+                              multiple,
+                              kind: 'period',
+                              marketId: activeTip.market,
+                            });
+                            return;
+                          }
+                          upsertTip(playerId, multiple, {
+                            ...activeTip,
+                            period: e.target.value || null,
+                          });
+                        }}
+                        className={selectClass}
+                      >
+                        {(marketObj?.allowedPeriods ?? [null]).map((p, idx) => (
+                          <option key={idx} value={p ?? ''}>
+                            {p ?? '— (none)'}
+                          </option>
+                        ))}
+                        <option value={ADD_NEW_SENTINEL}>+ Add new period…</option>
+                      </select>
+                    </label>
 
-                  <label className="space-y-1 text-[11px] font-medium text-muted-foreground">
-                    <span>Kickoff (optional)</span>
-                    <input
-                      type="datetime-local"
-                      disabled={locked}
-                      value={toLocalDateTime(activeTip.kickoffAt)}
-                      onChange={(e) =>
-                        upsertTip(playerId, multiple, {
-                          ...activeTip,
-                          kickoffAt: e.target.value ? new Date(e.target.value).toISOString() : null,
-                        })
-                      }
-                      className={selectClass}
-                    />
-                  </label>
+                    <label className="space-y-1 text-[11px] font-medium text-muted-foreground">
+                      <span>Selection</span>
+                      <select
+                        disabled={locked}
+                        value={activeTip.selection ?? ''}
+                        onChange={(e) => {
+                          if (e.target.value === ADD_NEW_SENTINEL) {
+                            openQuickAdd({
+                              playerId,
+                              multiple,
+                              kind: 'selection',
+                              marketId: activeTip.market,
+                            });
+                            return;
+                          }
+                          upsertTip(playerId, multiple, {
+                            ...activeTip,
+                            selection: e.target.value || null,
+                          });
+                        }}
+                        className={selectClass}
+                      >
+                        {(marketObj?.selections ?? [null]).map((s, idx) => (
+                          <option key={idx} value={s ?? ''}>
+                            {s ?? '— (none)'}
+                          </option>
+                        ))}
+                        <option value={ADD_NEW_SENTINEL}>+ Add new selection…</option>
+                      </select>
+                    </label>
 
-                  <label className="space-y-1 text-[11px] font-medium text-muted-foreground sm:col-span-2">
-                    <span>Note (optional scorer / exact score)</span>
-                    <input
-                      type="text"
-                      disabled={locked}
-                      value={activeTip.note ?? ''}
-                      onChange={(e) =>
-                        upsertTip(playerId, multiple, {
-                          ...activeTip,
-                          note: e.target.value.trim() ? e.target.value : null,
-                        })
-                      }
-                      placeholder="e.g. Gyökeres, 0-0"
-                      className={selectClass}
-                    />
-                  </label>
+                    <label className="space-y-1 text-[11px] font-medium text-muted-foreground">
+                      <span>Kickoff (optional)</span>
+                      <input
+                        type="datetime-local"
+                        disabled={locked}
+                        value={toLocalDateTime(activeTip.kickoffAt)}
+                        onChange={(e) =>
+                          upsertTip(playerId, multiple, {
+                            ...activeTip,
+                            kickoffAt: e.target.value
+                              ? new Date(e.target.value).toISOString()
+                              : null,
+                          })
+                        }
+                        className={selectClass}
+                      />
+                    </label>
 
-                  <label className="space-y-1 text-[11px] font-medium text-muted-foreground">
-                    <span>Match link (optional SofaScore URL)</span>
-                    <input
-                      type="url"
-                      disabled={locked}
-                      value={activeTip.matchUrl ?? ''}
-                      onChange={(e) =>
-                        upsertTip(playerId, multiple, {
-                          ...activeTip,
-                          matchUrl: e.target.value.trim() ? e.target.value.trim() : undefined,
-                        })
-                      }
-                      placeholder="https://www.sofascore.com/..."
-                      className={selectClass}
-                    />
-                  </label>
+                    <label className="space-y-1 text-[11px] font-medium text-muted-foreground sm:col-span-2">
+                      <span>Note (optional scorer / exact score)</span>
+                      <input
+                        type="text"
+                        disabled={locked}
+                        value={activeTip.note ?? ''}
+                        onChange={(e) =>
+                          upsertTip(playerId, multiple, {
+                            ...activeTip,
+                            note: e.target.value.trim() ? e.target.value : null,
+                          })
+                        }
+                        placeholder="e.g. Gyökeres, 0-0"
+                        className={selectClass}
+                      />
+                    </label>
 
-                  <label className="space-y-1 text-[11px] font-medium text-muted-foreground">
-                    <span>Final score (optional)</span>
-                    <input
-                      type="text"
-                      disabled={locked}
-                      value={activeTip.matchResult ?? ''}
-                      onChange={(e) =>
-                        upsertTip(playerId, multiple, {
-                          ...activeTip,
-                          matchResult: e.target.value.trim() ? e.target.value.trim() : undefined,
-                        })
-                      }
-                      placeholder="e.g. 2-1"
-                      className={selectClass}
-                    />
-                  </label>
-                </div>
+                    <label className="space-y-1 text-[11px] font-medium text-muted-foreground">
+                      <span>Match link (optional SofaScore URL)</span>
+                      <input
+                        type="url"
+                        disabled={locked}
+                        value={activeTip.matchUrl ?? ''}
+                        onChange={(e) =>
+                          upsertTip(playerId, multiple, {
+                            ...activeTip,
+                            matchUrl: e.target.value.trim() ? e.target.value.trim() : undefined,
+                          })
+                        }
+                        placeholder="https://www.sofascore.com/..."
+                        className={selectClass}
+                      />
+                    </label>
+
+                    <label className="space-y-1 text-[11px] font-medium text-muted-foreground">
+                      <span>Final score (optional)</span>
+                      <input
+                        type="text"
+                        disabled={locked}
+                        value={activeTip.matchResult ?? ''}
+                        onChange={(e) =>
+                          upsertTip(playerId, multiple, {
+                            ...activeTip,
+                            matchResult: e.target.value.trim() ? e.target.value.trim() : undefined,
+                          })
+                        }
+                        placeholder="e.g. 2-1"
+                        className={selectClass}
+                      />
+                    </label>
+                  </div>
+                </>
               ) : null}
             </div>
           );
