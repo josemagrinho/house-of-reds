@@ -9,6 +9,7 @@ import type {
 } from '@/domain';
 import { t } from '@/i18n';
 import { fmtEur, fmtMultiplier, fmtOdds, fmtPct } from '@/lib/format';
+import { FormPills, StreakBadge } from './FormPills';
 
 const lbHelper = createColumnHelper<LeaderboardRow>();
 export const leaderboardColumns = [
@@ -58,6 +59,18 @@ export const leaderboardColumns = [
     header: t.columns.winRate,
     cell: (info) => <span className="font-medium">{fmtPct(info.getValue())}</span>,
     sortUndefined: 'last',
+  }),
+  lbHelper.display({
+    id: 'form',
+    header: 'Last 5',
+    cell: ({ row }) => <FormPills form={row.original.last5} />,
+    enableSorting: false,
+  }),
+  lbHelper.display({
+    id: 'streak',
+    header: 'Streak',
+    cell: ({ row }) => <StreakBadge streak={row.original.currentStreak} />,
+    enableSorting: false,
   }),
   lbHelper.accessor('avgOdds', {
     header: t.columns.avgOdds,

@@ -20,8 +20,8 @@ This file is the single source of truth for project status. It lives in the repo
 | M3 | Public site | M2 | 🟩 Done | `main` | Data bundles, TanStack Query/Table, Recharts, all §9 public pages |
 | M4 | Admin shell: PAT login, commit engine | M0, M1 schemas | 🟩 Done | `main` | PAT login, Octokit client, atomic Git Data commit engine, diff/conflict UI, alias demo |
 | M5 | Admin round workflow | M2, M4 | 🟩 Done | `main` | Full round lifecycle screens, seeded draw, WhatsApp messages, tip entry, settle, money, master data |
-| M6 | Cutover: round 20 in the new system | M3, M5 | ⬜ Not started | | Ready to start |
-| M7 | Extras | M6 | ⬜ Not started | | Optional, pick as wanted |
+| M6 | Cutover: round 20 in the new system | M3, M5 | 🟦 In progress | `main` | README/admin runbook done; awaiting real Round 20 & Sheet archive |
+| M7 | Extras | M6 | 🟦 In progress | `main` | Bankroll/form/streaks charts + optional matchResult/SofaScore URL |
 
 Status key: ⬜ Not started · 🟦 In progress · 🟩 Done · 🟥 Blocked
 
@@ -63,6 +63,30 @@ How to verify: <exact commands or URLs>
 Known issues / follow-ups: <bullets>
 Next session needs to know: <anything non-obvious>
 ```
+
+### M6 (prep) + M7 (Charts & Match Links) — 2026-12-18
+Status: Partly done (M6 awaiting real Round 20 + Sheet archive; M7 first slice done)
+Branch or PR: `main`
+What was built:
+- **M6 prep:** Updated `README.md` with the complete step-by-step Admin Round Runbook and Round 20 cutover checklist (and added `pnpm stats` to local commands).
+- **M7 Charts (bankroll, form, streaks):**
+  - Added `computePlayerFormAndStreaks` (last 5 form, current & longest green/red streaks, cumulative win rate over rounds) and `computeGlobalTrendSeries` (round & cumulative bankroll + win rate) in `src/domain/stats.ts`.
+  - Added `FormPills` and `StreakBadge` to the Classification table (`Dashboard`, `Players`) and Player Detail KPIs + Cumulative Win Rate Recharts line chart.
+  - Upgraded `MultiplesPage` bankroll chart to a `ComposedChart` (round profit bars + cumulative bankroll curve) and added a Group Cumulative Win Rate Over Rounds chart to `StatsPage`.
+- **M7 Match results & SofaScore link:**
+  - Added optional, backward-compatible `matchUrl` (validated URL) and `matchResult` (e.g. `2-1`) fields to `ActiveTipSchema` (`schema/round.ts`), editable in Admin `TipEntryScreen` and `SettleScreen`, and displayed as a score badge + clickable link on `MultipleCard`.
+Decisions made (and why):
+- Kept `matchUrl` and `matchResult` optional on tips so all 266 Season 4 tips remain valid without back-filling. SofaScore does not offer an unblocked public API (Cloudflare-protected), so automated SofaScore scraping was intentionally avoided.
+Deviations from plan.md: none.
+Tests: `pnpm test` passes all 55 tests (`tests/domain.test.ts`, `tests/schema.test.ts`, `tests/parity.test.ts`, `tests/admin.test.ts`, `tests/workflow.test.ts`, `tests/routes.test.tsx`). `pnpm typecheck`, `pnpm lint`, `pnpm format:check`, `pnpm validate`, and `pnpm build` all pass.
+How to verify:
+- Local: `pnpm typecheck && pnpm lint && pnpm format:check && pnpm validate && pnpm test && pnpm build`
+- Live: check Classification form/streaks on `/#/`, player form/streaks/win-rate chart on `/#/players/jose-magrinho`, bankroll chart on `/#/multiples`, group win-rate trend on `/#/stats`, and Score / SofaScore URL inputs in `/#/admin`.
+Known issues / follow-ups:
+- Complete M6 once real **Round 20** is run, settled, paid, and visible on the site, and the Google Sheet is set to read-only.
+- For automated match scores later, integrate an official football API (e.g. `football-data.org` or `API-Football`) via GitHub Actions rather than scraping SofaScore.
+Next session needs to know:
+- Ready for real Round 20 entry in `/#/admin` (M6 completion) and any remaining M7 extras.
 
 ### M5 — Admin round workflow — 2026-12-18
 Status: Done

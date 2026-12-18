@@ -1,25 +1,37 @@
-import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
+import {
+  Bar,
+  BarChart,
+  CartesianGrid,
+  Line,
+  LineChart,
+  ResponsiveContainer,
+  Tooltip,
+  XAxis,
+  YAxis,
+} from 'recharts';
 import { competitionColumns, marketColumns, oddsRangeColumns } from '@/components/BreakdownColumns';
 import { DataTable } from '@/components/DataTable';
 import { ErrorState, LoadingState, PageHeader } from '@/components/PageState';
 import { useDataset } from '@/data';
 import {
   computeCompetitionBreakdown,
+  computeGlobalTrendSeries,
   computeMarketBreakdown,
   computeOddsRangeBreakdown,
 } from '@/domain';
 import { t } from '@/i18n';
 
 export function StatsPage() {
-  const { dataset, seasonId, isLoading, error } = useDataset();
+  const { dataset, season, seasonId, isLoading, error } = useDataset();
 
   if (isLoading) return <LoadingState />;
   if (error) return <ErrorState error={error} />;
-  if (!dataset) return null;
+  if (!dataset || !season) return null;
 
   const markets = computeMarketBreakdown(dataset, seasonId);
   const competitions = computeCompetitionBreakdown(dataset, seasonId);
   const oddsRanges = computeOddsRangeBreakdown(dataset, seasonId);
+  const trendSeries = computeGlobalTrendSeries(season);
 
   const chartData = oddsRanges.map((r) => ({
     label: r.label,
@@ -32,23 +44,65 @@ export function StatsPage() {
     <div className="space-y-8">
       <PageHeader title={t.pages.stats.title} subtitle={t.pages.stats.subtitle} />
 
-      <section className="rounded-lg border border-border bg-card p-4 shadow-xs">
-        <h2 className="mb-4 text-base font-semibold tracking-tight">
-          {t.pages.stats.oddsChartTitle}
-        </h2>
-        <div className="h-64 w-full">
-          <ResponsiveContainer width="100%" height="100%">
-            <BarChart data={chartData} margin={{ top: 8, right: 16, left: 0, bottom: 4 }}>
-              <CartesianGrid strokeDasharray="3 3" className="stroke-border" />
-              <XAxis dataKey="label" tick={{ fontSize: 12 }} />
-              <YAxis tick={{ fontSize: 12 }} />
-              <Tooltip />
-              <Bar dataKey="greens" name="Greens" stackId="a" fill="#10b981" />
-              <Bar dataKey="reds" name="Reds" stackId="a" fill="#ef4444" />
-            </BarChart>
-          </ResponsiveContainer>
-        </div>
-      </section>
+      <div className="grid gap-6 lg:grid-cols-2">
+        <section className="rounded-lg border border-border bg-card p-4 shadow-xs">
+          <h2 className="mb-4 text-base font-semibold tracking-tight">
+            {t.pages.stats.oddsChartTitle}
+          </h2>
+          <div className="h-64 w-full">
+            <ResponsiveContainer width="100%" height="100%">
+              <BarChart data={chartData} margin={{ top: 8, right: 16, left: 0, bottom: 4 }}>
+                <CartesianGrid strokeDasharray="3 3" className="stroke-border" />
+                <XAxis dataKey="label" tick={{ fontSize: 12 }} />
+                <YAxis tick={{ fontSize: 12 }} />
+                <Tooltip />
+                <Bar dataKey="greens" name="Greens" stackId="a" fill="#10b981" />
+                <Bar dataKey="reds" name="Reds" stackId="a" fill="#ef4444" />
+              </BarChart>
+            </ResponsiveContainer>
+          </div>
+        </section>
+
+        <section className="rounded-lg border border-border bg-card p-4 shadow-xs">
+          <h2 className="mb-4 text-base font-semibold tracking-tight">
+            Group Cumulative Win Rate Over Rounds (%)
+          </h2>
+          <div className="h-64 w-full">
+            <ResponsiveContainer width="100%" height="100%">
+              <LineChart data={trendSeries} margin={{ top: 8, right: 16, left: 0, bottom: 4 }}>
+                <CartesianGrid strokeDasharray="3 3" className="stroke-border" />
+                <XAxis dataKey="round" tick={{ fontSize: 12 }} />
+                <YAxis
+                  domain={[0, 100]}
+                  tick={{ fontSize: 12 }}
+                  tickFormatter={(v: number) => `${v}%`}
+                />
+                <Tooltip
+                  formatter={(value, name) => [
+                    typeof value === 'number' ? `${value.toFixed(1)}%` : String(value ?? ''),
+                    name === 'cumulativeWinRatePct' ? 'Cumulative Win %' : 'Round Win %',
+                  ]}
+                />
+                <Line
+                  type="monotone"
+                  dataKey="roundWinRatePct"
+                  stroke="#94a3b8"
+                  strokeWidth={1.5}
+                  strokeDasharray="4 4"
+                  dot={false}
+                />
+                <Line
+                  type="monotone"
+                  dataKey="cumulativeWinRatePct"
+                  stroke="#10b981"
+                  strokeWidth={2.5}
+                  dot={{ r: 3 }}
+                />
+              </LineChart>
+            </ResponsiveContainer>
+          </div>
+        </section>
+      </div>
 
       <section className="space-y-3">
         <h2 className="text-lg font-semibold tracking-tight">{t.pages.stats.oddsRangesTitle}</h2>

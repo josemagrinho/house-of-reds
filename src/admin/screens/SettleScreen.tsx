@@ -88,6 +88,19 @@ export function SettleScreen({
     });
   }
 
+  function updateTipMatchMeta(
+    playerId: string,
+    patch: { matchResult?: string | undefined; matchUrl?: string | undefined },
+  ) {
+    if (!workingRound || isLocked) return;
+    setEditedRound({
+      ...workingRound,
+      tips: workingRound.tips.map((tip) =>
+        tip.player === playerId && isActiveTip(tip) ? { ...tip, ...patch } : tip,
+      ),
+    });
+  }
+
   const commitMessage = settledCandidate
     ? `round ${workingRound.number}: settle (${settledCandidate.won} won, ${settledCandidate.lost} lost)`
     : `round ${workingRound.number}: update tip results`;
@@ -206,7 +219,33 @@ export function SettleScreen({
                 </div>
               </div>
 
-              <div className="flex items-center gap-1.5">
+              <div className="flex flex-wrap items-center gap-1.5">
+                <input
+                  type="text"
+                  disabled={isLocked}
+                  value={tip.matchResult ?? ''}
+                  onChange={(e) =>
+                    updateTipMatchMeta(tip.player, {
+                      matchResult: e.target.value.trim() ? e.target.value.trim() : undefined,
+                    })
+                  }
+                  placeholder="Score (2-1)"
+                  aria-label={`Score for ${playerName}`}
+                  className="h-8 w-24 rounded-md border border-input bg-background px-2 text-xs tabular-nums"
+                />
+                <input
+                  type="url"
+                  disabled={isLocked}
+                  value={tip.matchUrl ?? ''}
+                  onChange={(e) =>
+                    updateTipMatchMeta(tip.player, {
+                      matchUrl: e.target.value.trim() ? e.target.value.trim() : undefined,
+                    })
+                  }
+                  placeholder="SofaScore URL"
+                  aria-label={`Match link for ${playerName}`}
+                  className="h-8 w-40 rounded-md border border-input bg-background px-2 text-xs"
+                />
                 {(['won', 'lost', 'push', 'pending'] as const).map((st) => (
                   <Button
                     key={st}

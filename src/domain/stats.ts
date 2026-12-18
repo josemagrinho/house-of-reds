@@ -136,6 +136,8 @@ export interface LeaderboardRow {
   lateFinesAmount: number;
   unpaidLateFines: number;
   combinedTotalOwed: number;
+  last5: Array<'won' | 'lost' | 'push'>;
+  currentStreak: { type: 'won' | 'lost' | null; length: number };
 }
 
 /**
@@ -187,6 +189,8 @@ export function computeLeaderboard(dataset: Dataset, seasonId: string): Leaderbo
       }
     }
 
+    const form = computePlayerFormAndStreaks(seasonDataset, playerId);
+
     return {
       playerId,
       playerName: player?.name ?? playerId,
@@ -208,6 +212,8 @@ export function computeLeaderboard(dataset: Dataset, seasonId: string): Leaderbo
       lateFinesAmount: money?.lateFinesOwed ?? 0,
       unpaidLateFines: money?.unpaidLateFines ?? 0,
       combinedTotalOwed: money?.combinedTotalOwed ?? 0,
+      last5: form.last5,
+      currentStreak: form.currentStreak,
     };
   });
 
@@ -633,9 +639,146 @@ export function computeRoundBreakdown(dataset: Dataset, seasonId: string): Round
     });
 }
 
+export interface PlayerFormAndStreaks {
+  /** Last 5 active decided/pushed tips in chronological order (oldest -> newest). */
+  last5: Array<'won' | 'lost' | 'push'>;
+  currentStreak: {
+    type: 'won' | 'lost' | null;
+    length: number;
+  };
+  longestGreenStreak: number;
+  longestRedStreak: number;
+  winRateSeries: Array<{
+    roundNumber: number;
+    round: string;
+    cumulativeWins: number;
+    cumulativeDecided: number;
+    winRatePct: number | null;
+  }>;
+}
+
+/**
+ * Computes last-5 form, current & longest green/red streaks, and cumulative win rate over rounds
+ * for a single player (plan §7.4).
+ */
+export function computePlayerFormAndStreaks(
+  seasonDataset: SeasonDataset,
+  playerId: string,
+): PlayerFormAndStreaks {
+  const sortedRounds = [...seasonDataset.rounds].sort((a, b) => a.number - b.number);
+  const recent: Array<'won' | 'lost' | 'push'> = [];
+  let currentType: 'won' | 'lost' | null = null;
+  let currentLen = 0;
+  let longestGreen = 0;
+  let longestRed = 0;
+  let cumulativeWins = 0;
+  let cumulativeDecided = 0;
+
+  const winRateSeries: PlayerFormAndStreaks['winRateSeries'] = [];
+
+  for (const round of sortedRounds) {
+    const tip = round.tips.find((t) => t.player === playerId);
+    if (tip && isActiveTip(tip) && tip.status !== 'pending') {
+      recent.push(tip.status);
+
+      if (tip.status === 'won' || tip.status === 'lost') {
+        cumulativeDecided += 1;
+        if (tip.status === 'won') cumulativeWins += 1;
+
+        if (currentType === tip.status) {
+          currentLen += 1;
+        } else {
+          currentType = tip.status;
+          currentLen = 1;
+        }
+
+        if (currentType === 'won' && currentLen > longestGreen) {
+          longestGreen = currentLen;
+        } else if (currentType === 'lost' && currentLen > longestRed) {
+          longestRed = currentLen;
+        }
+      }
+    }
+
+    const rate = cumulativeDecided > 0 ? (cumulativeWins / cumulativeDecided) * 100 : null;
+    winRateSeries.push({
+      roundNumber: round.number,
+      round: `R${round.number}`,
+      cumulativeWins,
+      cumulativeDecided,
+      winRatePct: rate !== null ? Number(rate.toFixed(1)) : null,
+    });
+  }
+
+  return {
+    last5: recent.slice(-5),
+    currentStreak: { type: currentType, length: currentLen },
+    longestGreenStreak: longestGreen,
+    longestRedStreak: longestRed,
+    winRateSeries,
+  };
+}
+
+export interface GlobalTrendPoint {
+  roundNumber: number;
+  round: string;
+  roundProfit: number;
+  cumulativeProfit: number;
+  roundWinRatePct: number | null;
+  cumulativeWinRatePct: number | null;
+}
+
+/**
+ * Computes round-by-round and cumulative bankroll (profit) and win rate across rounds (plan §7.4).
+ */
+export function computeGlobalTrendSeries(seasonDataset: SeasonDataset): GlobalTrendPoint[] {
+  const sortedRounds = [...seasonDataset.rounds].sort((a, b) => a.number - b.number);
+  const { rules } = seasonDataset.season;
+
+  let cumulativeProfit = 0;
+  let cumulativeWins = 0;
+  let cumulativeDecided = 0;
+
+  return sortedRounds.map((round) => {
+    const mA = calcMultipleOutcome(round, 'A', rules);
+    const mB = calcMultipleOutcome(round, 'B', rules);
+    const roundProfit = roundCents(mA.profit + mB.profit);
+    cumulativeProfit = roundCents(cumulativeProfit + roundProfit);
+
+    let roundWins = 0;
+    let roundDecided = 0;
+    for (const tip of round.tips) {
+      if (!isActiveTip(tip)) continue;
+      if (tip.status === 'won') {
+        roundWins += 1;
+        roundDecided += 1;
+      } else if (tip.status === 'lost') {
+        roundDecided += 1;
+      }
+    }
+
+    cumulativeWins += roundWins;
+    cumulativeDecided += roundDecided;
+
+    return {
+      roundNumber: round.number,
+      round: `R${round.number}`,
+      roundProfit,
+      cumulativeProfit,
+      roundWinRatePct:
+        roundDecided > 0 ? Number(((roundWins / roundDecided) * 100).toFixed(1)) : null,
+      cumulativeWinRatePct:
+        cumulativeDecided > 0
+          ? Number(((cumulativeWins / cumulativeDecided) * 100).toFixed(1))
+          : null,
+    };
+  });
+}
+
 export interface PlayerStatsBundle {
   summary: LeaderboardRow;
   money: PlayerMoney;
+  form: PlayerFormAndStreaks;
   clubs: ClubBreakdownRow[];
   markets: MarketBreakdownRow[];
   competitions: CompetitionBreakdownRow[];
@@ -663,6 +806,7 @@ export function computePlayerStats(
   return {
     summary,
     money,
+    form: computePlayerFormAndStreaks(seasonDataset, playerId),
     clubs: computeClubBreakdown(dataset, seasonId, playerId),
     markets: computeMarketBreakdown(dataset, seasonId, playerId),
     competitions: computeCompetitionBreakdown(dataset, seasonId, playerId),

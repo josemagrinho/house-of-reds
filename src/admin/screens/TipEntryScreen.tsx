@@ -454,7 +454,7 @@ export function TipEntryScreen({
                     />
                   </label>
 
-                  <label className="space-y-1 text-[11px] font-medium text-muted-foreground sm:col-span-2 lg:col-span-4">
+                  <label className="space-y-1 text-[11px] font-medium text-muted-foreground sm:col-span-2">
                     <span>Note (optional scorer / exact score)</span>
                     <input
                       type="text"
@@ -467,6 +467,40 @@ export function TipEntryScreen({
                         })
                       }
                       placeholder="e.g. Gyökeres, 0-0"
+                      className={selectClass}
+                    />
+                  </label>
+
+                  <label className="space-y-1 text-[11px] font-medium text-muted-foreground">
+                    <span>Match link (optional SofaScore URL)</span>
+                    <input
+                      type="url"
+                      disabled={locked}
+                      value={activeTip.matchUrl ?? ''}
+                      onChange={(e) =>
+                        upsertTip(playerId, multiple, {
+                          ...activeTip,
+                          matchUrl: e.target.value.trim() ? e.target.value.trim() : undefined,
+                        })
+                      }
+                      placeholder="https://www.sofascore.com/..."
+                      className={selectClass}
+                    />
+                  </label>
+
+                  <label className="space-y-1 text-[11px] font-medium text-muted-foreground">
+                    <span>Final score (optional)</span>
+                    <input
+                      type="text"
+                      disabled={locked}
+                      value={activeTip.matchResult ?? ''}
+                      onChange={(e) =>
+                        upsertTip(playerId, multiple, {
+                          ...activeTip,
+                          matchResult: e.target.value.trim() ? e.target.value.trim() : undefined,
+                        })
+                      }
+                      placeholder="e.g. 2-1"
                       className={selectClass}
                     />
                   </label>

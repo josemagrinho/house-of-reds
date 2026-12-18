@@ -1,6 +1,15 @@
 import { useMemo } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { createColumnHelper } from '@tanstack/react-table';
+import {
+  CartesianGrid,
+  Line,
+  LineChart,
+  ResponsiveContainer,
+  Tooltip,
+  XAxis,
+  YAxis,
+} from 'recharts';
 import { isActiveTip } from '../../schema';
 import {
   clubColumns,
@@ -9,6 +18,7 @@ import {
   oddsRangeColumns,
 } from '@/components/BreakdownColumns';
 import { DataTable } from '@/components/DataTable';
+import { FormPills, StreakBadge } from '@/components/FormPills';
 import { ErrorState, LoadingState, NotFoundBlock, PageHeader } from '@/components/PageState';
 import { StatCard } from '@/components/StatCard';
 import { StatusBadge } from '@/components/StatusBadge';
@@ -188,6 +198,72 @@ export function PlayerDetailPage() {
           subtext={`${t.kpi.pendingDebt}: ${fmtEur(s.pendingDebt)} · ${t.kpi.unpaidLateFines}: ${fmtEur(s.unpaidLateFines)}`}
           tone={s.combinedTotalOwed > 0 ? 'negative' : 'positive'}
         />
+      </section>
+
+      {/* Form & Streaks (M7 §7.4) */}
+      <section className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+        <div className="rounded-lg border border-border bg-card p-4 shadow-xs">
+          <div className="text-xs font-medium tracking-wide text-muted-foreground uppercase">
+            Form (Last 5)
+          </div>
+          <div className="mt-2">
+            <FormPills form={bundle.form.last5} />
+          </div>
+        </div>
+        <div className="rounded-lg border border-border bg-card p-4 shadow-xs">
+          <div className="text-xs font-medium tracking-wide text-muted-foreground uppercase">
+            Current Streak
+          </div>
+          <div className="mt-2">
+            <StreakBadge streak={bundle.form.currentStreak} />
+          </div>
+        </div>
+        <StatCard
+          label="Longest Green Streak"
+          value={`${bundle.form.longestGreenStreak}W`}
+          tone="positive"
+        />
+        <StatCard
+          label="Longest Red Streak"
+          value={`${bundle.form.longestRedStreak}L`}
+          tone="negative"
+        />
+      </section>
+
+      <section className="rounded-lg border border-border bg-card p-4 shadow-xs">
+        <h2 className="mb-4 text-base font-semibold tracking-tight">
+          Cumulative Win Rate Over Rounds (%)
+        </h2>
+        <div className="h-56 w-full">
+          <ResponsiveContainer width="100%" height="100%">
+            <LineChart
+              data={bundle.form.winRateSeries}
+              margin={{ top: 8, right: 16, left: 0, bottom: 4 }}
+            >
+              <CartesianGrid strokeDasharray="3 3" className="stroke-border" />
+              <XAxis dataKey="round" tick={{ fontSize: 12 }} />
+              <YAxis
+                domain={[0, 100]}
+                tick={{ fontSize: 12 }}
+                tickFormatter={(v: number) => `${v}%`}
+              />
+              <Tooltip
+                formatter={(value) => [
+                  typeof value === 'number' ? `${value.toFixed(1)}%` : String(value ?? ''),
+                  'Cumulative Win %',
+                ]}
+              />
+              <Line
+                type="monotone"
+                dataKey="winRatePct"
+                stroke="#10b981"
+                strokeWidth={2.5}
+                connectNulls
+                dot={{ r: 3 }}
+              />
+            </LineChart>
+          </ResponsiveContainer>
+        </div>
       </section>
 
       <section className="space-y-3">

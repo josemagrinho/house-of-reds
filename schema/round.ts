@@ -27,6 +27,8 @@ export const ActiveTipSchema = z.object({
   odds: OddsSchema,
   kickoffAt: IsoDateOrDateTimeSchema.nullable(),
   note: z.string().min(1).nullable(),
+  matchUrl: z.string().url('Must be a valid URL').nullable().optional(),
+  matchResult: z.string().min(1).nullable().optional(),
   status: ActiveTipStatusSchema,
 });
 export type ActiveTip = z.infer<typeof ActiveTipSchema>;

@@ -138,9 +138,28 @@ describe('Zod primitive schemas', () => {
       odds: 1.5,
       kickoffAt: null,
       note: '0-0',
+      matchUrl: 'https://www.sofascore.com/football/match/sporting-benfica/12345',
+      matchResult: '2-1',
       status: 'won',
     });
     expect(res.success).toBe(true);
+
+    const badUrl = ActiveTipSchema.safeParse({
+      player: 'alice',
+      multiple: 'A',
+      competition: 'primeira-liga',
+      home: 'sporting-cp',
+      away: 'sl-benfica',
+      market: 'resultado',
+      period: 'TR',
+      selection: 'Casa',
+      odds: 1.5,
+      kickoffAt: null,
+      note: null,
+      matchUrl: 'not-a-url',
+      status: 'won',
+    });
+    expect(badUrl.success).toBe(false);
   });
 });
 

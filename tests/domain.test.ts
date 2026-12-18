@@ -9,9 +9,11 @@ import {
   computeClubBreakdown,
   computeCompetitionBreakdown,
   computeGlobalStats,
+  computeGlobalTrendSeries,
   computeLeaderboard,
   computeMarketBreakdown,
   computeOddsRangeBreakdown,
+  computePlayerFormAndStreaks,
   computePlayerStats,
   computeRoundBreakdown,
   formatTipLabel,
@@ -426,5 +428,20 @@ describe('stats engine (§7.1–§7.3)', () => {
     const master = indexMasterData(ds);
     expect(formatTipLabel(s.rounds[0]!.tips[0]!, master.marketsById)).toBe('Resultado | TR | Casa');
     expect(formatTipLabel(s.rounds[1]!.tips[1]!, master.marketsById)).toBe('No bet');
+  });
+
+  it('computes last-5 form, green/red streaks, and global trend series (§7.4)', () => {
+    const aliceForm = computePlayerFormAndStreaks(s, 'alice');
+    expect(aliceForm.last5).toEqual(['won', 'won']);
+    expect(aliceForm.currentStreak).toEqual({ type: 'won', length: 2 });
+    expect(aliceForm.longestGreenStreak).toBe(2);
+    expect(aliceForm.longestRedStreak).toBe(0);
+    expect(aliceForm.winRateSeries).toHaveLength(2);
+    expect(aliceForm.winRateSeries[1]?.winRatePct).toBe(100);
+
+    const trend = computeGlobalTrendSeries(s);
+    expect(trend).toHaveLength(2);
+    expect(trend[0]!.cumulativeProfit).toBe(0); // R1: +14 - 14
+    expect(trend[1]!.cumulativeProfit).toBe(-2.8); // R2: +11.20 - 14
   });
 });

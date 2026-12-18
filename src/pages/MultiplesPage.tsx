@@ -1,7 +1,8 @@
 import {
+  Bar,
   CartesianGrid,
+  ComposedChart,
   Line,
-  LineChart,
   ReferenceLine,
   ResponsiveContainer,
   Tooltip,
@@ -12,7 +13,12 @@ import { MultipleCard } from '@/components/MultipleCard';
 import { ErrorState, LoadingState, PageHeader } from '@/components/PageState';
 import { StatCard } from '@/components/StatCard';
 import { useDataset } from '@/data';
-import { computeGlobalStats, computeRoundBreakdown, indexMasterData, roundCents } from '@/domain';
+import {
+  computeGlobalStats,
+  computeGlobalTrendSeries,
+  computeRoundBreakdown,
+  indexMasterData,
+} from '@/domain';
 import { t } from '@/i18n';
 import { fmtEur, fmtSignedEur } from '@/lib/format';
 
@@ -27,19 +33,7 @@ export function MultiplesPage() {
   const rounds = computeRoundBreakdown(dataset, seasonId);
   const master = indexMasterData(dataset);
 
-  // Build cumulative bankroll/profit series across rounds 1..N
-  const chartData = rounds.reduce<
-    Array<{ round: string; roundProfit: number; cumulativeProfit: number }>
-  >((acc, r) => {
-    const prev = acc[acc.length - 1]?.cumulativeProfit ?? 0;
-    const roundProfit = roundCents(r.multiples.A.profit + r.multiples.B.profit);
-    acc.push({
-      round: `R${r.roundNumber}`,
-      roundProfit,
-      cumulativeProfit: roundCents(prev + roundProfit),
-    });
-    return acc;
-  }, []);
+  const chartData = computeGlobalTrendSeries(season);
 
   const roundsDesc = [...rounds].reverse();
 
@@ -68,26 +62,28 @@ export function MultiplesPage() {
         </h2>
         <div className="h-64 w-full">
           <ResponsiveContainer width="100%" height="100%">
-            <LineChart data={chartData} margin={{ top: 8, right: 16, left: 4, bottom: 4 }}>
+            <ComposedChart data={chartData} margin={{ top: 8, right: 16, left: 4, bottom: 4 }}>
               <CartesianGrid strokeDasharray="3 3" className="stroke-border" />
               <XAxis dataKey="round" tick={{ fontSize: 12 }} />
               <YAxis tick={{ fontSize: 12 }} tickFormatter={(v: number) => `€${v}`} />
               <Tooltip
-                formatter={(value) => [
+                formatter={(value, name) => [
                   typeof value === 'number' ? fmtSignedEur(value) : String(value ?? ''),
-                  'Cumulative Profit',
+                  name === 'roundProfit' ? 'Round Profit' : 'Cumulative Bankroll',
                 ]}
               />
               <ReferenceLine y={0} stroke="#888" strokeDasharray="3 3" />
+              <Bar dataKey="roundProfit" name="roundProfit" fill="#94a3b8" fillOpacity={0.45} />
               <Line
                 type="monotone"
                 dataKey="cumulativeProfit"
+                name="cumulativeProfit"
                 stroke="#b91c1c"
                 strokeWidth={2.5}
                 dot={{ r: 3 }}
                 activeDot={{ r: 5 }}
               />
-            </LineChart>
+            </ComposedChart>
           </ResponsiveContainer>
         </div>
       </section>

@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { ExternalLink } from 'lucide-react';
 import { isActiveTip } from '../../schema';
 import { formatTipLabel, type MasterIndex, type MultipleOutcome } from '@/domain';
 import { t } from '@/i18n';
@@ -115,6 +116,23 @@ export function MultipleCard({
                     <span className="rounded bg-muted px-1.5 py-0.5 text-[11px] font-medium text-foreground">
                       {tip.note}
                     </span>
+                  ) : null}
+                  {tip.matchResult ? (
+                    <span className="rounded border border-border bg-background px-1.5 py-0.5 text-[11px] font-semibold text-foreground tabular-nums">
+                      {tip.matchResult}
+                    </span>
+                  ) : null}
+                  {tip.matchUrl ? (
+                    <a
+                      href={tip.matchUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      title="Open match link (SofaScore)"
+                      className="inline-flex items-center gap-0.5 text-[11px] font-medium text-primary hover:underline"
+                    >
+                      Match
+                      <ExternalLink className="h-3 w-3" />
+                    </a>
                   ) : null}
                 </div>
               </div>
