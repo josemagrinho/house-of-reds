@@ -1,6 +1,6 @@
 {
   "number": 20,
-  "status": "open",
+  "status": "settled",
   "opensAt": "2026-12-18T22:21:50.216Z",
   "closesAt": null,
   "draw": {
@@ -37,7 +37,7 @@
       "odds": 1.62,
       "kickoffAt": null,
       "note": null,
-      "status": "pending"
+      "status": "won"
     },
     {
       "player": "jose-magrinho",
@@ -51,7 +51,7 @@
       "odds": 1.33,
       "kickoffAt": null,
       "note": null,
-      "status": "pending"
+      "status": "lost"
     },
     {
       "player": "pedro-regouga",
@@ -65,7 +65,7 @@
       "odds": 1.35,
       "kickoffAt": null,
       "note": null,
-      "status": "pending"
+      "status": "won"
     },
     {
       "player": "joao-ovelheira",
@@ -79,7 +79,7 @@
       "odds": 1.43,
       "kickoffAt": null,
       "note": null,
-      "status": "pending"
+      "status": "won"
     },
     {
       "player": "ricardo-santos",
@@ -93,7 +93,7 @@
       "odds": 1.97,
       "kickoffAt": null,
       "note": null,
-      "status": "pending"
+      "status": "won"
     },
     {
       "player": "filipe-galveias",
@@ -107,7 +107,7 @@
       "odds": 2.2,
       "kickoffAt": null,
       "note": "Raphinha",
-      "status": "pending"
+      "status": "won"
     },
     {
       "player": "pedro-gaitas",
@@ -121,7 +121,7 @@
       "odds": 2.3,
       "kickoffAt": null,
       "note": "Yassir Zabiri",
-      "status": "pending"
+      "status": "won"
     },
     {
       "player": "miguel-fradinho",
@@ -135,7 +135,7 @@
       "odds": 1.2,
       "kickoffAt": null,
       "note": null,
-      "status": "pending"
+      "status": "won"
     },
     {
       "player": "carlos-carvalho",
@@ -149,7 +149,7 @@
       "odds": 1.21,
       "kickoffAt": null,
       "note": null,
-      "status": "pending"
+      "status": "lost"
     },
     {
       "player": "ricardo-pe-leve",
@@ -163,7 +163,7 @@
       "odds": 1.54,
       "kickoffAt": null,
       "note": null,
-      "status": "pending"
+      "status": "lost"
     },
     {
       "player": "diogo-cardinhos",
@@ -177,7 +177,7 @@
       "odds": 1.68,
       "kickoffAt": null,
       "note": null,
-      "status": "pending"
+      "status": "lost"
     },
     {
       "player": "alexandre-rodrigues",
@@ -191,7 +191,7 @@
       "odds": 1.41,
       "kickoffAt": null,
       "note": null,
-      "status": "pending"
+      "status": "won"
     },
     {
       "player": "pedro-lascas",
@@ -205,7 +205,7 @@
       "odds": 1.57,
       "kickoffAt": null,
       "note": null,
-      "status": "pending"
+      "status": "won"
     },
     {
       "player": "joao-facas",
@@ -219,7 +219,7 @@
       "odds": 1.38,
       "kickoffAt": null,
       "note": null,
-      "status": "pending"
+      "status": "won"
     }
   ],
   "lateFines": [
