@@ -1,5 +1,16 @@
 import { useCallback, useEffect, useState, type FormEvent } from 'react';
-import { KeyRound, LogOut, RefreshCw, ShieldCheck } from 'lucide-react';
+import {
+  CheckSquare,
+  Database,
+  Dices,
+  KeyRound,
+  ListChecks,
+  LogOut,
+  MessageSquare,
+  RefreshCw,
+  ShieldCheck,
+  Wallet,
+} from 'lucide-react';
 import {
   clearStoredToken,
   createGitHubClient,
@@ -8,14 +19,31 @@ import {
   REPO_NAME,
   REPO_OWNER,
   saveStoredToken,
+  validateRepoFiles,
   verifyToken,
   type GitHubApiClient,
   type RepoSnapshot,
   type VerifiedSession,
 } from '@/admin';
-import { AliasDemoEditor } from '@/admin/components/AliasDemoEditor';
+import { MasterDataScreen } from '@/admin/screens/MasterDataScreen';
+import { MessagesScreen } from '@/admin/screens/MessagesScreen';
+import { MoneyAdminScreen } from '@/admin/screens/MoneyAdminScreen';
+import { RoundSetupScreen } from '@/admin/screens/RoundSetupScreen';
+import { SettleScreen } from '@/admin/screens/SettleScreen';
+import { TipEntryScreen } from '@/admin/screens/TipEntryScreen';
 import { PageHeader } from '@/components/PageState';
 import { Button } from '@/components/ui/button';
+
+type AdminTab = 'round' | 'messages' | 'tips' | 'settle' | 'money' | 'master';
+
+const ADMIN_TABS: Array<{ id: AdminTab; label: string; icon: typeof Dices }> = [
+  { id: 'round', label: 'Round & Draw', icon: Dices },
+  { id: 'messages', label: 'Messages', icon: MessageSquare },
+  { id: 'tips', label: 'Tip Entry', icon: ListChecks },
+  { id: 'settle', label: 'Settle', icon: CheckSquare },
+  { id: 'money', label: 'Money', icon: Wallet },
+  { id: 'master', label: 'Master Data', icon: Database },
+];
 
 export function AdminPage() {
   const [tokenInput, setTokenInput] = useState('');
@@ -27,6 +55,7 @@ export function AdminPage() {
   const [session, setSession] = useState<VerifiedSession | null>(null);
   const [snapshot, setSnapshot] = useState<RepoSnapshot | null>(null);
   const [isLoadingRepo, setIsLoadingRepo] = useState(false);
+  const [activeTab, setActiveTab] = useState<AdminTab>('round');
 
   const authenticate = useCallback(async (token: string, persist: boolean) => {
     setIsChecking(true);
@@ -120,15 +149,14 @@ export function AdminPage() {
   }
 
   function handleCommitted(nextFiles: Record<string, string>, newHeadSha: string) {
-    setSnapshot((prev) =>
-      prev
-        ? {
-            ...prev,
-            headSha: newHeadSha,
-            files: nextFiles,
-          }
-        : prev,
-    );
+    const validated = validateRepoFiles(nextFiles);
+    setSnapshot({
+      headSha: newHeadSha,
+      files: nextFiles,
+      dataset: validated.dataset,
+      errors: validated.errors,
+      warnings: validated.warnings,
+    });
   }
 
   if (!session || !client) {
@@ -195,6 +223,9 @@ export function AdminPage() {
     );
   }
 
+  const dataset = snapshot?.dataset;
+  const seasonDataset = dataset?.seasons.find((s) => s.season.id === 's4') ?? dataset?.seasons[0];
+
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
@@ -225,26 +256,100 @@ export function AdminPage() {
         </div>
       </div>
 
+      {/* Mobile-friendly scrollable tab bar */}
+      <nav
+        aria-label="Admin workflow sections"
+        className="flex gap-1.5 overflow-x-auto border-b border-border pb-2"
+      >
+        {ADMIN_TABS.map(({ id, label, icon: Icon }) => (
+          <Button
+            key={id}
+            type="button"
+            size="sm"
+            variant={activeTab === id ? 'default' : 'ghost'}
+            onClick={() => setActiveTab(id)}
+            className="shrink-0"
+          >
+            <Icon className="mr-1.5 h-4 w-4" />
+            {label}
+          </Button>
+        ))}
+      </nav>
+
       {isLoadingRepo && !snapshot ? (
         <div className="rounded-lg border border-border bg-card p-6 text-sm text-muted-foreground">
           Loading latest data files from <code className="font-mono">main</code>…
         </div>
-      ) : snapshot ? (
-        <AliasDemoEditor
-          key={snapshot.headSha}
-          client={client}
-          snapshot={snapshot}
-          onCommitted={handleCommitted}
-          onReload={() => void handleReloadRepo()}
-          isReloading={isLoadingRepo}
-        />
-      ) : null}
+      ) : snapshot && dataset && seasonDataset ? (
+        <div>
+          {activeTab === 'round' ? (
+            <RoundSetupScreen
+              key={`round-${snapshot.headSha}`}
+              client={client}
+              snapshot={snapshot}
+              seasonDataset={seasonDataset}
+              onCommitted={handleCommitted}
+              onReload={() => void handleReloadRepo()}
+              isReloading={isLoadingRepo}
+            />
+          ) : null}
 
-      <div className="rounded-lg border border-dashed border-border bg-muted/20 p-4 text-xs text-muted-foreground">
-        <strong>Coming in M5 (Admin round workflow):</strong> Round setup, seeded A/B draw, WhatsApp
-        message generator, tip entry, close &amp; settle, Money one-tap ledger, and full master-data
-        editor.
-      </div>
+          {activeTab === 'messages' ? (
+            <MessagesScreen dataset={dataset} seasonDataset={seasonDataset} />
+          ) : null}
+
+          {activeTab === 'tips' ? (
+            <TipEntryScreen
+              key={`tips-${snapshot.headSha}`}
+              client={client}
+              snapshot={snapshot}
+              dataset={dataset}
+              seasonDataset={seasonDataset}
+              onCommitted={handleCommitted}
+              onReload={() => void handleReloadRepo()}
+              isReloading={isLoadingRepo}
+            />
+          ) : null}
+
+          {activeTab === 'settle' ? (
+            <SettleScreen
+              key={`settle-${snapshot.headSha}`}
+              client={client}
+              snapshot={snapshot}
+              dataset={dataset}
+              seasonDataset={seasonDataset}
+              onCommitted={handleCommitted}
+              onReload={() => void handleReloadRepo()}
+              isReloading={isLoadingRepo}
+            />
+          ) : null}
+
+          {activeTab === 'money' ? (
+            <MoneyAdminScreen
+              key={`money-${snapshot.headSha}`}
+              client={client}
+              snapshot={snapshot}
+              dataset={dataset}
+              seasonDataset={seasonDataset}
+              onCommitted={handleCommitted}
+              onReload={() => void handleReloadRepo()}
+              isReloading={isLoadingRepo}
+            />
+          ) : null}
+
+          {activeTab === 'master' ? (
+            <MasterDataScreen
+              key={`master-${snapshot.headSha}`}
+              client={client}
+              snapshot={snapshot}
+              dataset={dataset}
+              onCommitted={handleCommitted}
+              onReload={() => void handleReloadRepo()}
+              isReloading={isLoadingRepo}
+            />
+          ) : null}
+        </div>
+      ) : null}
     </div>
   );
 }

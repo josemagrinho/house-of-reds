@@ -19,8 +19,8 @@ This file is the single source of truth for project status. It lives in the repo
 | M2 | Stats engine | M1 | 🟩 Done | `main` | Pure `src/domain` rules + stats engine, CLI, unit & parity tests |
 | M3 | Public site | M2 | 🟩 Done | `main` | Data bundles, TanStack Query/Table, Recharts, all §9 public pages |
 | M4 | Admin shell: PAT login, commit engine | M0, M1 schemas | 🟩 Done | `main` | PAT login, Octokit client, atomic Git Data commit engine, diff/conflict UI, alias demo |
-| M5 | Admin round workflow | M2, M4 | ⬜ Not started | | Ready to start |
-| M6 | Cutover: round 20 in the new system | M3, M5 | ⬜ Not started | | |
+| M5 | Admin round workflow | M2, M4 | 🟩 Done | `main` | Full round lifecycle screens, seeded draw, WhatsApp messages, tip entry, settle, money, master data |
+| M6 | Cutover: round 20 in the new system | M3, M5 | ⬜ Not started | | Ready to start |
 | M7 | Extras | M6 | ⬜ Not started | | Optional, pick as wanted |
 
 Status key: ⬜ Not started · 🟦 In progress · 🟩 Done · 🟥 Blocked
@@ -63,6 +63,32 @@ How to verify: <exact commands or URLs>
 Known issues / follow-ups: <bullets>
 Next session needs to know: <anything non-obvious>
 ```
+
+### M5 — Admin round workflow — 2026-12-18
+Status: Done
+Branch or PR: `main`
+What was built:
+- Implemented pure round lifecycle and admin workflow helpers (`src/admin/workflow.ts`, `src/admin/drafts.ts`): deterministic seeded Fisher-Yates A/B draw (`runSeededDraw`), Portuguese WhatsApp message generators (`formatRoundOpenMessage` and `formatDebtMessage` / "Livro do Judeu" per `plan.md` §8.5), lifecycle transitions (`createNextRound`, `redrawRound`, `closeRound`, `settleRound`, `reopenRound` with mandatory reason), one-tap `markAllPaidForPlayer`, and `localStorage` per-round draft persistence.
+- Built shared `AdminCommitBar` (`src/admin/components/AdminCommitBar.tsx`) reused across all admin editing screens for live M1 validation (errors + duplicate-match warnings), collapsible `DiffPreview`, editable commit message, conflict handling, and live deploy polling.
+- Built all mobile-first admin screens from `plan.md` §8.2 and wired them into `src/pages/AdminPage.tsx`:
+  - `RoundSetupScreen`: create next round + seeded draw, redraw (locked once tips exist), close entry, and reopen settled rounds with mandatory reason recorded in the commit message.
+  - `MessagesScreen`: one-tap copy for both Portuguese WhatsApp templates.
+  - `TipEntryScreen`: 14 player cards grouped by draw (A/B), competition/teams/market/period/selection/odds/kickoffAt/note, `no_bet` & `lateFine` toggles, optional multiple booster overrides (D-5), read-only locking on settled rounds, and automatic `localStorage` drafts.
+  - `SettleScreen`: tap-friendly `Won` / `Lost` / `Push` controls with live Multiple A/B outcomes (including booster badge) and loss fines preview.
+  - `MoneyAdminScreen`: live group/combined bank KPIs, individual payment checkboxes, and one-tap "Mark all paid" per player (works on settled rounds too).
+  - `MasterDataScreen`: add/edit players, teams, competitions, markets, manage aliases, and atomically merge duplicate teams (rewriting historical round references).
+- Added end-to-end Round 20 lifecycle and workflow tests in `tests/workflow.test.ts` verifying every transition, seeded draw, Portuguese WhatsApp messages, and full M1 validation of a simulated Round 20.
+Decisions made (and why): none (followed D-1 through D-11).
+Deviations from plan.md: none.
+Tests: `pnpm test` passes all 54 tests (3 in `tests/workflow.test.ts`, 9 in `tests/admin.test.ts`, 18 in `tests/routes.test.tsx`, 7 in `tests/domain.test.ts`, 8 in `tests/parity.test.ts`, 9 in `tests/schema.test.ts`). `pnpm typecheck`, `pnpm lint`, `pnpm format:check`, `pnpm validate`, and `pnpm build` all pass.
+How to verify:
+- Local: `pnpm typecheck && pnpm lint && pnpm format:check && pnpm validate && pnpm test && pnpm build`
+- Live: open `https://josemagrinho.github.io/house-of-reds/#/admin`, sign in with your fine-grained PAT, and walk through the 6 workflow tabs (`Round & Draw`, `Messages`, `Tip Entry`, `Settle`, `Money`, `Master Data`).
+Known issues / follow-ups:
+- Production bundle is ~1,199 kB; lazy-loading `/#/admin` and chart pages is a good quick polish in M6/M7.
+- Ready for **M6 — Cutover**: dry run, run real Round 20 in the new system, polish README/admin docs, and archive the Google Sheet.
+Next session needs to know:
+- Ready to start **M6 — Cutover** (`SESSION_BRIEFS.md` M6).
 
 ### M4 — Admin shell — 2026-12-18
 Status: Done
