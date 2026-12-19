@@ -91,6 +91,11 @@
       "aliases": []
     },
     {
+      "id": "asteras-tripoli",
+      "name": "Asteras Tripoli",
+      "aliases": []
+    },
+    {
       "id": "aston-villa",
       "name": "Aston Villa",
       "aliases": []
@@ -247,6 +252,11 @@
     {
       "id": "cagliari",
       "name": "Cagliari",
+      "aliases": []
+    },
+    {
+      "id": "cambuur-leeuwarden",
+      "name": "Cambuur Leeuwarden",
       "aliases": []
     },
     {
@@ -472,6 +482,11 @@
       "aliases": []
     },
     {
+      "id": "groningen",
+      "name": "Groningen",
+      "aliases": []
+    },
+    {
       "id": "hajduk-split",
       "name": "Hajduk Split",
       "aliases": []
@@ -647,8 +662,23 @@
       "aliases": []
     },
     {
+      "id": "louletano",
+      "name": "Louletano",
+      "aliases": []
+    },
+    {
+      "id": "lugano",
+      "name": "Lugano",
+      "aliases": []
+    },
+    {
       "id": "lusitania-lourosa",
       "name": "Lusitania Lourosa",
+      "aliases": []
+    },
+    {
+      "id": "lusitano-evora",
+      "name": "Lusitano Évora",
       "aliases": []
     },
     {
@@ -761,6 +791,16 @@
     {
       "id": "padova",
       "name": "Padova",
+      "aliases": []
+    },
+    {
+      "id": "paok",
+      "name": "PAOK",
+      "aliases": []
+    },
+    {
+      "id": "paredes",
+      "name": "Paredes",
       "aliases": []
     },
     {
@@ -994,8 +1034,18 @@
       "aliases": []
     },
     {
+      "id": "vaduz",
+      "name": "Vaduz",
+      "aliases": []
+    },
+    {
       "id": "valencia",
       "name": "Valencia",
+      "aliases": []
+    },
+    {
+      "id": "varzim",
+      "name": "Varzim",
       "aliases": []
     },
     {

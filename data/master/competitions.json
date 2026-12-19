@@ -191,6 +191,24 @@
       "name": "Liga República Checa",
       "country": "República Checa",
       "aliases": []
+    },
+    {
+      "id": "super-league-grecia",
+      "name": "Super League Grécia",
+      "country": "Grécia",
+      "aliases": []
+    },
+    {
+      "id": "liga-3",
+      "name": "Liga 3",
+      "country": "Portugal",
+      "aliases": []
+    },
+    {
+      "id": "swiss-super-league",
+      "name": "Swiss Super League",
+      "country": "Suíça",
+      "aliases": []
     }
   ]
 }
