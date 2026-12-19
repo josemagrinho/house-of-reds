@@ -37,7 +37,9 @@
       "odds": 1.21,
       "kickoffAt": null,
       "note": null,
-      "status": "won"
+      "status": "won",
+      "matchResult": "3-2",
+      "matchUrl": "https://www.zerozero.pt/live-ao-minuto/2026-09-08-borussia-dortmund-villarreal-cf/12624766"
     },
     {
       "player": "miguel-fradinho",
@@ -51,7 +53,9 @@
       "odds": 1.29,
       "kickoffAt": null,
       "note": null,
-      "status": "lost"
+      "status": "lost",
+      "matchResult": "6-1",
+      "matchUrl": "https://www.zerozero.pt/jogo/2026-09-09-psg-slovan-bratislava/12624736"
     },
     {
       "player": "ricardo-pe-leve",
@@ -65,7 +69,9 @@
       "odds": 1.38,
       "kickoffAt": null,
       "note": null,
-      "status": "lost"
+      "status": "lost",
+      "matchResult": "1-1",
+      "matchUrl": "https://www.zerozero.pt/jogo/2026-09-10-psv-shakhtar-donetsk/12624799"
     },
     {
       "player": "pedro-regouga",
@@ -79,7 +85,9 @@
       "odds": 1.45,
       "kickoffAt": null,
       "note": null,
-      "status": "lost"
+      "status": "lost",
+      "matchResult": "2-3",
+      "matchUrl": "https://www.zerozero.pt/jogo/2026-09-08-club-brugge-aston-villa/12624758"
     },
     {
       "player": "joao-facas",
@@ -93,7 +101,9 @@
       "odds": 1.5,
       "kickoffAt": null,
       "note": "Raphinha",
-      "status": "won"
+      "status": "won",
+      "matchResult": "5-1",
+      "matchUrl": "https://www.zerozero.pt/jogo/2026-09-09-barcelona-feyenoord/12624720"
     },
     {
       "player": "diogo-cardinhos",
@@ -107,7 +117,9 @@
       "odds": 1.61,
       "kickoffAt": null,
       "note": null,
-      "status": "won"
+      "status": "won",
+      "matchResult": "2-1",
+      "matchUrl": "https://www.zerozero.pt/jogo/2026-09-09-liverpool-atletico-de-madrid/12624725"
     },
     {
       "player": "jose-magrinho",
@@ -121,7 +133,9 @@
       "odds": 1.21,
       "kickoffAt": null,
       "note": null,
-      "status": "won"
+      "status": "won",
+      "matchResult": "3-1",
+      "matchUrl": "https://www.zerozero.pt/jogo/2026-09-09-stuttgart-viking/12624879"
     },
     {
       "player": "pedro-gaitas",
@@ -135,7 +149,9 @@
       "odds": 1.67,
       "kickoffAt": null,
       "note": null,
-      "status": "won"
+      "status": "won",
+      "matchResult": "0-2",
+      "matchUrl": "https://www.zerozero.pt/jogo/2026-09-08-fc-porto-manchester-city/12624705"
     },
     {
       "player": "ricardo-santos",
@@ -149,7 +165,9 @@
       "odds": 1.67,
       "kickoffAt": null,
       "note": null,
-      "status": "won"
+      "status": "won",
+      "matchResult": "2-3",
+      "matchUrl": "https://www.zerozero.pt/jogo/2026-09-08-lille-real-betis/12624781"
     },
     {
       "player": "filipe-galveias",
@@ -163,7 +181,9 @@
       "odds": 1.7,
       "kickoffAt": null,
       "note": null,
-      "status": "won"
+      "status": "won",
+      "matchResult": "0-1",
+      "matchUrl": "https://www.zerozero.pt/jogo/2026-09-09-napoli-arsenal/12624749"
     },
     {
       "player": "pedro-lascas",
@@ -177,7 +197,9 @@
       "odds": 1.71,
       "kickoffAt": null,
       "note": null,
-      "status": "lost"
+      "status": "lost",
+      "matchResult": "1-0",
+      "matchUrl": "https://www.zerozero.pt/jogo/2026-09-08-aek-lask-linz/12624883"
     },
     {
       "player": "david-freixa",
@@ -191,7 +213,9 @@
       "odds": 1.74,
       "kickoffAt": null,
       "note": null,
-      "status": "won"
+      "status": "won",
+      "matchResult": "4-1",
+      "matchUrl": "https://www.zerozero.pt/live-ao-minuto/2026-09-10-como-1907-rb-leipzig/12624817"
     },
     {
       "player": "alexandre-rodrigues",
@@ -205,7 +229,9 @@
       "odds": 1.97,
       "kickoffAt": null,
       "note": null,
-      "status": "won"
+      "status": "won",
+      "matchResult": "2-3",
+      "matchUrl": "https://www.zerozero.pt/live-ao-minuto/2026-09-10-slavia-praha-lens/12624876"
     },
     {
       "player": "carlos-carvalho",
@@ -219,7 +245,9 @@
       "odds": 4.1,
       "kickoffAt": null,
       "note": null,
-      "status": "lost"
+      "status": "lost",
+      "matchResult": "3-1",
+      "matchUrl": "https://www.zerozero.pt/jogo/2026-09-09-sporting-galatasaray/12624795"
     }
   ],
   "lateFines": []

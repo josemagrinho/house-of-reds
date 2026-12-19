@@ -37,7 +37,8 @@
       "odds": 1.48,
       "kickoffAt": null,
       "note": null,
-      "status": "push"
+      "status": "push",
+      "matchUrl": "https://www.zerozero.pt/jogo.php?id=12243267"
     },
     {
       "player": "pedro-regouga",
@@ -51,7 +52,9 @@
       "odds": 1.45,
       "kickoffAt": null,
       "note": null,
-      "status": "lost"
+      "status": "lost",
+      "matchResult": "3-2",
+      "matchUrl": "https://www.zerozero.pt/jogo/2026-12-04-sporting-maritimo/12278264"
     },
     {
       "player": "pedro-lascas",
@@ -65,7 +68,9 @@
       "odds": 1.53,
       "kickoffAt": null,
       "note": null,
-      "status": "won"
+      "status": "won",
+      "matchResult": "2-0",
+      "matchUrl": "https://www.zerozero.pt/jogo/2026-12-05-monza-como-1907/12240832"
     },
     {
       "player": "david-freixa",
@@ -79,7 +84,9 @@
       "odds": 1.41,
       "kickoffAt": null,
       "note": null,
-      "status": "won"
+      "status": "won",
+      "matchResult": "2-2",
+      "matchUrl": "https://www.zerozero.pt/jogo/2026-12-05-santa-clara-fc-porto/12278261"
     },
     {
       "player": "alexandre-rodrigues",
@@ -93,7 +100,9 @@
       "odds": 1.41,
       "kickoffAt": null,
       "note": null,
-      "status": "lost"
+      "status": "lost",
+      "matchResult": "0-0",
+      "matchUrl": "https://www.zerozero.pt/jogo/2026-12-05-paris-fc-le-mans/12244119"
     },
     {
       "player": "joao-ovelheira",
@@ -107,7 +116,9 @@
       "odds": 1.85,
       "kickoffAt": null,
       "note": null,
-      "status": "lost"
+      "status": "lost",
+      "matchResult": "2-2",
+      "matchUrl": "https://www.zerozero.pt/jogo/2026-12-06-lazio-atalanta/12240838"
     },
     {
       "player": "miguel-fradinho",
@@ -121,7 +132,9 @@
       "odds": 1.37,
       "kickoffAt": null,
       "note": null,
-      "status": "lost"
+      "status": "lost",
+      "matchResult": "1-0",
+      "matchUrl": "https://www.zerozero.pt/jogo/2026-12-06-est-amadora-gil-vicente/12278249"
     },
     {
       "player": "filipe-galveias",
@@ -135,7 +148,9 @@
       "odds": 2.12,
       "kickoffAt": null,
       "note": null,
-      "status": "lost"
+      "status": "lost",
+      "matchResult": "0-2",
+      "matchUrl": "https://www.zerozero.pt/live-ao-minuto/2026-12-05-bournemouth-hull-city/12253238"
     },
     {
       "player": "joao-facas",
@@ -149,7 +164,9 @@
       "odds": 2.65,
       "kickoffAt": null,
       "note": null,
-      "status": "lost"
+      "status": "lost",
+      "matchResult": "1-2",
+      "matchUrl": "https://www.zerozero.pt/jogo/2026-12-05-racing-santander-deportivo/12272314"
     },
     {
       "player": "ricardo-santos",
@@ -163,7 +180,9 @@
       "odds": 1.96,
       "kickoffAt": null,
       "note": null,
-      "status": "lost"
+      "status": "lost",
+      "matchResult": "0-2",
+      "matchUrl": "https://www.zerozero.pt/jogo/2026-12-05-strasbourg-fc-lorient/12244118"
     },
     {
       "player": "ricardo-pe-leve",
@@ -177,7 +196,9 @@
       "odds": 3.7,
       "kickoffAt": null,
       "note": null,
-      "status": "won"
+      "status": "won",
+      "matchResult": "1-1",
+      "matchUrl": "https://www.zerozero.pt/jogo/2026-12-05-brentford-manchester-city/12253239"
     },
     {
       "player": "pedro-gaitas",
@@ -191,7 +212,9 @@
       "odds": 1.97,
       "kickoffAt": null,
       "note": null,
-      "status": "won"
+      "status": "won",
+      "matchResult": "3-2",
+      "matchUrl": "https://www.zerozero.pt/jogo/2026-12-05-sc-braga-fc-arouca/12278251"
     },
     {
       "player": "diogo-cardinhos",
@@ -205,7 +228,9 @@
       "odds": 1.6,
       "kickoffAt": null,
       "note": null,
-      "status": "won"
+      "status": "won",
+      "matchResult": "0-0",
+      "matchUrl": "https://www.zerozero.pt/jogo/2026-12-06-estoril-praia-vitoria-sc/12278253"
     },
     {
       "player": "carlos-carvalho",

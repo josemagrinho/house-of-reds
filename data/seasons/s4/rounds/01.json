@@ -69,7 +69,9 @@
       "odds": 1.49,
       "kickoffAt": null,
       "note": null,
-      "status": "lost"
+      "status": "lost",
+      "matchResult": "3-0",
+      "matchUrl": "https://www.zerozero.pt/jogo/2026-08-22-brentford-tottenham/12252535"
     },
     {
       "player": "ricardo-pe-leve",
@@ -83,7 +85,9 @@
       "odds": 1.52,
       "kickoffAt": null,
       "note": null,
-      "status": "won"
+      "status": "won",
+      "matchResult": "5-2",
+      "matchUrl": "https://www.zerozero.pt/jogo/2026-08-22-lens-auxerre/12244017"
     },
     {
       "player": "carlos-carvalho",
@@ -129,7 +133,9 @@
       "odds": 1.42,
       "kickoffAt": null,
       "note": null,
-      "status": "won"
+      "status": "won",
+      "matchResult": "1-2",
+      "matchUrl": "https://www.zerozero.pt/jogo/2026-08-23-torino-ac-milan/12240708"
     },
     {
       "player": "miguel-fradinho",
@@ -143,7 +149,9 @@
       "odds": 1.15,
       "kickoffAt": null,
       "note": null,
-      "status": "won"
+      "status": "won",
+      "matchResult": "3-0",
+      "matchUrl": "https://www.zerozero.pt/jogo/2026-08-21-arsenal-coventry-city/12252530"
     },
     {
       "player": "joao-ovelheira",
@@ -157,7 +165,9 @@
       "odds": 1.16,
       "kickoffAt": null,
       "note": null,
-      "status": "lost"
+      "status": "lost",
+      "matchResult": "0-2",
+      "matchUrl": "https://www.zerozero.pt/jogo/2026-08-22-heerenveen-zwolle/12242383"
     },
     {
       "player": "ricardo-santos",
@@ -171,7 +181,9 @@
       "odds": 1.21,
       "kickoffAt": null,
       "note": null,
-      "status": "won"
+      "status": "won",
+      "matchResult": "2-2",
+      "matchUrl": "https://www.zerozero.pt/jogo/2026-08-23-rennes-psg/12244013"
     },
     {
       "player": "pedro-regouga",
@@ -185,7 +197,9 @@
       "odds": 1.27,
       "kickoffAt": null,
       "note": null,
-      "status": "won"
+      "status": "won",
+      "matchResult": "0-5",
+      "matchUrl": "https://www.zerozero.pt/jogo/2026-08-23-elche-cf-barcelona/12272181"
     },
     {
       "player": "david-freixa",
@@ -215,7 +229,9 @@
       "odds": 1.43,
       "kickoffAt": null,
       "note": null,
-      "status": "won"
+      "status": "won",
+      "matchResult": "0-2",
+      "matchUrl": "https://www.zerozero.pt/jogo/2026-08-21-cd-tondela-academica-oaf/12278205"
     },
     {
       "player": "joao-facas",

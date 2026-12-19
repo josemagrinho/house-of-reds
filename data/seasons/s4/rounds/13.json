@@ -37,7 +37,9 @@
       "odds": 1.24,
       "kickoffAt": null,
       "note": null,
-      "status": "lost"
+      "status": "lost",
+      "matchResult": "1-1",
+      "matchUrl": "https://www.zerozero.pt/live-ao-minuto/2026-10-31-beitar-jerusalem-kiryat-shmona/12255699"
     },
     {
       "player": "miguel-fradinho",
@@ -51,7 +53,9 @@
       "odds": 1.27,
       "kickoffAt": null,
       "note": null,
-      "status": "won"
+      "status": "won",
+      "matchResult": "1-5",
+      "matchUrl": "https://www.zerozero.pt/jogo/2026-10-30-le-havre-psg/12244085"
     },
     {
       "player": "diogo-cardinhos",
@@ -65,7 +69,9 @@
       "odds": 1.28,
       "kickoffAt": null,
       "note": null,
-      "status": "won"
+      "status": "won",
+      "matchResult": "0-2",
+      "matchUrl": "https://www.zerozero.pt/jogo/2026-10-30-casa-pia-ac-sporting/12278066"
     },
     {
       "player": "pedro-lascas",
@@ -79,7 +85,9 @@
       "odds": 1.37,
       "kickoffAt": null,
       "note": null,
-      "status": "won"
+      "status": "won",
+      "matchResult": "2-4",
+      "matchUrl": "https://www.zerozero.pt/jogo/2026-10-30-zulte-waregem-club-brugge/12253688"
     },
     {
       "player": "david-freixa",
@@ -93,7 +101,9 @@
       "odds": 1.38,
       "kickoffAt": null,
       "note": null,
-      "status": "won"
+      "status": "won",
+      "matchResult": "2-1",
+      "matchUrl": "https://www.zerozero.pt/live-ao-minuto/2026-11-01-lazio-cagliari/12240798"
     },
     {
       "player": "filipe-galveias",
@@ -107,7 +117,9 @@
       "odds": 1.5,
       "kickoffAt": null,
       "note": null,
-      "status": "won"
+      "status": "won",
+      "matchResult": "0-2",
+      "matchUrl": "https://www.zerozero.pt/jogo/2026-10-31-levante-atletico-de-madrid/12272274"
     },
     {
       "player": "ricardo-pe-leve",
@@ -121,7 +133,9 @@
       "odds": 1.5,
       "kickoffAt": null,
       "note": null,
-      "status": "won"
+      "status": "won",
+      "matchResult": "0-4",
+      "matchUrl": "https://www.zerozero.pt/jogo/2026-10-30-konyaspor-galatasaray/12302492"
     },
     {
       "player": "jose-magrinho",
@@ -135,7 +149,9 @@
       "odds": 1.72,
       "kickoffAt": null,
       "note": null,
-      "status": "lost"
+      "status": "lost",
+      "matchResult": "6-1",
+      "matchUrl": "https://www.zerozero.pt/jogo/2026-10-30-al-shabab-al-ahli-jeddah/12349101"
     },
     {
       "player": "carlos-carvalho",
@@ -149,7 +165,9 @@
       "odds": 1.57,
       "kickoffAt": null,
       "note": null,
-      "status": "lost"
+      "status": "lost",
+      "matchResult": "0-1",
+      "matchUrl": "https://www.zerozero.pt/jogo/2026-10-31-manchester-city-brighton-hove-albion/12253176"
     },
     {
       "player": "alexandre-rodrigues",
@@ -163,7 +181,9 @@
       "odds": 1.65,
       "kickoffAt": null,
       "note": null,
-      "status": "lost"
+      "status": "lost",
+      "matchResult": "1-0",
+      "matchUrl": "https://www.zerozero.pt/jogo/2026-11-01-como-1907-venezia/12240795"
     },
     {
       "player": "pedro-gaitas",
@@ -177,7 +197,9 @@
       "odds": 1.81,
       "kickoffAt": null,
       "note": null,
-      "status": "lost"
+      "status": "lost",
+      "matchResult": "0-2",
+      "matchUrl": "https://www.zerozero.pt/live-ao-minuto/2026-10-31-schalke-04-rb-leipzig/12279292"
     },
     {
       "player": "ricardo-santos",
@@ -191,7 +213,9 @@
       "odds": 2.07,
       "kickoffAt": null,
       "note": null,
-      "status": "lost"
+      "status": "lost",
+      "matchResult": "1-0",
+      "matchUrl": "https://www.zerozero.pt/live-ao-minuto/2026-11-02-benfica-fc-alverca/12278083"
     },
     {
       "player": "joao-facas",
@@ -205,7 +229,9 @@
       "odds": 3,
       "kickoffAt": null,
       "note": "yassir zabiri",
-      "status": "lost"
+      "status": "lost",
+      "matchResult": "0-3",
+      "matchUrl": "https://www.zerozero.pt/jogo/2026-11-01-racing-santander-real-madrid/12272275"
     },
     {
       "player": "joao-ovelheira",
@@ -219,7 +245,9 @@
       "odds": 3.4,
       "kickoffAt": null,
       "note": "gustavo varela",
-      "status": "won"
+      "status": "won",
+      "matchResult": "2-1",
+      "matchUrl": "https://www.zerozero.pt/jogo/2026-10-31-bologna-monza/12240800"
     }
   ],
   "lateFines": []

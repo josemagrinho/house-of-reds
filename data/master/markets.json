@@ -221,6 +221,7 @@
       "label": "Resultado Duplo",
       "aliases": [],
       "allowedPeriods": [
+        "1a Parte",
         "TR"
       ],
       "selections": [

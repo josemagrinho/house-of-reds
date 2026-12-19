@@ -37,7 +37,9 @@
       "odds": 2.33,
       "kickoffAt": null,
       "note": null,
-      "status": "lost"
+      "status": "lost",
+      "matchResult": "1-0",
+      "matchUrl": "https://www.zerozero.pt/live-ao-minuto/2026-11-07-leeds-united-tottenham/12253186"
     },
     {
       "player": "miguel-fradinho",
@@ -51,7 +53,9 @@
       "odds": 1.27,
       "kickoffAt": null,
       "note": null,
-      "status": "won"
+      "status": "won",
+      "matchResult": "1-2",
+      "matchUrl": "https://www.zerozero.pt/jogo/2026-11-07-mainz-bayern-munchen/12279299"
     },
     {
       "player": "filipe-galveias",
@@ -65,7 +69,9 @@
       "odds": 1.96,
       "kickoffAt": null,
       "note": null,
-      "status": "won"
+      "status": "won",
+      "matchResult": "2-1",
+      "matchUrl": "https://www.zerozero.pt/jogo/2026-11-07-hertha-bsc-wolfsburg/12278626"
     },
     {
       "player": "carlos-carvalho",
@@ -79,7 +85,9 @@
       "odds": 1.82,
       "kickoffAt": null,
       "note": null,
-      "status": "lost"
+      "status": "lost",
+      "matchResult": "1-0",
+      "matchUrl": "https://www.zerozero.pt/jogo/2026-11-08-sunderland-chelsea/12253189"
     },
     {
       "player": "ricardo-pe-leve",
@@ -93,7 +101,9 @@
       "odds": 1.41,
       "kickoffAt": null,
       "note": null,
-      "status": "won"
+      "status": "won",
+      "matchResult": "1-0",
+      "matchUrl": "https://www.zerozero.pt/jogo/2026-11-08-gent-kortrijk/12253691"
     },
     {
       "player": "alexandre-rodrigues",
@@ -107,7 +117,9 @@
       "odds": 2.4,
       "kickoffAt": null,
       "note": null,
-      "status": "lost"
+      "status": "lost",
+      "matchResult": "1-0",
+      "matchUrl": "https://www.zerozero.pt/jogo/2026-11-08-nacional-academico/12278183"
     },
     {
       "player": "jose-magrinho",
@@ -121,7 +133,9 @@
       "odds": 1.63,
       "kickoffAt": null,
       "note": null,
-      "status": "won"
+      "status": "won",
+      "matchResult": "2-0",
+      "matchUrl": "https://www.zerozero.pt/jogo/2026-11-07-fc-nurnberg-darmstadt-98/12278627"
     },
     {
       "player": "ricardo-santos",
@@ -135,7 +149,9 @@
       "odds": 1.97,
       "kickoffAt": null,
       "note": null,
-      "status": "won"
+      "status": "won",
+      "matchResult": "2-1",
+      "matchUrl": "https://www.zerozero.pt/jogo/2026-11-06-boyaca-chico-internacional-de-bogota/12242020"
     },
     {
       "player": "pedro-regouga",
@@ -149,7 +165,9 @@
       "odds": 1.63,
       "kickoffAt": null,
       "note": null,
-      "status": "lost"
+      "status": "lost",
+      "matchResult": "3-1",
+      "matchUrl": "https://www.zerozero.pt/jogo/2026-11-07-nottingham-forest-manchester-city/12253188"
     },
     {
       "player": "joao-facas",
@@ -163,7 +181,9 @@
       "odds": 1.25,
       "kickoffAt": null,
       "note": null,
-      "status": "won"
+      "status": "won",
+      "matchResult": "0-3",
+      "matchUrl": "https://www.zerozero.pt/jogo/2026-11-07-valencia-cf-real-madrid/12272286"
     },
     {
       "player": "diogo-cardinhos",
@@ -177,7 +197,9 @@
       "odds": 1.33,
       "kickoffAt": null,
       "note": null,
-      "status": "lost"
+      "status": "lost",
+      "matchResult": "1-0",
+      "matchUrl": "https://www.zerozero.pt/jogo/2026-11-07-sporting-moreirense/12278197"
     },
     {
       "player": "pedro-lascas",
@@ -191,7 +213,9 @@
       "odds": 1.56,
       "kickoffAt": null,
       "note": null,
-      "status": "lost"
+      "status": "lost",
+      "matchResult": "1-1",
+      "matchUrl": "https://www.zerozero.pt/jogo/2026-11-08-club-brugge-anderlecht/12253690"
     },
     {
       "player": "joao-ovelheira",
@@ -199,13 +223,15 @@
       "competition": "serie-a",
       "home": "inter-milan",
       "away": "como",
-      "market": "golos",
+      "market": "golos-equipa",
       "period": "TR",
-      "selection": "Acima 0.5",
+      "selection": "Fora Acima 0.5",
       "odds": 1.22,
       "kickoffAt": null,
       "note": null,
-      "status": "lost"
+      "status": "lost",
+      "matchResult": "2-0",
+      "matchUrl": "https://www.zerozero.pt/live-ao-minuto/2026-11-08-internazionale-como-1907/12240806"
     },
     {
       "player": "david-freixa",
@@ -219,7 +245,9 @@
       "odds": 1.6,
       "kickoffAt": null,
       "note": null,
-      "status": "won"
+      "status": "won",
+      "matchResult": "1-2",
+      "matchUrl": "https://www.zerozero.pt/jogo/2026-11-08-vitoria-sc-fc-porto/12278206"
     }
   ],
   "lateFines": []

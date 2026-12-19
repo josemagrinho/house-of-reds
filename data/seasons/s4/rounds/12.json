@@ -37,7 +37,9 @@
       "odds": 1.23,
       "kickoffAt": null,
       "note": null,
-      "status": "won"
+      "status": "won",
+      "matchResult": "0-3",
+      "matchUrl": "https://www.zerozero.pt/jogo/2026-10-25-manchester-united-bournemouth/12253167"
     },
     {
       "player": "filipe-galveias",
@@ -51,7 +53,9 @@
       "odds": 1.23,
       "kickoffAt": null,
       "note": null,
-      "status": "lost"
+      "status": "lost",
+      "matchResult": "1-2",
+      "matchUrl": "https://www.zerozero.pt/jogo/2026-10-25-sporting-academico/12278117"
     },
     {
       "player": "carlos-carvalho",
@@ -65,7 +69,9 @@
       "odds": 1.24,
       "kickoffAt": null,
       "note": null,
-      "status": "won"
+      "status": "won",
+      "matchResult": "1-0",
+      "matchUrl": "https://www.zerozero.pt/live-ao-minuto/2026-10-24-atletico-de-madrid-deportivo/12272260"
     },
     {
       "player": "miguel-fradinho",
@@ -79,7 +85,9 @@
       "odds": 1.31,
       "kickoffAt": null,
       "note": null,
-      "status": "won"
+      "status": "won",
+      "matchResult": "1-3",
+      "matchUrl": "https://www.zerozero.pt/jogo/2026-10-25-sc-freiburg-bayern-munchen/12279284"
     },
     {
       "player": "pedro-regouga",
@@ -93,7 +101,9 @@
       "odds": 1.31,
       "kickoffAt": null,
       "note": null,
-      "status": "won"
+      "status": "won",
+      "matchResult": "1-2",
+      "matchUrl": "https://www.zerozero.pt/jogo/2026-10-23-portadown-linfield/12268568"
     },
     {
       "player": "joao-ovelheira",
@@ -107,7 +117,9 @@
       "odds": 1.35,
       "kickoffAt": null,
       "note": null,
-      "status": "won"
+      "status": "won",
+      "matchResult": "2-1",
+      "matchUrl": "https://www.zerozero.pt/live-ao-minuto/2026-10-24-lazio-parma/12240776"
     },
     {
       "player": "diogo-cardinhos",
@@ -121,7 +133,9 @@
       "odds": 1.37,
       "kickoffAt": null,
       "note": null,
-      "status": "won"
+      "status": "won",
+      "matchResult": "2-0",
+      "matchUrl": "https://www.zerozero.pt/jogo/2026-10-26-psg-lyon/12244073"
     },
     {
       "player": "joao-facas",
@@ -135,7 +149,9 @@
       "odds": 1.38,
       "kickoffAt": null,
       "note": null,
-      "status": "won"
+      "status": "won",
+      "matchResult": "2-0",
+      "matchUrl": "https://www.zerozero.pt/jogo/2026-10-24-arsenal-everton/12253159"
     },
     {
       "player": "david-freixa",
@@ -149,7 +165,9 @@
       "odds": 1.42,
       "kickoffAt": null,
       "note": null,
-      "status": "won"
+      "status": "won",
+      "matchResult": "2-0",
+      "matchUrl": "https://www.zerozero.pt/jogo/2026-10-24-como-1907-sassuolo/12240774"
     },
     {
       "player": "ricardo-pe-leve",
@@ -163,7 +181,9 @@
       "odds": 1.46,
       "kickoffAt": null,
       "note": null,
-      "status": "won"
+      "status": "won",
+      "matchResult": "0-1",
+      "matchUrl": "https://www.zerozero.pt/jogo/2026-10-24-gil-vicente-fc-porto/12278109"
     },
     {
       "player": "pedro-gaitas",
@@ -177,7 +197,9 @@
       "odds": 2.17,
       "kickoffAt": null,
       "note": null,
-      "status": "won"
+      "status": "won",
+      "matchResult": "1-2",
+      "matchUrl": "https://www.zerozero.pt/jogo/2026-10-25-barcelona-real-madrid/12272261"
     },
     {
       "player": "ricardo-santos",
@@ -191,7 +213,9 @@
       "odds": 2.92,
       "kickoffAt": null,
       "note": "0-0",
-      "status": "lost"
+      "status": "lost",
+      "matchResult": "5-0",
+      "matchUrl": "https://www.zerozero.pt/jogo/2026-10-23-vitoria-sc-maritimo/12278119"
     },
     {
       "player": "alexandre-rodrigues",
@@ -205,7 +229,9 @@
       "odds": 3.53,
       "kickoffAt": null,
       "note": null,
-      "status": "lost"
+      "status": "lost",
+      "matchResult": "1-3",
+      "matchUrl": "https://www.zerozero.pt/jogo/2026-10-23-randers-brondby-if/12244398"
     },
     {
       "player": "jose-magrinho",
@@ -219,7 +245,9 @@
       "odds": 1.4,
       "kickoffAt": null,
       "note": null,
-      "status": "won"
+      "status": "won",
+      "matchResult": "2-3",
+      "matchUrl": "https://www.zerozero.pt/jogo/2026-10-26-fc-andorra-burgos-cf/12295731"
     }
   ],
   "lateFines": []

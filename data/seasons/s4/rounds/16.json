@@ -37,7 +37,9 @@
       "odds": 1.24,
       "kickoffAt": null,
       "note": null,
-      "status": "won"
+      "status": "won",
+      "matchResult": "1-0",
+      "matchUrl": "https://www.zerozero.pt/jogo/2026-11-24-como-1907-aek/12624881"
     },
     {
       "player": "miguel-fradinho",
@@ -51,7 +53,9 @@
       "odds": 1.27,
       "kickoffAt": null,
       "note": null,
-      "status": "lost"
+      "status": "lost",
+      "matchResult": "2-2",
+      "matchUrl": "https://www.zerozero.pt/jogo/2026-11-26-union-st-gilloise-lech-poznan/12627806"
     },
     {
       "player": "joao-ovelheira",
@@ -65,7 +69,9 @@
       "odds": 1.37,
       "kickoffAt": null,
       "note": null,
-      "status": "lost"
+      "status": "lost",
+      "matchResult": "4-0",
+      "matchUrl": "https://www.zerozero.pt/jogo/2026-11-26-viktoria-plzen-benfica/12627690"
     },
     {
       "player": "pedro-regouga",
@@ -79,7 +85,9 @@
       "odds": 1.37,
       "kickoffAt": null,
       "note": null,
-      "status": "won"
+      "status": "won",
+      "matchResult": "0-1",
+      "matchUrl": "https://www.zerozero.pt/jogo/2026-11-24-feyenoord-fc-porto/12624773"
     },
     {
       "player": "david-freixa",
@@ -93,7 +101,9 @@
       "odds": 1.39,
       "kickoffAt": null,
       "note": null,
-      "status": "won"
+      "status": "won",
+      "matchResult": "2-2",
+      "matchUrl": "https://www.zerozero.pt/jogo/2026-11-25-sporting-manchester-united/12624790"
     },
     {
       "player": "ricardo-pe-leve",
@@ -107,7 +117,9 @@
       "odds": 1.45,
       "kickoffAt": null,
       "note": null,
-      "status": "won"
+      "status": "won",
+      "matchResult": "1-0",
+      "matchUrl": "https://www.zerozero.pt/jogo/2026-11-24-bodo-glimt-lask-linz/12624813"
     },
     {
       "player": "jose-magrinho",
@@ -121,7 +133,9 @@
       "odds": 1.32,
       "kickoffAt": null,
       "note": null,
-      "status": "won"
+      "status": "won",
+      "matchResult": "1-2",
+      "matchUrl": "https://www.zerozero.pt/jogo/2026-11-26-torreense-celtic/12627743"
     },
     {
       "player": "alexandre-rodrigues",
@@ -135,7 +149,9 @@
       "odds": 1.46,
       "kickoffAt": null,
       "note": null,
-      "status": "lost"
+      "status": "lost",
+      "matchResult": "0-3",
+      "matchUrl": "https://www.zerozero.pt/jogo/2026-11-25-club-brugge-liverpool/12624739"
     },
     {
       "player": "joao-facas",
@@ -149,7 +165,9 @@
       "odds": 1.56,
       "kickoffAt": null,
       "note": null,
-      "status": "lost"
+      "status": "lost",
+      "matchResult": "2-1",
+      "matchUrl": "https://www.zerozero.pt/jogo/2026-11-25-lille-bayern-munchen/12624755"
     },
     {
       "player": "filipe-galveias",
@@ -163,7 +181,9 @@
       "odds": 1.72,
       "kickoffAt": null,
       "note": "Julian Alvarez",
-      "status": "won"
+      "status": "won",
+      "matchResult": "2-0",
+      "matchUrl": "https://www.zerozero.pt/jogo/2026-11-25-atletico-de-madrid-viking/12624730"
     },
     {
       "player": "pedro-lascas",
@@ -177,7 +197,9 @@
       "odds": 1.74,
       "kickoffAt": null,
       "note": null,
-      "status": "lost"
+      "status": "lost",
+      "matchResult": "1-0",
+      "matchUrl": "https://www.zerozero.pt/jogo/2026-11-24-galatasaray-aston-villa/12624777"
     },
     {
       "player": "carlos-carvalho",
@@ -191,7 +213,9 @@
       "odds": 1.79,
       "kickoffAt": null,
       "note": null,
-      "status": "won"
+      "status": "won",
+      "matchResult": "1-2",
+      "matchUrl": "https://www.zerozero.pt/jogo/2026-11-26-cska-sofia-trabzonspor/12627957"
     },
     {
       "player": "ricardo-santos",
@@ -205,7 +229,9 @@
       "odds": 1.82,
       "kickoffAt": null,
       "note": null,
-      "status": "lost"
+      "status": "lost",
+      "matchResult": "2-1",
+      "matchUrl": "https://www.zerozero.pt/jogo/2026-11-26-crystal-palace-real-sociedad/12627773"
     },
     {
       "player": "pedro-gaitas",
@@ -219,7 +245,9 @@
       "odds": 1.86,
       "kickoffAt": null,
       "note": null,
-      "status": "lost"
+      "status": "lost",
+      "matchResult": "3-1",
+      "matchUrl": "https://www.zerozero.pt/jogo/2026-11-24-rb-leipzig-lens/12624816"
     }
   ],
   "lateFines": []

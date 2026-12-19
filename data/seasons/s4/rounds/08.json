@@ -37,7 +37,9 @@
       "odds": 1.51,
       "kickoffAt": null,
       "note": null,
-      "status": "lost"
+      "status": "lost",
+      "matchResult": "2-1",
+      "matchUrl": "https://www.zerozero.pt/jogo/2026-10-09-lens-lyon/12244061"
     },
     {
       "player": "pedro-lascas",
@@ -46,12 +48,14 @@
       "home": "union-berlin",
       "away": "elversberg",
       "market": "resultado-duplo",
-      "period": "TR",
+      "period": "1a Parte",
       "selection": "Empate ou Fora",
       "odds": 1.33,
       "kickoffAt": null,
       "note": null,
-      "status": "won"
+      "status": "won",
+      "matchResult": "1-0",
+      "matchUrl": "https://www.zerozero.pt/jogo.php?id=12279259"
     },
     {
       "player": "joao-facas",
@@ -65,7 +69,9 @@
       "odds": 1.39,
       "kickoffAt": null,
       "note": null,
-      "status": "won"
+      "status": "won",
+      "matchResult": "3-0",
+      "matchUrl": "https://www.zerozero.pt/jogo/2026-10-09-al-nassr-al-diriyah/12349062"
     },
     {
       "player": "david-freixa",
@@ -79,7 +85,9 @@
       "odds": 1.52,
       "kickoffAt": null,
       "note": null,
-      "status": "won"
+      "status": "won",
+      "matchResult": "2-1",
+      "matchUrl": "https://www.zerozero.pt/jogo/2026-10-11-sc-freiburg-schalke-04/12279265"
     },
     {
       "player": "miguel-fradinho",
@@ -93,7 +101,9 @@
       "odds": 1.55,
       "kickoffAt": null,
       "note": null,
-      "status": "won"
+      "status": "won",
+      "matchResult": "0-3",
+      "matchUrl": "https://www.zerozero.pt/jogo/2026-10-11-liverpool-manchester-city/12253146"
     },
     {
       "player": "diogo-cardinhos",
@@ -107,7 +117,9 @@
       "odds": 1.58,
       "kickoffAt": null,
       "note": null,
-      "status": "won"
+      "status": "won",
+      "matchResult": "1-3",
+      "matchUrl": "https://www.zerozero.pt/jogo/2026-10-09-sc-braga-sporting/12278035"
     },
     {
       "player": "carlos-carvalho",
@@ -121,7 +133,9 @@
       "odds": 1.73,
       "kickoffAt": null,
       "note": null,
-      "status": "won"
+      "status": "won",
+      "matchResult": "1-2",
+      "matchUrl": "https://www.zerozero.pt/jogo/2026-10-10-alaves-atletico-de-madrid/12272238"
     },
     {
       "player": "alexandre-rodrigues",
@@ -135,7 +149,9 @@
       "odds": 1.25,
       "kickoffAt": null,
       "note": null,
-      "status": "push"
+      "status": "push",
+      "matchResult": "0-5",
+      "matchUrl": "https://www.zerozero.pt/jogo/2026-12-09-rayo-vallecano-athletic-bilbao/12272245"
     },
     {
       "player": "pedro-regouga",
@@ -149,7 +165,9 @@
       "odds": 1.26,
       "kickoffAt": null,
       "note": null,
-      "status": "won"
+      "status": "won",
+      "matchResult": "0-2",
+      "matchUrl": "https://www.zerozero.pt/jogo/2026-10-10-ironi-tiberias-hapoel-beer-sheva/12255682"
     },
     {
       "player": "joao-ovelheira",
@@ -163,7 +181,9 @@
       "odds": 1.33,
       "kickoffAt": null,
       "note": null,
-      "status": "won"
+      "status": "won",
+      "matchResult": "2-1",
+      "matchUrl": "https://www.zerozero.pt/jogo/2026-10-10-academico-estoril-praia/12278028"
     },
     {
       "player": "ricardo-pe-leve",
@@ -177,7 +197,9 @@
       "odds": 1.51,
       "kickoffAt": null,
       "note": null,
-      "status": "won"
+      "status": "won",
+      "matchResult": "2-2",
+      "matchUrl": "https://www.zerozero.pt/jogo/2026-10-10-monaco-toulouse/12244055"
     },
     {
       "player": "ricardo-santos",
@@ -191,7 +213,9 @@
       "odds": 1.71,
       "kickoffAt": null,
       "note": null,
-      "status": "lost"
+      "status": "lost",
+      "matchResult": "2-0",
+      "matchUrl": "https://www.zerozero.pt/jogo/2026-10-11-legia-warszawa-wisla-krakow/12245467"
     },
     {
       "player": "filipe-galveias",
@@ -205,7 +229,9 @@
       "odds": 1.87,
       "kickoffAt": null,
       "note": null,
-      "status": "lost"
+      "status": "lost",
+      "matchResult": "1-2",
+      "matchUrl": "https://www.zerozero.pt/jogo/2026-10-10-maritimo-fc-porto/12278041"
     },
     {
       "player": "pedro-gaitas",
@@ -219,7 +245,9 @@
       "odds": 1.91,
       "kickoffAt": null,
       "note": null,
-      "status": "won"
+      "status": "won",
+      "matchResult": "3-4",
+      "matchUrl": "https://www.zerozero.pt/jogo/2026-10-10-mainz-bayer-leverkusen/12279262"
     }
   ],
   "lateFines": []

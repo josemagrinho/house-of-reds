@@ -37,7 +37,9 @@
       "odds": 1.42,
       "kickoffAt": null,
       "note": null,
-      "status": "won"
+      "status": "won",
+      "matchResult": "3-3",
+      "matchUrl": "https://www.zerozero.pt/jogo/2026-12-08-aek-galatasaray/12624825"
     },
     {
       "player": "alexandre-rodrigues",
@@ -51,7 +53,9 @@
       "odds": 1.54,
       "kickoffAt": null,
       "note": null,
-      "status": "won"
+      "status": "won",
+      "matchResult": "4-2",
+      "matchUrl": "https://www.zerozero.pt/jogo/2026-12-08-villarreal-cf-sabah/12624809"
     },
     {
       "player": "pedro-lascas",
@@ -65,7 +69,9 @@
       "odds": 1.65,
       "kickoffAt": null,
       "note": null,
-      "status": "lost"
+      "status": "lost",
+      "matchResult": "0-0",
+      "matchUrl": "https://www.zerozero.pt/live-ao-minuto/2026-12-09-real-betis-como-1907/12624782"
     },
     {
       "player": "joao-facas",
@@ -79,7 +85,9 @@
       "odds": 1.57,
       "kickoffAt": null,
       "note": null,
-      "status": "won"
+      "status": "won",
+      "matchResult": "2-4",
+      "matchUrl": "https://www.zerozero.pt/jogo/2026-12-09-arsenal-real-madrid/12624695"
     },
     {
       "player": "carlos-carvalho",
@@ -93,7 +101,9 @@
       "odds": 1.44,
       "kickoffAt": null,
       "note": null,
-      "status": "lost"
+      "status": "lost",
+      "matchResult": "1-2",
+      "matchUrl": "https://www.zerozero.pt/jogo/2026-12-09-liverpool-fc-porto/12624738"
     },
     {
       "player": "ricardo-pe-leve",
@@ -107,7 +117,9 @@
       "odds": 1.49,
       "kickoffAt": null,
       "note": null,
-      "status": "won"
+      "status": "won",
+      "matchResult": "1-6",
+      "matchUrl": "https://www.zerozero.pt/jogo/2026-12-10-riga-fc-atalanta/12627873"
     },
     {
       "player": "joao-ovelheira",
@@ -121,7 +133,9 @@
       "odds": 1.4,
       "kickoffAt": null,
       "note": null,
-      "status": "won"
+      "status": "won",
+      "matchResult": "1-1",
+      "matchUrl": "https://www.zerozero.pt/jogo/2026-12-10-marseille-celta-de-vigo/12627776"
     },
     {
       "player": "miguel-fradinho",
@@ -135,7 +149,9 @@
       "odds": 1.65,
       "kickoffAt": null,
       "note": null,
-      "status": "lost"
+      "status": "lost",
+      "matchResult": "1-1",
+      "matchUrl": "https://www.zerozero.pt/jogo/2026-12-08-manchester-united-rb-leipzig/12624791"
     },
     {
       "player": "ricardo-santos",
@@ -149,7 +165,9 @@
       "odds": 1.93,
       "kickoffAt": null,
       "note": null,
-      "status": "lost"
+      "status": "lost",
+      "matchResult": "2-1",
+      "matchUrl": "https://www.zerozero.pt/jogo/2026-12-08-napoli-club-brugge/12624761"
     },
     {
       "player": "david-freixa",
@@ -163,7 +181,9 @@
       "odds": 1.77,
       "kickoffAt": null,
       "note": null,
-      "status": "lost"
+      "status": "lost",
+      "matchResult": "1-1",
+      "matchUrl": "https://www.zerozero.pt/jogo/2026-12-08-aston-villa-psg/12624733"
     },
     {
       "player": "pedro-gaitas",
@@ -177,7 +197,9 @@
       "odds": 2,
       "kickoffAt": null,
       "note": null,
-      "status": "won"
+      "status": "won",
+      "matchResult": "2-1",
+      "matchUrl": "https://www.zerozero.pt/jogo/2026-12-08-barcelona-manchester-city/12624703"
     },
     {
       "player": "diogo-cardinhos",
@@ -191,7 +213,9 @@
       "odds": 2.32,
       "kickoffAt": null,
       "note": null,
-      "status": "won"
+      "status": "won",
+      "matchResult": "0-0",
+      "matchUrl": "https://www.zerozero.pt/jogo/2026-12-08-roma-sporting/12624784"
     },
     {
       "player": "filipe-galveias",
@@ -205,12 +229,14 @@
       "odds": 1.81,
       "kickoffAt": null,
       "note": null,
-      "status": "lost"
+      "status": "lost",
+      "matchResult": "1-1",
+      "matchUrl": "https://www.zerozero.pt/jogo/2026-12-09-psv-atletico-de-madrid/12624727"
     },
     {
       "player": "jose-magrinho",
       "multiple": "B",
-      "competition": "uefa-conference-league",
+      "competition": "uefa-europa-league",
       "home": "real-sociedad",
       "away": "torreense",
       "market": "golos-partes",
@@ -219,7 +245,9 @@
       "odds": 5.4,
       "kickoffAt": null,
       "note": null,
-      "status": "won"
+      "status": "won",
+      "matchResult": "3-2",
+      "matchUrl": "https://www.zerozero.pt/jogo/2026-12-10-real-sociedad-torreense/12627696"
     }
   ],
   "lateFines": [

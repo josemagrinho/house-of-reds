@@ -37,7 +37,9 @@
       "odds": 1.62,
       "kickoffAt": null,
       "note": null,
-      "status": "won"
+      "status": "won",
+      "matchResult": "0-4",
+      "matchUrl": "https://www.zerozero.pt/jogo/2026-12-12-gil-vicente-sporting/12278163"
     },
     {
       "player": "jose-magrinho",
@@ -51,7 +53,9 @@
       "odds": 1.33,
       "kickoffAt": null,
       "note": null,
-      "status": "lost"
+      "status": "lost",
+      "matchResult": "1-2",
+      "matchUrl": "https://www.zerozero.pt/jogo/2026-12-14-juventus-monza/12240849"
     },
     {
       "player": "pedro-regouga",
@@ -65,7 +69,9 @@
       "odds": 1.35,
       "kickoffAt": null,
       "note": null,
-      "status": "won"
+      "status": "won",
+      "matchResult": "2-2",
+      "matchUrl": "https://www.zerozero.pt/jogo/2026-12-12-borussia-m-gladbach-eintracht-frankfurt/12279330"
     },
     {
       "player": "joao-ovelheira",
@@ -79,7 +85,9 @@
       "odds": 1.43,
       "kickoffAt": null,
       "note": null,
-      "status": "won"
+      "status": "won",
+      "matchResult": "2-1",
+      "matchUrl": "https://www.zerozero.pt/jogo/2026-12-13-lazio-roma/12240851"
     },
     {
       "player": "ricardo-santos",
@@ -93,7 +101,9 @@
       "odds": 1.97,
       "kickoffAt": null,
       "note": null,
-      "status": "won"
+      "status": "won",
+      "matchResult": "3-2",
+      "matchUrl": "https://www.zerozero.pt/jogo/2026-12-14-benfica-sc-braga/12278171"
     },
     {
       "player": "filipe-galveias",
@@ -107,7 +117,9 @@
       "odds": 2.2,
       "kickoffAt": null,
       "note": "Raphinha",
-      "status": "won"
+      "status": "won",
+      "matchResult": "0-6",
+      "matchUrl": "https://www.zerozero.pt/jogo/2026-12-12-malaga-cf-barcelona/12272324"
     },
     {
       "player": "pedro-gaitas",
@@ -121,7 +133,9 @@
       "odds": 2.3,
       "kickoffAt": null,
       "note": "Yassir Zabiri",
-      "status": "won"
+      "status": "won",
+      "matchResult": "1-1",
+      "matchUrl": "https://www.zerozero.pt/jogo/2026-12-12-real-betis-racing-santander/12272319"
     },
     {
       "player": "miguel-fradinho",
@@ -135,7 +149,9 @@
       "odds": 1.2,
       "kickoffAt": null,
       "note": null,
-      "status": "won"
+      "status": "won",
+      "matchResult": "3-3",
+      "matchUrl": "https://www.zerozero.pt/jogo/2026-12-12-manchester-city-chelsea/12253255"
     },
     {
       "player": "carlos-carvalho",
@@ -149,7 +165,9 @@
       "odds": 1.21,
       "kickoffAt": null,
       "note": null,
-      "status": "lost"
+      "status": "lost",
+      "matchResult": "3-3",
+      "matchUrl": "https://www.zerozero.pt/jogo/2026-12-13-internazionale-torino/12240848"
     },
     {
       "player": "ricardo-pe-leve",
@@ -163,7 +181,9 @@
       "odds": 1.54,
       "kickoffAt": null,
       "note": null,
-      "status": "lost"
+      "status": "lost",
+      "matchResult": "3-1",
+      "matchUrl": "https://www.zerozero.pt/jogo/2026-12-14-teplice-sparta-praha/12257688"
     },
     {
       "player": "diogo-cardinhos",
@@ -177,7 +197,9 @@
       "odds": 1.68,
       "kickoffAt": null,
       "note": null,
-      "status": "lost"
+      "status": "lost",
+      "matchResult": "2-0",
+      "matchUrl": "https://www.zerozero.pt/jogo/2026-12-12-estoril-praia-santa-clara/12278161"
     },
     {
       "player": "alexandre-rodrigues",
@@ -191,7 +213,9 @@
       "odds": 1.41,
       "kickoffAt": null,
       "note": null,
-      "status": "won"
+      "status": "won",
+      "matchResult": "2-0",
+      "matchUrl": "https://www.zerozero.pt/jogo/2026-12-14-hull-city-tottenham/12253252"
     },
     {
       "player": "pedro-lascas",
@@ -205,7 +229,9 @@
       "odds": 1.57,
       "kickoffAt": null,
       "note": null,
-      "status": "won"
+      "status": "won",
+      "matchResult": "3-0",
+      "matchUrl": "https://www.zerozero.pt/jogo/2026-12-12-heerenveen-go-ahead-eagles/12242498"
     },
     {
       "player": "joao-facas",
@@ -219,7 +245,9 @@
       "odds": 1.38,
       "kickoffAt": null,
       "note": null,
-      "status": "won"
+      "status": "won",
+      "matchResult": "4-0",
+      "matchUrl": "https://www.zerozero.pt/jogo/2026-12-12-lusitania-de-lourosa-cd-tondela/12278439"
     }
   ],
   "lateFines": [

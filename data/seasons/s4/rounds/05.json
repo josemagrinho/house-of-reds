@@ -37,7 +37,9 @@
       "odds": 1.3,
       "kickoffAt": null,
       "note": null,
-      "status": "lost"
+      "status": "lost",
+      "matchResult": "0-1",
+      "matchUrl": "https://www.zerozero.pt/jogo/2026-09-13-brest-psg/12244044"
     },
     {
       "player": "joao-facas",
@@ -51,12 +53,14 @@
       "odds": 1.37,
       "kickoffAt": null,
       "note": null,
-      "status": "won"
+      "status": "won",
+      "matchResult": "2-2",
+      "matchUrl": "https://www.zerozero.pt/jogo/2026-09-12-fc-augsburg-bayer-leverkusen/12279241"
     },
     {
       "player": "pedro-regouga",
       "multiple": "A",
-      "competition": "ligue-1",
+      "competition": "ligue-2",
       "home": "dunkerque",
       "away": "saint-etienne",
       "market": "resultado-duplo-golos",
@@ -65,7 +69,9 @@
       "odds": 1.38,
       "kickoffAt": null,
       "note": null,
-      "status": "lost"
+      "status": "lost",
+      "matchResult": "2-1",
+      "matchUrl": "https://www.zerozero.pt/jogo/2026-09-12-usl-dunkerque-saint-etienne/12246251"
     },
     {
       "player": "miguel-fradinho",
@@ -79,7 +85,9 @@
       "odds": 1.4,
       "kickoffAt": null,
       "note": null,
-      "status": "won"
+      "status": "won",
+      "matchResult": "3-1",
+      "matchUrl": "https://www.zerozero.pt/jogo/2026-09-13-benfica-gil-vicente/12278011"
     },
     {
       "player": "pedro-lascas",
@@ -93,7 +101,9 @@
       "odds": 1.4,
       "kickoffAt": null,
       "note": null,
-      "status": "won"
+      "status": "won",
+      "matchResult": "1-2",
+      "matchUrl": "https://www.zerozero.pt/live-ao-minuto/2026-09-12-fc-felgueiras-fc-penafiel/12278273"
     },
     {
       "player": "joao-ovelheira",
@@ -107,7 +117,9 @@
       "odds": 1.44,
       "kickoffAt": null,
       "note": null,
-      "status": "won"
+      "status": "won",
+      "matchResult": "0-2",
+      "matchUrl": "https://www.zerozero.pt/jogo/2026-09-12-sunderland-arsenal/12253127"
     },
     {
       "player": "jose-magrinho",
@@ -121,7 +133,9 @@
       "odds": 1.3,
       "kickoffAt": null,
       "note": null,
-      "status": "won"
+      "status": "won",
+      "matchResult": "3-1",
+      "matchUrl": "https://www.zerozero.pt/jogo/2026-09-12-swansea-city-burnley/12261213"
     },
     {
       "player": "david-freixa",
@@ -135,7 +149,9 @@
       "odds": 1.51,
       "kickoffAt": null,
       "note": null,
-      "status": "lost"
+      "status": "lost",
+      "matchResult": "1-1",
+      "matchUrl": "https://www.zerozero.pt/live-ao-minuto/2026-09-13-fc-famalicao-sporting/12278003"
     },
     {
       "player": "pedro-gaitas",
@@ -149,7 +165,9 @@
       "odds": 1.55,
       "kickoffAt": null,
       "note": null,
-      "status": "lost"
+      "status": "lost",
+      "matchResult": "3-2",
+      "matchUrl": "https://www.zerozero.pt/jogo/2026-09-13-sassuolo-juventus/12240734"
     },
     {
       "player": "ricardo-pe-leve",
@@ -163,7 +181,9 @@
       "odds": 1.64,
       "kickoffAt": null,
       "note": null,
-      "status": "won"
+      "status": "won",
+      "matchResult": "2-1",
+      "matchUrl": "https://www.zerozero.pt/jogo/2026-09-12-academico-vitoria-sc/12277995"
     },
     {
       "player": "alexandre-rodrigues",
@@ -173,11 +193,13 @@
       "away": "hamburgo-hsv",
       "market": "resultado-handicap",
       "period": "TR",
-      "selection": "Fora (-1)",
+      "selection": "Casa (-1)",
       "odds": 1.81,
       "kickoffAt": null,
       "note": null,
-      "status": "won"
+      "status": "won",
+      "matchResult": "5-0",
+      "matchUrl": "https://www.zerozero.pt/jogo/2026-09-13-rb-leipzig-hamburger-sv/12279240"
     },
     {
       "player": "ricardo-santos",
@@ -191,7 +213,9 @@
       "odds": 1.94,
       "kickoffAt": null,
       "note": null,
-      "status": "won"
+      "status": "won",
+      "matchResult": "3-1",
+      "matchUrl": "https://www.zerozero.pt/jogo/2026-09-12-boca-juniors-central-cordoba-s-estero/12234422"
     },
     {
       "player": "carlos-carvalho",
@@ -205,7 +229,9 @@
       "odds": 2.02,
       "kickoffAt": null,
       "note": null,
-      "status": "lost"
+      "status": "lost",
+      "matchResult": "0-0",
+      "matchUrl": "https://www.zerozero.pt/jogo/2026-09-12-tottenham-everton/12253128"
     },
     {
       "player": "filipe-galveias",
@@ -219,7 +245,9 @@
       "odds": 2.05,
       "kickoffAt": null,
       "note": null,
-      "status": "won"
+      "status": "won",
+      "matchResult": "0-1",
+      "matchUrl": "https://www.zerozero.pt/jogo/2026-09-13-manchester-united-manchester-city/12253126"
     }
   ],
   "lateFines": []

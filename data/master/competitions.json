@@ -209,6 +209,12 @@
       "name": "Swiss Super League",
       "country": "Suíça",
       "aliases": []
+    },
+    {
+      "id": "ligue-2",
+      "name": "Ligue 2",
+      "country": "France",
+      "aliases": []
     }
   ]
 }
