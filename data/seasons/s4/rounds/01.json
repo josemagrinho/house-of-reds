@@ -1,6 +1,6 @@
 {
   "number": 1,
-  "status": "open",
+  "status": "settled",
   "opensAt": null,
   "closesAt": null,
   "draw": {
@@ -37,7 +37,9 @@
       "odds": 1.4,
       "kickoffAt": null,
       "note": null,
-      "status": "won"
+      "status": "won",
+      "matchResult": "0-2",
+      "matchUrl": "https://www.zerozero.pt/live-ao-minuto/2026-08-22-toulouse-lyon/12244014"
     },
     {
       "player": "filipe-galveias",
@@ -51,7 +53,9 @@
       "odds": 1.4,
       "kickoffAt": null,
       "note": null,
-      "status": "won"
+      "status": "won",
+      "matchResult": "0-1",
+      "matchUrl": "https://www.zerozero.pt/jogo/2026-08-23-frosinone-juventus/12240710"
     },
     {
       "player": "pedro-gaitas",
@@ -93,7 +97,9 @@
       "odds": 1.53,
       "kickoffAt": null,
       "note": null,
-      "status": "won"
+      "status": "won",
+      "matchResult": "0-3",
+      "matchUrl": "https://www.zerozero.pt/jogo/2026-08-22-fortuna-sittard-az-alkmaar/12242384"
     },
     {
       "player": "alexandre-rodrigues",
@@ -107,7 +113,9 @@
       "odds": 1.79,
       "kickoffAt": null,
       "note": null,
-      "status": "lost"
+      "status": "lost",
+      "matchResult": "4-0",
+      "matchUrl": "https://www.zerozero.pt/jogo/2026-08-24-roma-fiorentina/12240711"
     },
     {
       "player": "jose-magrinho",
@@ -191,7 +199,9 @@
       "odds": 1.36,
       "kickoffAt": null,
       "note": null,
-      "status": "won"
+      "status": "won",
+      "matchResult": "1-2",
+      "matchUrl": "https://www.zerozero.pt/jogo/2026-08-22-espanyol-real-madrid/12272182"
     },
     {
       "player": "pedro-lascas",
@@ -219,7 +229,9 @@
       "odds": 1.56,
       "kickoffAt": null,
       "note": null,
-      "status": "won"
+      "status": "won",
+      "matchUrl": "https://www.zerozero.pt/jogo/2026-08-22-sporting-fc-alverca/12277973",
+      "matchResult": "3-1"
     }
   ],
   "lateFines": [],
