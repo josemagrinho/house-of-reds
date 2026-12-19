@@ -4,7 +4,7 @@ import { createColumnHelper } from '@tanstack/react-table';
 import { isActiveTip } from '../../schema';
 import { DataTable } from '@/components/DataTable';
 import { ErrorState, LoadingState, PageHeader } from '@/components/PageState';
-import { StatusBadge } from '@/components/StatusBadge';
+import { StatusBadge, MatchResultCell } from '@/components/StatusBadge';
 import { Button } from '@/components/ui/button';
 import { useDataset } from '@/data';
 import { formatTipLabel, indexMasterData } from '@/domain';
@@ -26,6 +26,8 @@ interface ExplorerTipRow {
   marketId: string | null;
   tipLabel: string;
   note: string | null;
+  matchResult: string | null;
+  matchUrl: string | null;
   odds: number | null;
   status: 'won' | 'lost' | 'push' | 'no_bet' | 'pending';
 }
@@ -79,6 +81,14 @@ function getColumns(t: Translations) {
           </span>
         );
       },
+    }),
+    helper.display({
+      id: 'matchResult',
+      header: t.columns.result,
+      cell: ({ row }) => (
+        <MatchResultCell matchResult={row.original.matchResult} matchUrl={row.original.matchUrl} />
+      ),
+      enableSorting: false,
     }),
     helper.accessor('tipLabel', {
       header: t.columns.tip,
@@ -142,6 +152,8 @@ export function TipsPage() {
             marketId: null,
             tipLabel: t.common.noBet,
             note: tip.note ?? null,
+            matchResult: null,
+            matchUrl: null,
             odds: null,
             status: 'no_bet',
           });
@@ -162,6 +174,8 @@ export function TipsPage() {
           marketId: tip.market,
           tipLabel: formatTipLabel(tip, master.marketsById),
           note: tip.note,
+          matchResult: tip.matchResult ?? null,
+          matchUrl: tip.matchUrl ?? null,
           odds: tip.odds,
           status: tip.status,
         });

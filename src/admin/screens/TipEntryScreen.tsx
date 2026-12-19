@@ -783,7 +783,7 @@ export function TipEntryScreen({
                     </label>
 
                     <label className="space-y-1 text-[11px] font-medium text-muted-foreground">
-                      <span>Match link (optional SofaScore URL)</span>
+                      <span>Match link (optional zerozero URL)</span>
                       <input
                         type="url"
                         disabled={locked}
@@ -794,7 +794,7 @@ export function TipEntryScreen({
                             matchUrl: e.target.value.trim() ? e.target.value.trim() : undefined,
                           })
                         }
-                        placeholder="https://www.sofascore.com/..."
+                        placeholder="https://www.zerozero.pt/jogo/..."
                         className={selectClass}
                       />
                     </label>

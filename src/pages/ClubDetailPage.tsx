@@ -5,7 +5,7 @@ import { isActiveTip } from '../../schema';
 import { DataTable } from '@/components/DataTable';
 import { ErrorState, LoadingState, NotFoundBlock, PageHeader } from '@/components/PageState';
 import { StatCard } from '@/components/StatCard';
-import { StatusBadge } from '@/components/StatusBadge';
+import { MatchResultCell, StatusBadge } from '@/components/StatusBadge';
 import { useDataset } from '@/data';
 import { calcWinRate, computeClubBreakdown, formatTipLabel, indexMasterData } from '@/domain';
 import { useT, type Translations } from '@/i18n';
@@ -34,6 +34,8 @@ interface ClubTipRow {
   competition: string;
   tipLabel: string;
   note: string | null;
+  matchResult: string | null;
+  matchUrl: string | null;
   odds: number;
   status: 'won' | 'lost' | 'push' | 'pending';
 }
@@ -125,6 +127,14 @@ function getClubTipColumns(t: Translations) {
       header: t.columns.competition,
       cell: (info) => <span className="text-muted-foreground">{info.getValue()}</span>,
     }),
+    clubTipHelper.display({
+      id: 'matchResult',
+      header: t.columns.result,
+      cell: ({ row }) => (
+        <MatchResultCell matchResult={row.original.matchResult} matchUrl={row.original.matchUrl} />
+      ),
+      enableSorting: false,
+    }),
     clubTipHelper.accessor('tipLabel', {
       header: t.columns.tip,
       cell: (info) => (
@@ -198,6 +208,8 @@ export function ClubDetailPage() {
         competition: master.competitionsById.get(tip.competition)?.name ?? tip.competition,
         tipLabel: formatTipLabel(tip, master.marketsById),
         note: tip.note,
+        matchResult: tip.matchResult ?? null,
+        matchUrl: tip.matchUrl ?? null,
         odds: tip.odds,
         status: tip.status,
       });

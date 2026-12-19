@@ -1,4 +1,4 @@
-import { Zap } from 'lucide-react';
+import { ExternalLink, Zap } from 'lucide-react';
 import { useT } from '@/i18n';
 import { cn } from '@/lib/utils';
 
@@ -45,4 +45,54 @@ export function BoostBadge({ rawOdds, reason }: { rawOdds: number; reason: strin
       {t.common.boosted}
     </span>
   );
+}
+
+export function MatchResultCell({
+  matchResult,
+  matchUrl,
+}: {
+  matchResult?: string | null;
+  matchUrl?: string | null;
+}) {
+  const t = useT();
+
+  if (matchResult && matchUrl) {
+    return (
+      <a
+        href={matchUrl}
+        target="_blank"
+        rel="noreferrer"
+        title={t.common.openMatchLink}
+        className="inline-flex items-center gap-1 rounded border border-border bg-background px-1.5 py-0.5 text-xs font-semibold text-foreground tabular-nums transition-colors hover:border-primary/50 hover:text-primary"
+      >
+        <span>{matchResult}</span>
+        <ExternalLink className="h-3 w-3 text-muted-foreground" aria-hidden="true" />
+      </a>
+    );
+  }
+
+  if (matchUrl) {
+    return (
+      <a
+        href={matchUrl}
+        target="_blank"
+        rel="noreferrer"
+        title={t.common.openMatchLink}
+        className="inline-flex items-center gap-1 text-xs font-medium text-primary hover:underline"
+      >
+        <span>{t.common.matchLinkLabel}</span>
+        <ExternalLink className="h-3 w-3" aria-hidden="true" />
+      </a>
+    );
+  }
+
+  if (matchResult) {
+    return (
+      <span className="inline-flex items-center rounded border border-border bg-background px-1.5 py-0.5 text-xs font-semibold text-foreground tabular-nums">
+        {matchResult}
+      </span>
+    );
+  }
+
+  return <span className="text-muted-foreground">—</span>;
 }

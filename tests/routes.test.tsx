@@ -217,4 +217,20 @@ describe('App routes, shell, and public pages (Season 4)', () => {
     });
     expect(settleNames).toEqual(expectedOrder);
   });
+
+  it('renders clickable match result links without SofaScore tooltip across Tips, Club, and Stats tables', () => {
+    for (const path of ['/tips', '/clubs/sporting-cp', '/stats', '/rounds/1']) {
+      const { unmount } = renderAt(path);
+      const links = screen.getAllByRole('link', { name: /\d+-\d+|Jogo/ });
+      const zerozeroLinks = links.filter((a) =>
+        (a.getAttribute('href') ?? '').startsWith('https://www.zerozero.pt/'),
+      );
+      expect(zerozeroLinks.length).toBeGreaterThan(0);
+      for (const a of zerozeroLinks) {
+        expect(a.getAttribute('title')).toBe('Abrir link do jogo');
+        expect(a.getAttribute('title')).not.toContain('SofaScore');
+      }
+      unmount();
+    }
+  });
 });

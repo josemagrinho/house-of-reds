@@ -248,7 +248,7 @@ export function SettleScreen({
                         matchUrl: e.target.value.trim() ? e.target.value.trim() : undefined,
                       })
                     }
-                    placeholder="SofaScore URL"
+                    placeholder="https://www.zerozero.pt/jogo/..."
                     aria-label={`Match link for ${playerName}`}
                     className="h-8 w-40 rounded-md border border-input bg-background px-2 text-xs"
                   />

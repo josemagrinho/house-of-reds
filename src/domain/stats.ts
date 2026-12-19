@@ -814,6 +814,8 @@ export interface MultipleLostByOneItem {
   awayName: string;
   tipLabel: string;
   note: string | null;
+  matchResult: string | null;
+  matchUrl: string | null;
   tipOdds: number;
   multipleOdds: number;
   potentialReturn: number;
@@ -902,6 +904,8 @@ export function computeMultiplesLostByOne(
         awayName: master.teamsById.get(tip.away)?.name ?? tip.away,
         tipLabel: formatTipLabel(tip, master.marketsById),
         note: tip.note,
+        matchResult: tip.matchResult ?? null,
+        matchUrl: tip.matchUrl ?? null,
         tipOdds: tip.odds,
         multipleOdds: outcome.effectiveOdds,
         potentialReturn,

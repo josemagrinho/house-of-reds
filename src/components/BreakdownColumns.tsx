@@ -12,6 +12,7 @@ import type {
 import type { Translations } from '@/i18n';
 import { fmtEur, fmtMultiplier, fmtOdds, fmtPct } from '@/lib/format';
 import { FormPills, StreakBadge } from './FormPills';
+import { MatchResultCell } from './StatusBadge';
 
 const lbHelper = createColumnHelper<LeaderboardRow>();
 export function getLeaderboardColumns(t: Translations) {
@@ -401,6 +402,14 @@ function makeLostByOneItemColumns(t: Translations, includePlayer: boolean) {
           </span>
         );
       },
+      enableSorting: false,
+    }),
+    lostByOneItemHelper.display({
+      id: 'matchResult',
+      header: t.columns.result,
+      cell: ({ row }) => (
+        <MatchResultCell matchResult={row.original.matchResult} matchUrl={row.original.matchUrl} />
+      ),
       enableSorting: false,
     }),
     lostByOneItemHelper.accessor('tipLabel', {

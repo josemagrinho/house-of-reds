@@ -22,7 +22,7 @@ import { DataTable } from '@/components/DataTable';
 import { FormPills, StreakBadge } from '@/components/FormPills';
 import { ErrorState, LoadingState, NotFoundBlock, PageHeader } from '@/components/PageState';
 import { StatCard } from '@/components/StatCard';
-import { StatusBadge } from '@/components/StatusBadge';
+import { MatchResultCell, StatusBadge } from '@/components/StatusBadge';
 import { useDataset } from '@/data';
 import { computePlayerStats, formatTipLabel, indexMasterData } from '@/domain';
 import { useT, type Translations } from '@/i18n';
@@ -38,6 +38,8 @@ interface PlayerTipRow {
   awayName: string | null;
   tipLabel: string;
   note: string | null;
+  matchResult: string | null;
+  matchUrl: string | null;
   odds: number | null;
   status: 'won' | 'lost' | 'push' | 'no_bet' | 'pending';
 }
@@ -80,6 +82,14 @@ function getTipColumns(t: Translations) {
           </span>
         );
       },
+    }),
+    tipHelper.display({
+      id: 'matchResult',
+      header: t.columns.result,
+      cell: ({ row }) => (
+        <MatchResultCell matchResult={row.original.matchResult} matchUrl={row.original.matchUrl} />
+      ),
+      enableSorting: false,
     }),
     tipHelper.accessor('tipLabel', {
       header: t.columns.tip,
@@ -160,6 +170,8 @@ export function PlayerDetailPage() {
             awayName: null,
             tipLabel: t.common.noBet,
             note: tip.note ?? null,
+            matchResult: null,
+            matchUrl: null,
             odds: null,
             status: 'no_bet' as const,
           },
@@ -176,6 +188,8 @@ export function PlayerDetailPage() {
           awayName: master.teamsById.get(tip.away)?.name ?? tip.away,
           tipLabel: formatTipLabel(tip, master.marketsById),
           note: tip.note,
+          matchResult: tip.matchResult ?? null,
+          matchUrl: tip.matchUrl ?? null,
           odds: tip.odds,
           status: tip.status,
         },
