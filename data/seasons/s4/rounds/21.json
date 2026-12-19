@@ -58,8 +58,8 @@
       "kickoffAt": null,
       "note": null,
       "matchUrl": "https://www.zerozero.pt/live-ao-minuto/2026-12-19-asteras-tripolis-paok/12317548",
-      "status": "won",
-      "matchResult": "1-2"
+      "matchResult": "1-2",
+      "status": "won"
     },
     {
       "player": "david-freixa",
@@ -178,8 +178,8 @@
       "kickoffAt": null,
       "note": null,
       "matchUrl": "https://www.zerozero.pt/live-ao-minuto/2026-12-19-liverpool-tottenham/12253263",
-      "status": "won",
-      "matchResult": "2-1"
+      "matchResult": "2-1",
+      "status": "won"
     },
     {
       "player": "filipe-galveias",
@@ -224,8 +224,8 @@
       "kickoffAt": null,
       "note": null,
       "matchUrl": "https://www.zerozero.pt/live-ao-minuto/2026-12-19-rb-leipzig-borussia-dortmund/12279344",
-      "status": "lost",
-      "matchResult": "2-0"
+      "matchResult": "2-0",
+      "status": "lost"
     }
   ],
   "lateFines": [
