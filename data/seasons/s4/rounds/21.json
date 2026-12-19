@@ -42,8 +42,8 @@
       "odds": 3.33,
       "kickoffAt": null,
       "note": null,
-      "status": "pending",
-      "matchUrl": "https://www.zerozero.pt/jogo/2026-12-20-celta-de-vigo-atletico-de-madrid/12272331"
+      "matchUrl": "https://www.zerozero.pt/jogo/2026-12-20-celta-de-vigo-atletico-de-madrid/12272331",
+      "status": "pending"
     },
     {
       "player": "pedro-regouga",
@@ -57,8 +57,9 @@
       "odds": 1.47,
       "kickoffAt": null,
       "note": null,
-      "status": "pending",
-      "matchUrl": "https://www.zerozero.pt/live-ao-minuto/2026-12-19-asteras-tripolis-paok/12317548"
+      "matchUrl": "https://www.zerozero.pt/live-ao-minuto/2026-12-19-asteras-tripolis-paok/12317548",
+      "status": "won",
+      "matchResult": "1-2"
     },
     {
       "player": "david-freixa",
@@ -86,8 +87,8 @@
       "odds": 2.07,
       "kickoffAt": null,
       "note": null,
-      "status": "pending",
-      "matchUrl": "https://www.zerozero.pt/jogo/2026-12-20-usc-paredes-varzim/12311674"
+      "matchUrl": "https://www.zerozero.pt/jogo/2026-12-20-usc-paredes-varzim/12311674",
+      "status": "pending"
     },
     {
       "player": "pedro-lascas",
@@ -101,8 +102,8 @@
       "odds": 1.39,
       "kickoffAt": null,
       "note": null,
-      "status": "pending",
-      "matchUrl": "https://www.zerozero.pt/jogo/2026-12-21-fc-famalicao-fc-porto/12278345"
+      "matchUrl": "https://www.zerozero.pt/jogo/2026-12-21-fc-famalicao-fc-porto/12278345",
+      "status": "pending"
     },
     {
       "player": "miguel-fradinho",
@@ -116,8 +117,8 @@
       "odds": 1.82,
       "kickoffAt": null,
       "note": "Donyell Malen",
-      "status": "pending",
-      "matchUrl": "https://www.zerozero.pt/live-ao-minuto/2026-12-19-roma-juventus/12240858"
+      "matchUrl": "https://www.zerozero.pt/live-ao-minuto/2026-12-19-roma-juventus/12240858",
+      "status": "pending"
     },
     {
       "player": "joao-ovelheira",
@@ -131,8 +132,8 @@
       "odds": 1.61,
       "kickoffAt": null,
       "note": null,
-      "status": "pending",
-      "matchUrl": "https://www.zerozero.pt/jogo/2026-12-20-fc-vaduz-fc-lugano/12250272"
+      "matchUrl": "https://www.zerozero.pt/jogo/2026-12-20-fc-vaduz-fc-lugano/12250272",
+      "status": "pending"
     },
     {
       "player": "diogo-cardinhos",
@@ -146,8 +147,8 @@
       "odds": 1.53,
       "kickoffAt": null,
       "note": null,
-      "status": "pending",
-      "matchUrl": "https://www.zerozero.pt/jogo/2026-12-19-ac-milan-como-1907/12240855"
+      "matchUrl": "https://www.zerozero.pt/jogo/2026-12-19-ac-milan-como-1907/12240855",
+      "status": "pending"
     },
     {
       "player": "carlos-carvalho",
@@ -161,8 +162,8 @@
       "odds": 1.86,
       "kickoffAt": null,
       "note": null,
-      "status": "pending",
-      "matchUrl": "https://www.zerozero.pt/jogo/2026-12-19-fc-arouca-casa-pia-ac/12278341"
+      "matchUrl": "https://www.zerozero.pt/jogo/2026-12-19-fc-arouca-casa-pia-ac/12278341",
+      "status": "pending"
     },
     {
       "player": "pedro-gaitas",
@@ -176,8 +177,9 @@
       "odds": 1.79,
       "kickoffAt": null,
       "note": null,
-      "status": "pending",
-      "matchUrl": "https://www.zerozero.pt/live-ao-minuto/2026-12-19-liverpool-tottenham/12253263"
+      "matchUrl": "https://www.zerozero.pt/live-ao-minuto/2026-12-19-liverpool-tottenham/12253263",
+      "status": "won",
+      "matchResult": "2-1"
     },
     {
       "player": "filipe-galveias",
@@ -205,9 +207,9 @@
       "odds": 1.97,
       "kickoffAt": null,
       "note": null,
+      "matchUrl": "https://www.zerozero.pt/jogo/2026-12-19-lusitano-gc-louletano/12311764",
       "matchResult": "1-0",
-      "status": "won",
-      "matchUrl": "https://www.zerozero.pt/jogo/2026-12-19-lusitano-gc-louletano/12311764"
+      "status": "won"
     },
     {
       "player": "joao-facas",
@@ -221,8 +223,9 @@
       "odds": 1.72,
       "kickoffAt": null,
       "note": null,
-      "status": "pending",
-      "matchUrl": "https://www.zerozero.pt/live-ao-minuto/2026-12-19-rb-leipzig-borussia-dortmund/12279344"
+      "matchUrl": "https://www.zerozero.pt/live-ao-minuto/2026-12-19-rb-leipzig-borussia-dortmund/12279344",
+      "status": "lost",
+      "matchResult": "2-0"
     }
   ],
   "lateFines": [
