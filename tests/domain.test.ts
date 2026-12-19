@@ -12,6 +12,7 @@ import {
   computeGlobalTrendSeries,
   computeLeaderboard,
   computeMarketBreakdown,
+  computeMultiplesLostByOne,
   computeOddsRangeBreakdown,
   computePlayerFormAndStreaks,
   computePlayerStats,
@@ -277,11 +278,15 @@ describe('derived rules (§6.6)', () => {
     expect(r1a.returnAmount).toBe(28);
     expect(r1a.profit).toBe(14);
 
-    // R1 Multiple B: Carol won, Dave lost -> lost
+    // R1 Multiple B: Carol won, Dave lost -> lost (by 1: Dave)
     const r1b = calcMultipleOutcome(s.rounds[0]!, 'B', RULES);
     expect(r1b.status).toBe('lost');
+    expect(r1b.lostByOneTip?.player).toBe('dave');
     expect(r1b.returnAmount).toBe(0);
     expect(r1b.profit).toBe(-14);
+
+    // R1 Multiple A won -> lostByOneTip is null
+    expect(r1a.lostByOneTip).toBeNull();
 
     // R2 Multiple A: Alice won 1.80, Carol no_bet (1.0) -> won at 1.80
     const r2a = calcMultipleOutcome(s.rounds[1]!, 'A', RULES);
@@ -305,7 +310,52 @@ describe('derived rules (§6.6)', () => {
     };
     const r3a = calcMultipleOutcome(pendingRound, 'A', RULES);
     expect(r3a.status).toBe('pending');
+    expect(r3a.lostByOneTip).toBeNull();
     expect(r3a.returnAmount).toBe(0);
+
+    // 1 lost + 1 pending -> status is lost, but lostByOneTip is null until pending settles
+    const lostAndPendingRound: Round = {
+      ...pendingRound,
+      tips: [
+        { ...s.rounds[0]!.tips[0]!, status: 'lost' } as Round['tips'][number],
+        { ...s.rounds[0]!.tips[1]!, status: 'pending' } as Round['tips'][number],
+      ],
+    };
+    const rLostPend = calcMultipleOutcome(lostAndPendingRound, 'A', RULES);
+    expect(rLostPend.status).toBe('lost');
+    expect(rLostPend.lostByOneTip).toBeNull();
+
+    // 2 lost -> lostByOneTip is null
+    const twoLostRound: Round = {
+      ...pendingRound,
+      tips: [
+        { ...s.rounds[0]!.tips[0]!, status: 'lost' } as Round['tips'][number],
+        { ...s.rounds[0]!.tips[1]!, status: 'lost' } as Round['tips'][number],
+      ],
+    };
+    expect(calcMultipleOutcome(twoLostRound, 'A', RULES).lostByOneTip).toBeNull();
+
+    // 1 lost + 1 won + 1 push + 1 no_bet -> counts as lost by 1
+    const pushAndNoBetRound: Round = {
+      ...pendingRound,
+      tips: [
+        { ...s.rounds[0]!.tips[0]!, status: 'won' } as Round['tips'][number],
+        { ...s.rounds[0]!.tips[1]!, status: 'push' } as Round['tips'][number],
+        { player: 'carol', multiple: 'A', status: 'no_bet' },
+        { ...s.rounds[0]!.tips[3]!, multiple: 'A', status: 'lost' } as Round['tips'][number],
+      ],
+    };
+    expect(calcMultipleOutcome(pushAndNoBetRound, 'A', RULES).lostByOneTip?.player).toBe('dave');
+
+    // 1 lost + 1 no_bet (0 won legs) -> does not count as lost by 1
+    const onlyOneActiveRound: Round = {
+      ...pendingRound,
+      tips: [
+        { ...s.rounds[0]!.tips[0]!, status: 'lost' } as Round['tips'][number],
+        { player: 'bob', multiple: 'A', status: 'no_bet' },
+      ],
+    };
+    expect(calcMultipleOutcome(onlyOneActiveRound, 'A', RULES).lostByOneTip).toBeNull();
   });
 
   it('tracks fees on no_bet, combined debt, late fines, and group bank (D-4, D-6)', () => {
@@ -358,6 +408,9 @@ describe('stats engine (§7.1–§7.3)', () => {
     expect(g.totalStaked).toBe(56); // 4 multiples × €14
     expect(g.totalReturns).toBe(53.2); // 28.00 + 25.20
     expect(g.profit).toBe(-2.8);
+    expect(g.multiplesWon).toBe(2);
+    expect(g.multiplesLost).toBe(2);
+    expect(g.multiplesLostByOne).toBe(2);
     expect(g.groupBank).toBe(11.75);
     expect(g.combinedBank).toBe(16.75);
   });
@@ -443,5 +496,57 @@ describe('stats engine (§7.1–§7.3)', () => {
     expect(trend).toHaveLength(2);
     expect(trend[0]!.cumulativeProfit).toBe(0); // R1: +14 - 14
     expect(trend[1]!.cumulativeProfit).toBe(-2.8); // R2: +11.20 - 14
+  });
+
+  it('computes multiples lost by 1 game overall and per player', () => {
+    const summary = computeMultiplesLostByOne(ds, 's-test');
+    expect(summary.total).toBe(2);
+    expect(summary.multiplesLost).toBe(2);
+    // R1B: 14 * (3.2 * 2.35) = 105.28; R2B: 14 * (1.4 * 1.25) = 24.50
+    expect(summary.totalPotentialReturn).toBe(129.78);
+
+    // Sorted by count desc, then missed return desc -> Dave before Bob
+    expect(summary.byPlayer.map((p) => p.playerId)).toEqual(['dave', 'bob']);
+    expect(summary.byPlayer[0]).toMatchObject({
+      playerId: 'dave',
+      count: 1,
+      totalPotentialReturn: 105.28,
+      multiples: [{ roundNumber: 1, letter: 'B' }],
+    });
+    expect(summary.byPlayer[1]).toMatchObject({
+      playerId: 'bob',
+      count: 1,
+      totalPotentialReturn: 24.5,
+      multiples: [{ roundNumber: 2, letter: 'B' }],
+    });
+
+    // Items sorted by round desc
+    expect(summary.items.map((i) => `R${i.roundNumber}${i.letter}`)).toEqual(['R2B', 'R1B']);
+
+    // Leaderboard reflects per-player multiplesLostByOne
+    const lb = computeLeaderboard(ds, 's-test');
+    const lbById = new Map(lb.map((r) => [r.playerId, r]));
+    expect(lbById.get('dave')?.multiplesLostByOne).toBe(1);
+    expect(lbById.get('bob')?.multiplesLostByOne).toBe(1);
+    expect(lbById.get('alice')?.multiplesLostByOne).toBe(0);
+    expect(lbById.get('carol')?.multiplesLostByOne).toBe(0);
+
+    // Player stats bundle includes lostByOne breakdown
+    const daveBundle = computePlayerStats(ds, 's-test', 'dave');
+    expect(daveBundle.lostByOne).toMatchObject({
+      count: 1,
+      totalGroupCount: 2,
+      totalPotentialReturn: 105.28,
+    });
+    expect(daveBundle.lostByOne.items).toHaveLength(1);
+    expect(daveBundle.lostByOne.items[0]?.roundNumber).toBe(1);
+
+    const aliceBundle = computePlayerStats(ds, 's-test', 'alice');
+    expect(aliceBundle.lostByOne).toMatchObject({
+      count: 0,
+      totalGroupCount: 2,
+      totalPotentialReturn: 0,
+      items: [],
+    });
   });
 });

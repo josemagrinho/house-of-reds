@@ -1,5 +1,6 @@
 import {
   isActiveTip,
+  type ActiveTip,
   type MultipleLetter,
   type PaymentKind,
   type Round,
@@ -40,6 +41,8 @@ export interface MultipleOutcome {
   tips: Tip[];
   activeTipsCount: number;
   status: MultipleStatus;
+  /** The sole losing active tip when a settled multiple lost by exactly 1 game (with >= 1 won leg and 0 pending legs). */
+  lostByOneTip: ActiveTip | null;
   rawOdds: number;
   effectiveOdds: number;
   isOverridden: boolean;
@@ -66,14 +69,14 @@ export function calcMultipleOutcome(
   const tips = round.tips.filter((t) => t.multiple === letter);
   const activeTips = tips.filter(isActiveTip);
 
-  let hasLost = false;
+  const lostTips: ActiveTip[] = [];
   let hasPending = false;
   let hasWon = false;
   let rawOdds = 1;
 
   for (const tip of activeTips) {
     if (tip.status === 'lost') {
-      hasLost = true;
+      lostTips.push(tip);
       rawOdds *= tip.odds;
     } else if (tip.status === 'pending') {
       hasPending = true;
@@ -87,6 +90,7 @@ export function calcMultipleOutcome(
     }
   }
 
+  const hasLost = lostTips.length > 0;
   let status: MultipleStatus;
   if (hasLost) {
     status = 'lost';
@@ -97,6 +101,8 @@ export function calcMultipleOutcome(
   } else {
     status = 'void';
   }
+
+  const lostByOneTip = !hasPending && hasWon && lostTips.length === 1 ? lostTips[0]! : null;
 
   const override = round.multipleOverrides?.[letter];
   const isOverridden = override !== undefined;
@@ -111,6 +117,7 @@ export function calcMultipleOutcome(
     tips,
     activeTipsCount: activeTips.length,
     status,
+    lostByOneTip,
     rawOdds,
     effectiveOdds,
     isOverridden,

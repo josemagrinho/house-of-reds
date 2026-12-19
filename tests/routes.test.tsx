@@ -89,4 +89,22 @@ describe('App routes, shell, and public pages (Season 4)', () => {
     render(<App preloadedDataset={dataset!} />);
     expect(screen.getByRole('heading', { level: 1, name: 'Multiples' })).toBeInTheDocument();
   });
+
+  it('renders multiples lost by 1 game on Overall Stats and Player Detail pages', () => {
+    const { unmount } = renderAt('/stats');
+    expect(
+      screen.getByRole('heading', { level: 2, name: 'Multiples Lost by 1 Game' }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', { level: 3, name: 'Sole Losing Tip by Player' }),
+    ).toBeInTheDocument();
+    expect(screen.getAllByText('João Ovelheira').length).toBeGreaterThan(0);
+    unmount();
+
+    renderAt('/players/joao-ovelheira');
+    expect(screen.getByText('Multiples Lost by 1')).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', { level: 2, name: 'Multiples Lost by 1 Game' }),
+    ).toBeInTheDocument();
+  });
 });

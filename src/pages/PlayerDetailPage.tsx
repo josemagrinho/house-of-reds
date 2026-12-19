@@ -16,6 +16,7 @@ import {
   competitionColumns,
   marketColumns,
   oddsRangeColumns,
+  playerLostByOneItemColumns,
 } from '@/components/BreakdownColumns';
 import { DataTable } from '@/components/DataTable';
 import { FormPills, StreakBadge } from '@/components/FormPills';
@@ -200,8 +201,8 @@ export function PlayerDetailPage() {
         />
       </section>
 
-      {/* Form & Streaks (M7 §7.4) */}
-      <section className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+      {/* Form, Streaks & Near Misses (M7 §7.4) */}
+      <section className="grid grid-cols-2 gap-3 lg:grid-cols-5">
         <div className="rounded-lg border border-border bg-card p-4 shadow-xs">
           <div className="text-xs font-medium tracking-wide text-muted-foreground uppercase">
             Form (Last 5)
@@ -227,6 +228,17 @@ export function PlayerDetailPage() {
           label="Longest Red Streak"
           value={`${bundle.form.longestRedStreak}L`}
           tone="negative"
+        />
+        <StatCard
+          label={t.kpi.lostByOne}
+          value={String(bundle.lostByOne.count)}
+          subtext={
+            bundle.lostByOne.count > 0
+              ? `${bundle.lostByOne.count} of ${bundle.lostByOne.totalGroupCount} group · ${fmtEur(bundle.lostByOne.totalPotentialReturn)} missed`
+              : `0 of ${bundle.lostByOne.totalGroupCount} group near misses`
+          }
+          tone={bundle.lostByOne.count > 0 ? 'negative' : 'positive'}
+          className="col-span-2 lg:col-span-1"
         />
       </section>
 
@@ -265,6 +277,15 @@ export function PlayerDetailPage() {
           </ResponsiveContainer>
         </div>
       </section>
+
+      {bundle.lostByOne.items.length > 0 ? (
+        <section className="space-y-3">
+          <h2 className="text-lg font-semibold tracking-tight">
+            {t.pages.playerDetail.lostByOneSection}
+          </h2>
+          <DataTable data={bundle.lostByOne.items} columns={playerLostByOneItemColumns} />
+        </section>
+      ) : null}
 
       <section className="space-y-3">
         <h2 className="text-lg font-semibold tracking-tight">{t.pages.playerDetail.tipsSection}</h2>

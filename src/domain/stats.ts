@@ -1,5 +1,11 @@
-import { isActiveTip, type ActiveTip, type Dataset, type SeasonDataset } from '../../schema';
-import { getSeasonDataset, indexMasterData } from './loader';
+import {
+  isActiveTip,
+  type ActiveTip,
+  type Dataset,
+  type MultipleLetter,
+  type SeasonDataset,
+} from '../../schema';
+import { formatTipLabel, getSeasonDataset, indexMasterData } from './loader';
 import {
   calcMoneySummary,
   calcMultipleOutcome,
@@ -30,6 +36,7 @@ export interface GlobalStats {
   profit: number;
   multiplesWon: number;
   multiplesLost: number;
+  multiplesLostByOne: number;
   multiplesPending: number;
   totalLossFines: number;
   /** Paid loss fines (matches sheet's Group bank, §6.6). */
@@ -58,6 +65,7 @@ export function computeGlobalStats(seasonDataset: SeasonDataset): GlobalStats {
   let totalReturns = 0;
   let multiplesWon = 0;
   let multiplesLost = 0;
+  let multiplesLostByOne = 0;
   let multiplesPending = 0;
 
   for (const round of rounds) {
@@ -79,8 +87,10 @@ export function computeGlobalStats(seasonDataset: SeasonDataset): GlobalStats {
       totalStaked = roundCents(totalStaked + outcome.stake);
       totalReturns = roundCents(totalReturns + outcome.returnAmount);
       if (outcome.status === 'won') multiplesWon += 1;
-      else if (outcome.status === 'lost') multiplesLost += 1;
-      else if (outcome.status === 'pending') multiplesPending += 1;
+      else if (outcome.status === 'lost') {
+        multiplesLost += 1;
+        if (outcome.lostByOneTip !== null) multiplesLostByOne += 1;
+      } else if (outcome.status === 'pending') multiplesPending += 1;
     }
   }
 
@@ -103,6 +113,7 @@ export function computeGlobalStats(seasonDataset: SeasonDataset): GlobalStats {
     profit: roundCents(totalReturns - totalStaked),
     multiplesWon,
     multiplesLost,
+    multiplesLostByOne,
     multiplesPending,
     totalLossFines: money.totalLossFinesOwed,
     groupBank: money.groupBank,
@@ -136,6 +147,8 @@ export interface LeaderboardRow {
   lateFinesAmount: number;
   unpaidLateFines: number;
   combinedTotalOwed: number;
+  /** Number of multiples where this player's tip was the sole losing leg. */
+  multiplesLostByOne: number;
   last5: Array<'won' | 'lost' | 'push'>;
   currentStreak: { type: 'won' | 'lost' | null; length: number };
 }
@@ -149,6 +162,17 @@ export function computeLeaderboard(dataset: Dataset, seasonId: string): Leaderbo
   const seasonDataset = getSeasonDataset(dataset, seasonId);
   const moneySummary = calcMoneySummary(seasonDataset);
   const moneyByPlayer = new Map(moneySummary.players.map((m) => [m.playerId, m]));
+
+  const lostByOneByPlayer = new Map<string, number>();
+  for (const round of seasonDataset.rounds) {
+    for (const letter of ['A', 'B'] as const) {
+      const outcome = calcMultipleOutcome(round, letter, seasonDataset.season.rules);
+      if (outcome.lostByOneTip) {
+        const pid = outcome.lostByOneTip.player;
+        lostByOneByPlayer.set(pid, (lostByOneByPlayer.get(pid) ?? 0) + 1);
+      }
+    }
+  }
 
   const rows: LeaderboardRow[] = seasonDataset.season.players.map((playerId) => {
     const player = master.playersById.get(playerId);
@@ -212,6 +236,7 @@ export function computeLeaderboard(dataset: Dataset, seasonId: string): Leaderbo
       lateFinesAmount: money?.lateFinesOwed ?? 0,
       unpaidLateFines: money?.unpaidLateFines ?? 0,
       combinedTotalOwed: money?.combinedTotalOwed ?? 0,
+      multiplesLostByOne: lostByOneByPlayer.get(playerId) ?? 0,
       last5: form.last5,
       currentStreak: form.currentStreak,
     };
@@ -775,10 +800,182 @@ export function computeGlobalTrendSeries(seasonDataset: SeasonDataset): GlobalTr
   });
 }
 
+export interface MultipleLostByOneItem {
+  roundNumber: number;
+  letter: MultipleLetter;
+  playerId: string;
+  playerName: string;
+  playerSlug: string;
+  competitionId: string;
+  competitionName: string;
+  homeId: string;
+  homeName: string;
+  awayId: string;
+  awayName: string;
+  tipLabel: string;
+  note: string | null;
+  tipOdds: number;
+  multipleOdds: number;
+  potentialReturn: number;
+  wonLegs: number;
+  pushLegs: number;
+  noBetLegs: number;
+}
+
+export interface MultipleLostByOnePlayerSummary {
+  playerId: string;
+  playerName: string;
+  playerSlug: string;
+  count: number;
+  totalPotentialReturn: number;
+  avgTipOdds: number;
+  multiples: Array<{ roundNumber: number; letter: MultipleLetter }>;
+}
+
+export interface MultiplesLostByOneSummary {
+  total: number;
+  multiplesLost: number;
+  totalPotentialReturn: number;
+  byPlayer: MultipleLostByOnePlayerSummary[];
+  items: MultipleLostByOneItem[];
+}
+
+/**
+ * Computes all settled multiples lost by exactly one game, along with the per-player breakdown
+ * of who submitted that sole losing tip.
+ */
+export function computeMultiplesLostByOne(
+  dataset: Dataset,
+  seasonId: string,
+): MultiplesLostByOneSummary {
+  const master = indexMasterData(dataset);
+  const seasonDataset = getSeasonDataset(dataset, seasonId);
+  const { rules } = seasonDataset.season;
+  const sortedRounds = [...seasonDataset.rounds].sort((a, b) => a.number - b.number);
+
+  let multiplesLost = 0;
+  let totalPotentialReturn = 0;
+  const items: MultipleLostByOneItem[] = [];
+  const byPlayerMap = new Map<
+    string,
+    {
+      count: number;
+      totalPotentialReturn: number;
+      oddsSum: number;
+      multiples: Array<{ roundNumber: number; letter: MultipleLetter }>;
+    }
+  >();
+
+  for (const round of sortedRounds) {
+    for (const letter of ['A', 'B'] as const) {
+      const outcome = calcMultipleOutcome(round, letter, rules);
+      if (outcome.status === 'lost') {
+        multiplesLost += 1;
+      }
+      const tip = outcome.lostByOneTip;
+      if (!tip) continue;
+
+      const player = master.playersById.get(tip.player);
+      const potentialReturn = roundCents(outcome.stake * outcome.effectiveOdds);
+      totalPotentialReturn = roundCents(totalPotentialReturn + potentialReturn);
+
+      let wonLegs = 0;
+      let pushLegs = 0;
+      let noBetLegs = 0;
+      for (const leg of outcome.tips) {
+        if (!isActiveTip(leg)) noBetLegs += 1;
+        else if (leg.status === 'won') wonLegs += 1;
+        else if (leg.status === 'push') pushLegs += 1;
+      }
+
+      items.push({
+        roundNumber: round.number,
+        letter,
+        playerId: tip.player,
+        playerName: player?.name ?? tip.player,
+        playerSlug: player?.slug ?? tip.player,
+        competitionId: tip.competition,
+        competitionName: master.competitionsById.get(tip.competition)?.name ?? tip.competition,
+        homeId: tip.home,
+        homeName: master.teamsById.get(tip.home)?.name ?? tip.home,
+        awayId: tip.away,
+        awayName: master.teamsById.get(tip.away)?.name ?? tip.away,
+        tipLabel: formatTipLabel(tip, master.marketsById),
+        note: tip.note,
+        tipOdds: tip.odds,
+        multipleOdds: outcome.effectiveOdds,
+        potentialReturn,
+        wonLegs,
+        pushLegs,
+        noBetLegs,
+      });
+
+      let entry = byPlayerMap.get(tip.player);
+      if (!entry) {
+        entry = {
+          count: 0,
+          totalPotentialReturn: 0,
+          oddsSum: 0,
+          multiples: [],
+        };
+        byPlayerMap.set(tip.player, entry);
+      }
+      entry.count += 1;
+      entry.totalPotentialReturn = roundCents(entry.totalPotentialReturn + potentialReturn);
+      entry.oddsSum += tip.odds;
+      entry.multiples.push({ roundNumber: round.number, letter });
+    }
+  }
+
+  const byPlayer: MultipleLostByOnePlayerSummary[] = [...byPlayerMap.entries()].map(
+    ([playerId, entry]) => {
+      const player = master.playersById.get(playerId);
+      return {
+        playerId,
+        playerName: player?.name ?? playerId,
+        playerSlug: player?.slug ?? playerId,
+        count: entry.count,
+        totalPotentialReturn: entry.totalPotentialReturn,
+        avgTipOdds: entry.oddsSum / entry.count,
+        multiples: entry.multiples,
+      };
+    },
+  );
+
+  byPlayer.sort((a, b) => {
+    if (b.count !== a.count) return b.count - a.count;
+    if (b.totalPotentialReturn !== a.totalPotentialReturn) {
+      return b.totalPotentialReturn - a.totalPotentialReturn;
+    }
+    return a.playerName.localeCompare(b.playerName, 'pt');
+  });
+
+  items.sort((a, b) => {
+    if (b.roundNumber !== a.roundNumber) return b.roundNumber - a.roundNumber;
+    return a.letter.localeCompare(b.letter);
+  });
+
+  return {
+    total: items.length,
+    multiplesLost,
+    totalPotentialReturn,
+    byPlayer,
+    items,
+  };
+}
+
+export interface PlayerLostByOneStats {
+  count: number;
+  totalGroupCount: number;
+  totalPotentialReturn: number;
+  items: MultipleLostByOneItem[];
+}
+
 export interface PlayerStatsBundle {
   summary: LeaderboardRow;
   money: PlayerMoney;
   form: PlayerFormAndStreaks;
+  lostByOne: PlayerLostByOneStats;
   clubs: ClubBreakdownRow[];
   markets: MarketBreakdownRow[];
   competitions: CompetitionBreakdownRow[];
@@ -803,10 +1000,23 @@ export function computePlayerStats(
     throw new Error(`Money summary for player "${playerId}" not found in season "${seasonId}"`);
   }
 
+  const allLostByOne = computeMultiplesLostByOne(dataset, seasonId);
+  const playerLostByOneItems = allLostByOne.items.filter((item) => item.playerId === playerId);
+  const playerLostByOneReturn = playerLostByOneItems.reduce(
+    (acc, item) => roundCents(acc + item.potentialReturn),
+    0,
+  );
+
   return {
     summary,
     money,
     form: computePlayerFormAndStreaks(seasonDataset, playerId),
+    lostByOne: {
+      count: playerLostByOneItems.length,
+      totalGroupCount: allLostByOne.total,
+      totalPotentialReturn: playerLostByOneReturn,
+      items: playerLostByOneItems,
+    },
     clubs: computeClubBreakdown(dataset, seasonId, playerId),
     markets: computeMarketBreakdown(dataset, seasonId, playerId),
     competitions: computeCompetitionBreakdown(dataset, seasonId, playerId),

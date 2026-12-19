@@ -45,7 +45,7 @@ export function MultiplesPage() {
         <StatCard
           label="Multiples W / L"
           value={`${global.multiplesWon}W / ${global.multiplesLost}L`}
-          subtext={`${global.roundsCount * 2} total multiples`}
+          subtext={`${global.roundsCount * 2} total · ${global.multiplesLostByOne} lost by 1`}
         />
         <StatCard label={t.kpi.totalStaked} value={fmtEur(global.totalStaked)} />
         <StatCard label={t.kpi.totalReturns} value={fmtEur(global.totalReturns)} tone="positive" />

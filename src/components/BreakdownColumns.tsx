@@ -5,6 +5,8 @@ import type {
   CompetitionBreakdownRow,
   LeaderboardRow,
   MarketBreakdownRow,
+  MultipleLostByOneItem,
+  MultipleLostByOnePlayerSummary,
   OddsRangeBreakdownRow,
 } from '@/domain';
 import { t } from '@/i18n';
@@ -71,6 +73,20 @@ export const leaderboardColumns = [
     header: 'Streak',
     cell: ({ row }) => <StreakBadge streak={row.original.currentStreak} />,
     enableSorting: false,
+  }),
+  lbHelper.accessor('multiplesLostByOne', {
+    header: t.columns.lostByOne,
+    cell: (info) => (
+      <span
+        className={
+          info.getValue() > 0
+            ? 'font-semibold text-red-600 dark:text-red-400'
+            : 'text-muted-foreground'
+        }
+      >
+        {info.getValue()}
+      </span>
+    ),
   }),
   lbHelper.accessor('avgOdds', {
     header: t.columns.avgOdds,
@@ -271,3 +287,139 @@ export const oddsRangeColumns = [
     cell: (info) => fmtOdds(info.getValue()),
   }),
 ];
+
+const lostByOnePlayerHelper = createColumnHelper<MultipleLostByOnePlayerSummary>();
+export const lostByOnePlayerColumns = [
+  lostByOnePlayerHelper.accessor('playerName', {
+    header: t.columns.player,
+    cell: (info) => (
+      <Link
+        to={`/players/${info.row.original.playerSlug}`}
+        className="font-medium text-foreground hover:text-primary hover:underline"
+      >
+        {info.getValue()}
+      </Link>
+    ),
+  }),
+  lostByOnePlayerHelper.accessor('count', {
+    header: t.columns.lostByOne,
+    cell: (info) => (
+      <span className="font-semibold text-red-600 dark:text-red-400">{info.getValue()}</span>
+    ),
+  }),
+  lostByOnePlayerHelper.display({
+    id: 'multiples',
+    header: t.columns.multiples,
+    cell: ({ row }) => (
+      <div className="flex flex-wrap gap-1">
+        {row.original.multiples.map((m) => (
+          <Link
+            key={`${m.roundNumber}-${m.letter}`}
+            to={`/rounds/${m.roundNumber}`}
+            className="rounded bg-muted px-1.5 py-0.5 text-xs font-medium hover:text-primary hover:underline"
+          >
+            R{m.roundNumber}
+            {m.letter}
+          </Link>
+        ))}
+      </div>
+    ),
+    enableSorting: false,
+  }),
+  lostByOnePlayerHelper.accessor('avgTipOdds', {
+    header: t.columns.avgOdds,
+    cell: (info) => fmtOdds(info.getValue()),
+  }),
+  lostByOnePlayerHelper.accessor('totalPotentialReturn', {
+    header: t.columns.missedReturn,
+    cell: (info) => <span className="font-medium">{fmtEur(info.getValue())}</span>,
+  }),
+];
+
+const lostByOneItemHelper = createColumnHelper<MultipleLostByOneItem>();
+function makeLostByOneItemColumns(includePlayer: boolean) {
+  const playerCol = includePlayer
+    ? [
+        lostByOneItemHelper.accessor('playerName', {
+          header: t.columns.player,
+          cell: (info) => (
+            <Link
+              to={`/players/${info.row.original.playerSlug}`}
+              className="font-medium text-foreground hover:text-primary hover:underline"
+            >
+              {info.getValue()}
+            </Link>
+          ),
+        }),
+      ]
+    : [];
+
+  return [
+    lostByOneItemHelper.accessor('roundNumber', {
+      header: t.columns.round,
+      cell: (info) => (
+        <Link
+          to={`/rounds/${info.getValue()}`}
+          className="font-medium hover:text-primary hover:underline"
+        >
+          R{info.getValue()}
+        </Link>
+      ),
+    }),
+    lostByOneItemHelper.accessor('letter', {
+      header: t.columns.multiple,
+    }),
+    ...playerCol,
+    lostByOneItemHelper.display({
+      id: 'match',
+      header: t.columns.match,
+      cell: ({ row }) => {
+        const r = row.original;
+        return (
+          <span>
+            <Link to={`/clubs/${r.homeId}`} className="hover:text-primary hover:underline">
+              {r.homeName}
+            </Link>
+            {' vs '}
+            <Link to={`/clubs/${r.awayId}`} className="hover:text-primary hover:underline">
+              {r.awayName}
+            </Link>
+          </span>
+        );
+      },
+      enableSorting: false,
+    }),
+    lostByOneItemHelper.accessor('tipLabel', {
+      header: t.columns.tip,
+      cell: (info) => (
+        <div className="flex items-center gap-1.5">
+          <span>{info.getValue()}</span>
+          {info.row.original.note ? (
+            <span className="rounded bg-muted px-1.5 py-0.5 text-xs font-medium">
+              {info.row.original.note}
+            </span>
+          ) : null}
+        </div>
+      ),
+    }),
+    lostByOneItemHelper.accessor('tipOdds', {
+      header: t.columns.odds,
+      cell: (info) => <span className="font-semibold">{fmtOdds(info.getValue())}</span>,
+    }),
+    lostByOneItemHelper.accessor('multipleOdds', {
+      header: t.columns.multipleOdds,
+      cell: (info) => fmtOdds(info.getValue()),
+    }),
+    lostByOneItemHelper.accessor('potentialReturn', {
+      header: t.columns.missedReturn,
+      cell: (info) => (
+        <span className="font-semibold text-red-600 dark:text-red-400">
+          {fmtEur(info.getValue())}
+        </span>
+      ),
+    }),
+  ];
+}
+
+export const lostByOneItemColumns = makeLostByOneItemColumns(true);
+export const playerLostByOneItemColumns = makeLostByOneItemColumns(false);

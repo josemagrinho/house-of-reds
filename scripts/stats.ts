@@ -3,6 +3,7 @@ import {
   computeClubBreakdown,
   computeGlobalStats,
   computeLeaderboard,
+  computeMultiplesLostByOne,
   computePlayerStats,
   computeRoundBreakdown,
   getSeasonDataset,
@@ -77,6 +78,9 @@ function main(): void {
     );
     console.log(
       `Fines paid: ${fmtEur(s.finesPaid)} | Pending debt: ${fmtEur(s.pendingDebt)} | Late fines: ${s.lateFinesCount} (${fmtEur(s.lateFinesAmount)}, unpaid ${fmtEur(s.unpaidLateFines)}) | Combined owed: ${fmtEur(s.combinedTotalOwed)}`,
+    );
+    console.log(
+      `Multiples lost by 1 (sole red): ${p.lostByOne.count} of ${p.lostByOne.totalGroupCount} (${fmtEur(p.lostByOne.totalPotentialReturn)} missed return)`,
     );
 
     console.log('\nTop 5 Clubs:');
@@ -153,6 +157,7 @@ function main(): void {
   const seasonDataset = getSeasonDataset(dataset, opts.seasonId);
   const g = computeGlobalStats(seasonDataset);
   const leaderboard = computeLeaderboard(dataset, opts.seasonId);
+  const lostByOne = computeMultiplesLostByOne(dataset, opts.seasonId);
 
   console.log(`=== House of Reds — ${seasonDataset.season.name} ===`);
   console.log(
@@ -160,8 +165,14 @@ function main(): void {
   );
   console.log(`Greens / Reds: ${g.greens} / ${g.reds} | Win rate: ${fmtPct(g.winRate)}`);
   console.log(
-    `Staked: ${fmtEur(g.totalStaked)} | Returns: ${fmtEur(g.totalReturns)} | Profit: ${fmtEur(g.profit)} | Multiples W/L: ${g.multiplesWon}/${g.multiplesLost}`,
+    `Staked: ${fmtEur(g.totalStaked)} | Returns: ${fmtEur(g.totalReturns)} | Profit: ${fmtEur(g.profit)} | Multiples W/L: ${g.multiplesWon}/${g.multiplesLost} (lost by 1: ${g.multiplesLostByOne})`,
   );
+  if (lostByOne.total > 0) {
+    const culprits = lostByOne.byPlayer.map((p) => `${p.playerName} (${p.count})`).join(', ');
+    console.log(
+      `Lost by 1 breakdown (${fmtEur(lostByOne.totalPotentialReturn)} missed return): ${culprits}`,
+    );
+  }
   console.log(
     `Loss fines: ${fmtEur(g.totalLossFines)} (Group bank paid: ${fmtEur(g.groupBank)}) | Late fines: ${g.lateFinesCount} (${fmtEur(g.totalLateFines)}, paid ${fmtEur(g.paidLateFines)}) | Combined bank: ${fmtEur(g.combinedBank)}`,
   );

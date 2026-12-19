@@ -9,17 +9,26 @@ import {
   XAxis,
   YAxis,
 } from 'recharts';
-import { competitionColumns, marketColumns, oddsRangeColumns } from '@/components/BreakdownColumns';
+import {
+  competitionColumns,
+  lostByOneItemColumns,
+  lostByOnePlayerColumns,
+  marketColumns,
+  oddsRangeColumns,
+} from '@/components/BreakdownColumns';
 import { DataTable } from '@/components/DataTable';
 import { ErrorState, LoadingState, PageHeader } from '@/components/PageState';
+import { StatCard } from '@/components/StatCard';
 import { useDataset } from '@/data';
 import {
   computeCompetitionBreakdown,
   computeGlobalTrendSeries,
   computeMarketBreakdown,
+  computeMultiplesLostByOne,
   computeOddsRangeBreakdown,
 } from '@/domain';
 import { t } from '@/i18n';
+import { fmtEur, fmtPct } from '@/lib/format';
 
 export function StatsPage() {
   const { dataset, season, seasonId, isLoading, error } = useDataset();
@@ -32,6 +41,11 @@ export function StatsPage() {
   const competitions = computeCompetitionBreakdown(dataset, seasonId);
   const oddsRanges = computeOddsRangeBreakdown(dataset, seasonId);
   const trendSeries = computeGlobalTrendSeries(season);
+  const lostByOne = computeMultiplesLostByOne(dataset, seasonId);
+
+  const lostByOneShare =
+    lostByOne.multiplesLost > 0 ? lostByOne.total / lostByOne.multiplesLost : null;
+  const topCulprit = lostByOne.byPlayer[0];
 
   const chartData = oddsRanges.map((r) => ({
     label: r.label,
@@ -43,6 +57,57 @@ export function StatsPage() {
   return (
     <div className="space-y-8">
       <PageHeader title={t.pages.stats.title} subtitle={t.pages.stats.subtitle} />
+
+      <section className="space-y-4">
+        <h2 className="text-lg font-semibold tracking-tight">{t.pages.stats.lostByOneTitle}</h2>
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+          <StatCard
+            label={t.kpi.lostByOne}
+            value={String(lostByOne.total)}
+            subtext={
+              lostByOne.multiplesLost > 0
+                ? `${lostByOne.total} of ${lostByOne.multiplesLost} lost multiples (${fmtPct(lostByOneShare)})`
+                : 'No lost multiples yet'
+            }
+            tone={lostByOne.total > 0 ? 'negative' : 'positive'}
+          />
+          <StatCard
+            label={t.kpi.lostByOnePlayers}
+            value={String(lostByOne.byPlayer.length)}
+            subtext={
+              topCulprit ? `Most: ${topCulprit.playerName} (${topCulprit.count})` : 'No players yet'
+            }
+          />
+          <StatCard
+            label={t.kpi.missedReturn}
+            value={fmtEur(lostByOne.totalPotentialReturn)}
+            subtext="Total payout if the 1 red had won"
+            tone={lostByOne.totalPotentialReturn > 0 ? 'negative' : 'default'}
+          />
+        </div>
+
+        {lostByOne.total === 0 ? (
+          <div className="rounded-lg border border-border bg-card p-4 text-sm text-muted-foreground shadow-xs">
+            {t.pages.stats.lostByOneEmpty}
+          </div>
+        ) : (
+          <div className="space-y-6">
+            <div className="space-y-2">
+              <h3 className="text-base font-semibold tracking-tight">
+                {t.pages.stats.lostByOneByPlayerTitle}
+              </h3>
+              <DataTable data={lostByOne.byPlayer} columns={lostByOnePlayerColumns} />
+            </div>
+
+            <div className="space-y-2">
+              <h3 className="text-base font-semibold tracking-tight">
+                {t.pages.stats.lostByOneDetailsTitle}
+              </h3>
+              <DataTable data={lostByOne.items} columns={lostByOneItemColumns} />
+            </div>
+          </div>
+        )}
+      </section>
 
       <div className="grid gap-6 lg:grid-cols-2">
         <section className="rounded-lg border border-border bg-card p-4 shadow-xs">
