@@ -196,8 +196,8 @@
       "odds": 1.97,
       "kickoffAt": null,
       "note": null,
-      "status": "won",
-      "matchResult": "1-0"
+      "matchResult": "1-0",
+      "status": "won"
     },
     {
       "player": "joao-facas",
