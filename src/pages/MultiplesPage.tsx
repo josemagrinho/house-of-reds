@@ -19,10 +19,11 @@ import {
   computeRoundBreakdown,
   indexMasterData,
 } from '@/domain';
-import { t } from '@/i18n';
+import { useT } from '@/i18n';
 import { fmtEur, fmtSignedEur } from '@/lib/format';
 
 export function MultiplesPage() {
+  const t = useT();
   const { dataset, season, seasonId, isLoading, error } = useDataset();
 
   if (isLoading) return <LoadingState />;
@@ -33,7 +34,10 @@ export function MultiplesPage() {
   const rounds = computeRoundBreakdown(dataset, seasonId);
   const master = indexMasterData(dataset);
 
-  const chartData = computeGlobalTrendSeries(season);
+  const chartData = computeGlobalTrendSeries(season).map((pt) => ({
+    ...pt,
+    roundLabel: `${t.common.roundShort}${pt.roundNumber}`,
+  }));
 
   const roundsDesc = [...rounds].reverse();
 
@@ -43,9 +47,9 @@ export function MultiplesPage() {
 
       <section className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         <StatCard
-          label="Multiples W / L"
-          value={`${global.multiplesWon}W / ${global.multiplesLost}L`}
-          subtext={`${global.roundsCount * 2} total · ${global.multiplesLostByOne} lost by 1`}
+          label={t.kpi.multiplesWL}
+          value={`${global.multiplesWon}${t.common.winShort} / ${global.multiplesLost}${t.common.lossShort}`}
+          subtext={`${global.roundsCount * 2} ${t.common.totalWord} · ${global.multiplesLostByOne} ${t.common.lostByOneShort}`}
         />
         <StatCard label={t.kpi.totalStaked} value={fmtEur(global.totalStaked)} />
         <StatCard label={t.kpi.totalReturns} value={fmtEur(global.totalReturns)} tone="positive" />
@@ -64,20 +68,27 @@ export function MultiplesPage() {
           <ResponsiveContainer width="100%" height="100%">
             <ComposedChart data={chartData} margin={{ top: 8, right: 16, left: 4, bottom: 4 }}>
               <CartesianGrid strokeDasharray="3 3" className="stroke-border" />
-              <XAxis dataKey="round" tick={{ fontSize: 12 }} />
+              <XAxis dataKey="roundLabel" tick={{ fontSize: 12 }} />
               <YAxis tick={{ fontSize: 12 }} tickFormatter={(v: number) => `€${v}`} />
               <Tooltip
                 formatter={(value, name) => [
                   typeof value === 'number' ? fmtSignedEur(value) : String(value ?? ''),
-                  name === 'roundProfit' ? 'Round Profit' : 'Cumulative Bankroll',
+                  name === 'roundProfit'
+                    ? t.pages.multiples.roundProfitLabel
+                    : t.pages.multiples.cumulativeBankrollLabel,
                 ]}
               />
               <ReferenceLine y={0} stroke="#888" strokeDasharray="3 3" />
-              <Bar dataKey="roundProfit" name="roundProfit" fill="#94a3b8" fillOpacity={0.45} />
+              <Bar
+                dataKey="roundProfit"
+                name={t.pages.multiples.roundProfitLabel}
+                fill="#94a3b8"
+                fillOpacity={0.45}
+              />
               <Line
                 type="monotone"
                 dataKey="cumulativeProfit"
-                name="cumulativeProfit"
+                name={t.pages.multiples.cumulativeBankrollLabel}
                 stroke="#b91c1c"
                 strokeWidth={2.5}
                 dot={{ r: 3 }}

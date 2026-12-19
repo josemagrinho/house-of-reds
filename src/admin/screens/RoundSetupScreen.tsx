@@ -77,31 +77,33 @@ function ManualDrawPicker({
       </div>
 
       <div className="grid gap-2 sm:grid-cols-2">
-        {players.map((id) => {
-          const current = assignments[id] ?? 'A';
-          return (
-            <div
-              key={id}
-              className="flex items-center justify-between gap-2 rounded-md border border-border bg-card px-3 py-1.5 text-xs"
-            >
-              <span className="truncate font-medium">{playerName(id)}</span>
-              <div className="flex shrink-0 items-center gap-1">
-                {(['A', 'B'] as const).map((letter) => (
-                  <Button
-                    key={letter}
-                    type="button"
-                    size="sm"
-                    variant={current === letter ? 'default' : 'outline'}
-                    onClick={() => onChange(id, letter)}
-                    className="h-7 w-8 px-0 text-xs font-bold"
-                  >
-                    {letter}
-                  </Button>
-                ))}
+        {[...players]
+          .sort((a, b) => playerName(a).localeCompare(playerName(b), 'pt'))
+          .map((id) => {
+            const current = assignments[id] ?? 'A';
+            return (
+              <div
+                key={id}
+                className="flex items-center justify-between gap-2 rounded-md border border-border bg-card px-3 py-1.5 text-xs"
+              >
+                <span className="truncate font-medium">{playerName(id)}</span>
+                <div className="flex shrink-0 items-center gap-1">
+                  {(['A', 'B'] as const).map((letter) => (
+                    <Button
+                      key={letter}
+                      type="button"
+                      size="sm"
+                      variant={current === letter ? 'default' : 'outline'}
+                      onClick={() => onChange(id, letter)}
+                      className="h-7 w-8 px-0 text-xs font-bold"
+                    >
+                      {letter}
+                    </Button>
+                  ))}
+                </div>
               </div>
-            </div>
-          );
-        })}
+            );
+          })}
       </div>
     </div>
   );
@@ -558,9 +560,11 @@ export function RoundSetupScreen({
                 Multiple A ({currentRound.draw.A.length})
               </div>
               <ol className="list-decimal space-y-1 pl-5 text-sm">
-                {currentRound.draw.A.map((id) => (
-                  <li key={id}>{playerName(id)}</li>
-                ))}
+                {[...currentRound.draw.A]
+                  .sort((a, b) => playerName(a).localeCompare(playerName(b), 'pt'))
+                  .map((id) => (
+                    <li key={id}>{playerName(id)}</li>
+                  ))}
               </ol>
             </div>
             <div>
@@ -568,9 +572,11 @@ export function RoundSetupScreen({
                 Multiple B ({currentRound.draw.B.length})
               </div>
               <ol className="list-decimal space-y-1 pl-5 text-sm">
-                {currentRound.draw.B.map((id) => (
-                  <li key={id}>{playerName(id)}</li>
-                ))}
+                {[...currentRound.draw.B]
+                  .sort((a, b) => playerName(a).localeCompare(playerName(b), 'pt'))
+                  .map((id) => (
+                    <li key={id}>{playerName(id)}</li>
+                  ))}
               </ol>
             </div>
           </div>

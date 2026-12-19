@@ -1,3 +1,4 @@
+import { useMemo } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { createColumnHelper } from '@tanstack/react-table';
 import { isActiveTip } from '../../schema';
@@ -7,7 +8,7 @@ import { StatCard } from '@/components/StatCard';
 import { StatusBadge } from '@/components/StatusBadge';
 import { useDataset } from '@/data';
 import { calcWinRate, computeClubBreakdown, formatTipLabel, indexMasterData } from '@/domain';
-import { t } from '@/i18n';
+import { useT, type Translations } from '@/i18n';
 import { fmtOdds, fmtPct } from '@/lib/format';
 
 interface ClubTipperRow {
@@ -27,7 +28,7 @@ interface ClubTipRow {
   roundNumber: number;
   playerSlug: string;
   playerName: string;
-  side: 'Home' | 'Away';
+  side: 'home' | 'away';
   opponentId: string;
   opponentName: string;
   competition: string;
@@ -38,111 +39,122 @@ interface ClubTipRow {
 }
 
 const tipperHelper = createColumnHelper<ClubTipperRow>();
-const tipperColumns = [
-  tipperHelper.accessor('playerName', {
-    header: t.columns.player,
-    cell: (info) => (
-      <Link
-        to={`/players/${info.row.original.playerSlug}`}
-        className="font-medium hover:text-primary hover:underline"
-      >
-        {info.getValue()}
-      </Link>
-    ),
-  }),
-  tipperHelper.accessor('bets', { header: t.columns.bets }),
-  tipperHelper.accessor('home', { header: t.columns.home }),
-  tipperHelper.accessor('away', { header: t.columns.away }),
-  tipperHelper.accessor('greens', {
-    header: t.columns.greens,
-    cell: (info) => (
-      <span className="font-semibold text-emerald-600 dark:text-emerald-400">
-        {info.getValue()}
-      </span>
-    ),
-  }),
-  tipperHelper.accessor('reds', {
-    header: t.columns.reds,
-    cell: (info) => (
-      <span className="font-semibold text-red-600 dark:text-red-400">{info.getValue()}</span>
-    ),
-  }),
-  tipperHelper.accessor('winRate', {
-    header: t.columns.winRate,
-    cell: (info) => fmtPct(info.getValue()),
-  }),
-  tipperHelper.accessor('avgOdds', {
-    header: t.columns.avgOdds,
-    cell: (info) => fmtOdds(info.getValue()),
-  }),
-];
+function getTipperColumns(t: Translations) {
+  return [
+    tipperHelper.accessor('playerName', {
+      header: t.columns.player,
+      cell: (info) => (
+        <Link
+          to={`/players/${info.row.original.playerSlug}`}
+          className="font-medium hover:text-primary hover:underline"
+        >
+          {info.getValue()}
+        </Link>
+      ),
+    }),
+    tipperHelper.accessor('bets', { header: t.columns.bets }),
+    tipperHelper.accessor('home', { header: t.columns.home }),
+    tipperHelper.accessor('away', { header: t.columns.away }),
+    tipperHelper.accessor('greens', {
+      header: t.columns.greens,
+      cell: (info) => (
+        <span className="font-semibold text-emerald-600 dark:text-emerald-400">
+          {info.getValue()}
+        </span>
+      ),
+    }),
+    tipperHelper.accessor('reds', {
+      header: t.columns.reds,
+      cell: (info) => (
+        <span className="font-semibold text-red-600 dark:text-red-400">{info.getValue()}</span>
+      ),
+    }),
+    tipperHelper.accessor('winRate', {
+      header: t.columns.winRate,
+      cell: (info) => fmtPct(info.getValue()),
+    }),
+    tipperHelper.accessor('avgOdds', {
+      header: t.columns.avgOdds,
+      cell: (info) => fmtOdds(info.getValue()),
+    }),
+  ];
+}
 
 const clubTipHelper = createColumnHelper<ClubTipRow>();
-const clubTipColumns = [
-  clubTipHelper.accessor('roundNumber', {
-    header: t.columns.round,
-    cell: (info) => (
-      <Link
-        to={`/rounds/${info.getValue()}`}
-        className="font-medium hover:text-primary hover:underline"
-      >
-        R{info.getValue()}
-      </Link>
-    ),
-  }),
-  clubTipHelper.accessor('playerName', {
-    header: t.columns.player,
-    cell: (info) => (
-      <Link
-        to={`/players/${info.row.original.playerSlug}`}
-        className="font-medium hover:text-primary hover:underline"
-      >
-        {info.getValue()}
-      </Link>
-    ),
-  }),
-  clubTipHelper.accessor('side', { header: 'Side' }),
-  clubTipHelper.accessor('opponentName', {
-    header: 'Opponent',
-    cell: (info) => (
-      <Link
-        to={`/clubs/${info.row.original.opponentId}`}
-        className="hover:text-primary hover:underline"
-      >
-        {info.getValue()}
-      </Link>
-    ),
-  }),
-  clubTipHelper.accessor('competition', {
-    header: t.columns.competition,
-    cell: (info) => <span className="text-muted-foreground">{info.getValue()}</span>,
-  }),
-  clubTipHelper.accessor('tipLabel', {
-    header: t.columns.tip,
-    cell: (info) => (
-      <div className="flex items-center gap-1.5">
-        <span>{info.getValue()}</span>
-        {info.row.original.note ? (
-          <span className="rounded bg-muted px-1.5 py-0.5 text-xs font-medium">
-            {info.row.original.note}
-          </span>
-        ) : null}
-      </div>
-    ),
-  }),
-  clubTipHelper.accessor('odds', {
-    header: t.columns.odds,
-    cell: (info) => <span className="font-semibold">{fmtOdds(info.getValue())}</span>,
-  }),
-  clubTipHelper.accessor('status', {
-    header: t.columns.status,
-    cell: (info) => <StatusBadge status={info.getValue()} />,
-  }),
-];
+function getClubTipColumns(t: Translations) {
+  return [
+    clubTipHelper.accessor('roundNumber', {
+      header: t.columns.round,
+      cell: (info) => (
+        <Link
+          to={`/rounds/${info.getValue()}`}
+          className="font-medium hover:text-primary hover:underline"
+        >
+          {t.common.roundShort}
+          {info.getValue()}
+        </Link>
+      ),
+    }),
+    clubTipHelper.accessor('playerName', {
+      header: t.columns.player,
+      cell: (info) => (
+        <Link
+          to={`/players/${info.row.original.playerSlug}`}
+          className="font-medium hover:text-primary hover:underline"
+        >
+          {info.getValue()}
+        </Link>
+      ),
+    }),
+    clubTipHelper.accessor('side', {
+      header: t.columns.side,
+      cell: (info) => (info.getValue() === 'home' ? t.columns.home : t.columns.away),
+    }),
+    clubTipHelper.accessor('opponentName', {
+      header: t.columns.opponent,
+      cell: (info) => (
+        <Link
+          to={`/clubs/${info.row.original.opponentId}`}
+          className="hover:text-primary hover:underline"
+        >
+          {info.getValue()}
+        </Link>
+      ),
+    }),
+    clubTipHelper.accessor('competition', {
+      header: t.columns.competition,
+      cell: (info) => <span className="text-muted-foreground">{info.getValue()}</span>,
+    }),
+    clubTipHelper.accessor('tipLabel', {
+      header: t.columns.tip,
+      cell: (info) => (
+        <div className="flex items-center gap-1.5">
+          <span>{info.getValue()}</span>
+          {info.row.original.note ? (
+            <span className="rounded bg-muted px-1.5 py-0.5 text-xs font-medium">
+              {info.row.original.note}
+            </span>
+          ) : null}
+        </div>
+      ),
+    }),
+    clubTipHelper.accessor('odds', {
+      header: t.columns.odds,
+      cell: (info) => <span className="font-semibold">{fmtOdds(info.getValue())}</span>,
+    }),
+    clubTipHelper.accessor('status', {
+      header: t.columns.status,
+      cell: (info) => <StatusBadge status={info.getValue()} />,
+    }),
+  ];
+}
 
 export function ClubDetailPage() {
+  const t = useT();
   const { slug } = useParams();
   const { dataset, season, seasonId, isLoading, error } = useDataset();
+  const tipperColumns = useMemo(() => getTipperColumns(t), [t]);
+  const clubTipColumns = useMemo(() => getClubTipColumns(t), [t]);
 
   if (isLoading) return <LoadingState />;
   if (error) return <ErrorState error={error} />;
@@ -180,7 +192,7 @@ export function ClubDetailPage() {
         roundNumber: round.number,
         playerSlug: player?.slug ?? tip.player,
         playerName: player?.name ?? tip.player,
-        side: isHome ? 'Home' : 'Away',
+        side: isHome ? 'home' : 'away',
         opponentId,
         opponentName: master.teamsById.get(opponentId)?.name ?? opponentId,
         competition: master.competitionsById.get(tip.competition)?.name ?? tip.competition,
@@ -232,8 +244,8 @@ export function ClubDetailPage() {
         title={team.name}
         subtitle={
           clubRow
-            ? `${clubRow.bets} bets (${clubRow.home} home / ${clubRow.away} away) · ${clubRow.greens}G / ${clubRow.reds}R`
-            : 'No tips recorded in this season.'
+            ? `${clubRow.bets} ${t.common.betsWord} (${clubRow.home} ${t.common.homeLower} / ${clubRow.away} ${t.common.awayLower}) · ${clubRow.greens}${t.common.greenShort} / ${clubRow.reds}${t.common.redShort}`
+            : t.pages.clubDetail.noTipsInSeason
         }
         backTo="/clubs"
         backLabel={t.nav.clubs}
@@ -243,19 +255,19 @@ export function ClubDetailPage() {
         <section className="grid grid-cols-2 gap-3 lg:grid-cols-4">
           <StatCard
             label={t.kpi.homeAway}
-            value={`${clubRow.home}H / ${clubRow.away}A`}
-            subtext={`${clubRow.bets} total bets`}
+            value={`${clubRow.home}${t.common.homeShort} / ${clubRow.away}${t.common.awayShort}`}
+            subtext={`${clubRow.bets} ${t.common.totalBets}`}
           />
           <StatCard
             label={t.kpi.winRate}
             value={fmtPct(clubRow.winRate)}
-            subtext={`${clubRow.greens}G / ${clubRow.reds}R`}
+            subtext={`${clubRow.greens}${t.common.greenShort} / ${clubRow.reds}${t.common.redShort}`}
             tone="positive"
           />
           <StatCard
             label={t.kpi.avgOdds}
             value={fmtOdds(clubRow.avgOdds)}
-            subtext={`Min ${fmtOdds(clubRow.minOdds)} · Max ${fmtOdds(clubRow.maxOdds)}`}
+            subtext={`${t.common.minLabel} ${fmtOdds(clubRow.minOdds)} · ${t.common.maxLabel} ${fmtOdds(clubRow.maxOdds)}`}
           />
           <StatCard label={t.kpi.bestWonOdd} value={fmtOdds(clubRow.bestWonOdd)} tone="brand" />
         </section>

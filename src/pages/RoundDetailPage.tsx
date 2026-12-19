@@ -5,10 +5,11 @@ import { StatCard } from '@/components/StatCard';
 import { StatusBadge } from '@/components/StatusBadge';
 import { useDataset } from '@/data';
 import { computeRoundBreakdown, indexMasterData } from '@/domain';
-import { t } from '@/i18n';
+import { useT } from '@/i18n';
 import { fmtEur, fmtOdds, fmtPct } from '@/lib/format';
 
 export function RoundDetailPage() {
+  const t = useT();
   const { n } = useParams();
   const { dataset, season, seasonId, isLoading, error } = useDataset();
 
@@ -38,7 +39,7 @@ export function RoundDetailPage() {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <PageHeader
           title={`${t.common.roundPrefix} ${roundSummary.roundNumber}`}
-          subtitle={`${roundSummary.tips} tips · ${roundSummary.won}G / ${roundSummary.lost}R / ${roundSummary.push}P / ${roundSummary.noBet}NB`}
+          subtitle={`${roundSummary.tips} ${t.common.tipsWord} · ${roundSummary.won}${t.common.greenShort} / ${roundSummary.lost}${t.common.redShort} / ${roundSummary.push}${t.common.pushShort} / ${roundSummary.noBet}${t.common.noBetShort}`}
           backTo="/rounds"
           backLabel={t.nav.rounds}
         />
@@ -49,23 +50,23 @@ export function RoundDetailPage() {
         <StatCard
           label={t.kpi.winRate}
           value={fmtPct(roundSummary.winRate)}
-          subtext={`${roundSummary.won}G / ${roundSummary.lost}R`}
+          subtext={`${roundSummary.won}${t.common.greenShort} / ${roundSummary.lost}${t.common.redShort}`}
           tone="positive"
         />
         <StatCard
           label={t.kpi.avgOdds}
           value={fmtOdds(roundSummary.avgOdds)}
-          subtext={`Min ${fmtOdds(roundSummary.minOdds)} · Max ${fmtOdds(roundSummary.maxOdds)}`}
+          subtext={`${t.common.minLabel} ${fmtOdds(roundSummary.minOdds)} · ${t.common.maxLabel} ${fmtOdds(roundSummary.maxOdds)}`}
         />
         <StatCard
           label={t.columns.fines}
           value={fmtEur(roundSummary.fines)}
-          subtext={`${roundSummary.uniqueCompetitions} competitions`}
+          subtext={`${roundSummary.uniqueCompetitions} ${t.common.competitionsWord}`}
         />
         <StatCard
           label={t.kpi.lateFines}
           value={fmtEur(roundSummary.lateFinesAmount)}
-          subtext={`${roundSummary.lateFinesCount} late fine(s)`}
+          subtext={`${roundSummary.lateFinesCount} ${t.pages.roundDetail.lateFinesCountSuffix}`}
           tone={roundSummary.lateFinesCount > 0 ? 'negative' : 'default'}
         />
       </section>

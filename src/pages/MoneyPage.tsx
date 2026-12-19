@@ -1,3 +1,4 @@
+import { useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { createColumnHelper } from '@tanstack/react-table';
 import { DataTable } from '@/components/DataTable';
@@ -5,7 +6,7 @@ import { ErrorState, LoadingState, PageHeader } from '@/components/PageState';
 import { StatCard } from '@/components/StatCard';
 import { useDataset } from '@/data';
 import { calcMoneySummary, indexMasterData, type PlayerMoney } from '@/domain';
-import { t } from '@/i18n';
+import { useT, type Translations } from '@/i18n';
 import { fmtEur } from '@/lib/format';
 
 interface MoneyLedgerRow extends PlayerMoney {
@@ -14,93 +15,91 @@ interface MoneyLedgerRow extends PlayerMoney {
 }
 
 const helper = createColumnHelper<MoneyLedgerRow>();
-const columns = [
-  helper.accessor('playerName', {
-    header: t.columns.player,
-    cell: (info) => (
-      <Link
-        to={`/players/${info.row.original.playerSlug}`}
-        className="font-medium hover:text-primary hover:underline"
-      >
-        {info.getValue()}
-      </Link>
-    ),
-  }),
-  helper.accessor('feesOwed', {
-    header: t.columns.feesOwed,
-    cell: (info) => fmtEur(info.getValue()),
-  }),
-  helper.accessor('feesPaid', {
-    header: t.columns.feesPaid,
-    cell: (info) => fmtEur(info.getValue()),
-  }),
-  helper.accessor('lossFinesOwed', {
-    header: t.columns.lossFinesOwed,
-    cell: (info) => fmtEur(info.getValue()),
-  }),
-  helper.accessor('lossFinesPaid', {
-    header: t.columns.finesPaid,
-    cell: (info) => fmtEur(info.getValue()),
-  }),
-  helper.accessor('pendingDebt', {
-    header: t.columns.pendingDebt,
-    cell: (info) => (
-      <span
-        className={
-          info.getValue() > 0
-            ? 'font-medium text-amber-600 dark:text-amber-400'
-            : 'text-muted-foreground'
-        }
-      >
-        {fmtEur(info.getValue())}
-      </span>
-    ),
-  }),
-  helper.accessor('lateFinesOwed', {
-    header: t.columns.lateFines,
-    cell: (info) =>
-      info.row.original.lateFinesCount > 0
-        ? `${fmtEur(info.getValue())} (${info.row.original.lateFinesCount}×)`
-        : '—',
-  }),
-  helper.accessor('unpaidLateFines', {
-    header: t.columns.unpaidLateFines,
-    cell: (info) => (
-      <span
-        className={
-          info.getValue() > 0
-            ? 'font-medium text-amber-600 dark:text-amber-400'
-            : 'text-muted-foreground'
-        }
-      >
-        {fmtEur(info.getValue())}
-      </span>
-    ),
-  }),
-  helper.accessor('combinedTotalOwed', {
-    header: t.columns.combinedOwed,
-    cell: (info) => (
-      <span
-        className={
-          info.getValue() > 0
-            ? 'font-semibold text-red-600 dark:text-red-400'
-            : 'text-muted-foreground'
-        }
-      >
-        {fmtEur(info.getValue())}
-      </span>
-    ),
-  }),
-];
-
-const KIND_LABELS = {
-  fee: 'Fee',
-  fine: 'Loss fine',
-  late_fine: 'Late fine',
-} as const;
+function getColumns(t: Translations) {
+  return [
+    helper.accessor('playerName', {
+      header: t.columns.player,
+      cell: (info) => (
+        <Link
+          to={`/players/${info.row.original.playerSlug}`}
+          className="font-medium hover:text-primary hover:underline"
+        >
+          {info.getValue()}
+        </Link>
+      ),
+    }),
+    helper.accessor('feesOwed', {
+      header: t.columns.feesOwed,
+      cell: (info) => fmtEur(info.getValue()),
+    }),
+    helper.accessor('feesPaid', {
+      header: t.columns.feesPaid,
+      cell: (info) => fmtEur(info.getValue()),
+    }),
+    helper.accessor('lossFinesOwed', {
+      header: t.columns.lossFinesOwed,
+      cell: (info) => fmtEur(info.getValue()),
+    }),
+    helper.accessor('lossFinesPaid', {
+      header: t.columns.finesPaid,
+      cell: (info) => fmtEur(info.getValue()),
+    }),
+    helper.accessor('pendingDebt', {
+      header: t.columns.pendingDebt,
+      cell: (info) => (
+        <span
+          className={
+            info.getValue() > 0
+              ? 'font-medium text-amber-600 dark:text-amber-400'
+              : 'text-muted-foreground'
+          }
+        >
+          {fmtEur(info.getValue())}
+        </span>
+      ),
+    }),
+    helper.accessor('lateFinesOwed', {
+      header: t.columns.lateFines,
+      cell: (info) =>
+        info.row.original.lateFinesCount > 0
+          ? `${fmtEur(info.getValue())} (${info.row.original.lateFinesCount}×)`
+          : '—',
+    }),
+    helper.accessor('unpaidLateFines', {
+      header: t.columns.unpaidLateFines,
+      cell: (info) => (
+        <span
+          className={
+            info.getValue() > 0
+              ? 'font-medium text-amber-600 dark:text-amber-400'
+              : 'text-muted-foreground'
+          }
+        >
+          {fmtEur(info.getValue())}
+        </span>
+      ),
+    }),
+    helper.accessor('combinedTotalOwed', {
+      header: t.columns.combinedOwed,
+      cell: (info) => (
+        <span
+          className={
+            info.getValue() > 0
+              ? 'font-semibold text-red-600 dark:text-red-400'
+              : 'text-muted-foreground'
+          }
+        >
+          {fmtEur(info.getValue())}
+        </span>
+      ),
+    }),
+  ];
+}
 
 export function MoneyPage() {
+  const t = useT();
   const { dataset, season, isLoading, error } = useDataset();
+  const columns = useMemo(() => getColumns(t), [t]);
 
   if (isLoading) return <LoadingState />;
   if (error) return <ErrorState error={error} />;
@@ -133,36 +132,36 @@ export function MoneyPage() {
         <StatCard
           label={t.kpi.groupBank}
           value={fmtEur(summary.groupBank)}
-          subtext={`of ${fmtEur(summary.totalLossFinesOwed)} total loss fines`}
+          subtext={`${t.common.ofWord} ${fmtEur(summary.totalLossFinesOwed)} ${t.pages.money.totalLossFinesSuffix}`}
           tone="brand"
         />
         <StatCard
           label={t.kpi.paidLateFines}
           value={fmtEur(summary.paidLateFines)}
-          subtext={`${summary.paidLateFinesCount}/${summary.totalLateFinesCount} paid (${fmtEur(summary.totalLateFinesOwed)} total)`}
+          subtext={`${summary.paidLateFinesCount}/${summary.totalLateFinesCount} ${t.common.paidWord} (${fmtEur(summary.totalLateFinesOwed)} ${t.common.totalWord})`}
         />
         <StatCard
           label={t.kpi.combinedBank}
           value={fmtEur(summary.combinedBank)}
-          subtext="Group bank + paid late fines"
+          subtext={t.pages.money.combinedBankSubtext}
           tone="positive"
         />
         <StatCard
           label={t.kpi.pendingDebt}
           value={fmtEur(summary.totalPendingDebt)}
-          subtext={`Fees ${fmtEur(summary.totalUnpaidFees)} + Fines ${fmtEur(summary.totalUnpaidLossFines)}`}
+          subtext={`${t.pages.money.feesPrefix} ${fmtEur(summary.totalUnpaidFees)} + ${t.pages.money.finesPrefix} ${fmtEur(summary.totalUnpaidLossFines)}`}
           tone={summary.totalPendingDebt > 0 ? 'negative' : 'positive'}
         />
         <StatCard
           label={t.kpi.unpaidLateFines}
           value={fmtEur(summary.unpaidLateFines)}
-          subtext={`${summary.unpaidLateFinesCount} unpaid late fine(s)`}
+          subtext={`${summary.unpaidLateFinesCount} ${t.pages.money.unpaidLateFinesSuffix}`}
           tone={summary.unpaidLateFines > 0 ? 'negative' : 'positive'}
         />
         <StatCard
           label={t.kpi.combinedOwed}
           value={fmtEur(summary.totalCombinedOwed)}
-          subtext="Pending debt + unpaid late fines"
+          subtext={t.pages.money.combinedOwedSubtext}
           tone={summary.totalCombinedOwed > 0 ? 'negative' : 'positive'}
         />
       </section>
@@ -203,7 +202,8 @@ export function MoneyPage() {
                       className="flex items-center justify-between text-muted-foreground"
                     >
                       <span>
-                        R{item.roundNumber} · {KIND_LABELS[item.kind]}
+                        {t.common.roundShort}
+                        {item.roundNumber} · {t.paymentKinds[item.kind]}
                       </span>
                       <span className="font-medium text-foreground tabular-nums">
                         {fmtEur(item.amount)}

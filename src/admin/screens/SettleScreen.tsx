@@ -179,90 +179,96 @@ export function SettleScreen({
 
       {/* Per-tip settle buttons */}
       <div className="space-y-2">
-        {workingRound.tips.map((tip) => {
-          const playerName = master.playersById.get(tip.player)?.name ?? tip.player;
-          if (!isActiveTip(tip)) {
+        {[...workingRound.tips]
+          .sort((a, b) => {
+            const nameA = master.playersById.get(a.player)?.name ?? a.player;
+            const nameB = master.playersById.get(b.player)?.name ?? b.player;
+            return nameA.localeCompare(nameB, 'pt');
+          })
+          .map((tip) => {
+            const playerName = master.playersById.get(tip.player)?.name ?? tip.player;
+            if (!isActiveTip(tip)) {
+              return (
+                <div
+                  key={tip.player}
+                  className="flex items-center justify-between rounded-lg border border-border bg-muted/20 px-4 py-2.5 text-xs"
+                >
+                  <span className="font-medium">
+                    [{tip.multiple}] {playerName}
+                  </span>
+                  <StatusBadge status="no_bet" />
+                </div>
+              );
+            }
+
+            const home = master.teamsById.get(tip.home)?.name ?? tip.home;
+            const away = master.teamsById.get(tip.away)?.name ?? tip.away;
+            const label = formatTipLabel(tip, master.marketsById);
+            const fine = calcTipLossFine(tip, seasonDataset.season.rules);
+
             return (
               <div
                 key={tip.player}
-                className="flex items-center justify-between rounded-lg border border-border bg-muted/20 px-4 py-2.5 text-xs"
+                className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-border bg-card px-4 py-3 shadow-xs"
               >
-                <span className="font-medium">
-                  [{tip.multiple}] {playerName}
-                </span>
-                <StatusBadge status="no_bet" />
+                <div className="min-w-0 flex-1 space-y-0.5 text-xs">
+                  <div className="font-semibold text-foreground">
+                    [{tip.multiple}] {playerName} · {home} vs {away}
+                  </div>
+                  <div className="text-muted-foreground">
+                    {label} · <strong className="text-foreground">{fmtOdds(tip.odds)}</strong>
+                    {fine > 0 ? (
+                      <span className="ml-2 font-semibold text-red-600 dark:text-red-400">
+                        Fine: {fmtEur(fine)}
+                      </span>
+                    ) : null}
+                  </div>
+                </div>
+
+                <div className="flex flex-wrap items-center gap-1.5">
+                  <input
+                    type="text"
+                    disabled={isLocked}
+                    value={tip.matchResult ?? ''}
+                    onChange={(e) =>
+                      updateTipMatchMeta(tip.player, {
+                        matchResult: e.target.value.trim() ? e.target.value.trim() : undefined,
+                      })
+                    }
+                    placeholder="Score (2-1)"
+                    aria-label={`Score for ${playerName}`}
+                    className="h-8 w-24 rounded-md border border-input bg-background px-2 text-xs tabular-nums"
+                  />
+                  <input
+                    type="url"
+                    disabled={isLocked}
+                    value={tip.matchUrl ?? ''}
+                    onChange={(e) =>
+                      updateTipMatchMeta(tip.player, {
+                        matchUrl: e.target.value.trim() ? e.target.value.trim() : undefined,
+                      })
+                    }
+                    placeholder="SofaScore URL"
+                    aria-label={`Match link for ${playerName}`}
+                    className="h-8 w-40 rounded-md border border-input bg-background px-2 text-xs"
+                  />
+                  {(['won', 'lost', 'push', 'pending'] as const).map((st) => (
+                    <Button
+                      key={st}
+                      type="button"
+                      size="sm"
+                      disabled={isLocked}
+                      variant={tip.status === st ? 'default' : 'outline'}
+                      onClick={() => setTipStatus(tip.player, st)}
+                      className="h-8 px-2.5 text-xs capitalize"
+                    >
+                      {st}
+                    </Button>
+                  ))}
+                </div>
               </div>
             );
-          }
-
-          const home = master.teamsById.get(tip.home)?.name ?? tip.home;
-          const away = master.teamsById.get(tip.away)?.name ?? tip.away;
-          const label = formatTipLabel(tip, master.marketsById);
-          const fine = calcTipLossFine(tip, seasonDataset.season.rules);
-
-          return (
-            <div
-              key={tip.player}
-              className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-border bg-card px-4 py-3 shadow-xs"
-            >
-              <div className="min-w-0 flex-1 space-y-0.5 text-xs">
-                <div className="font-semibold text-foreground">
-                  [{tip.multiple}] {playerName} · {home} vs {away}
-                </div>
-                <div className="text-muted-foreground">
-                  {label} · <strong className="text-foreground">{fmtOdds(tip.odds)}</strong>
-                  {fine > 0 ? (
-                    <span className="ml-2 font-semibold text-red-600 dark:text-red-400">
-                      Fine: {fmtEur(fine)}
-                    </span>
-                  ) : null}
-                </div>
-              </div>
-
-              <div className="flex flex-wrap items-center gap-1.5">
-                <input
-                  type="text"
-                  disabled={isLocked}
-                  value={tip.matchResult ?? ''}
-                  onChange={(e) =>
-                    updateTipMatchMeta(tip.player, {
-                      matchResult: e.target.value.trim() ? e.target.value.trim() : undefined,
-                    })
-                  }
-                  placeholder="Score (2-1)"
-                  aria-label={`Score for ${playerName}`}
-                  className="h-8 w-24 rounded-md border border-input bg-background px-2 text-xs tabular-nums"
-                />
-                <input
-                  type="url"
-                  disabled={isLocked}
-                  value={tip.matchUrl ?? ''}
-                  onChange={(e) =>
-                    updateTipMatchMeta(tip.player, {
-                      matchUrl: e.target.value.trim() ? e.target.value.trim() : undefined,
-                    })
-                  }
-                  placeholder="SofaScore URL"
-                  aria-label={`Match link for ${playerName}`}
-                  className="h-8 w-40 rounded-md border border-input bg-background px-2 text-xs"
-                />
-                {(['won', 'lost', 'push', 'pending'] as const).map((st) => (
-                  <Button
-                    key={st}
-                    type="button"
-                    size="sm"
-                    disabled={isLocked}
-                    variant={tip.status === st ? 'default' : 'outline'}
-                    onClick={() => setTipStatus(tip.player, st)}
-                    className="h-8 px-2.5 text-xs capitalize"
-                  >
-                    {st}
-                  </Button>
-                ))}
-              </div>
-            </div>
-          );
-        })}
+          })}
       </div>
 
       {!isLocked ? (

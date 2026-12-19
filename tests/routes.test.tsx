@@ -2,47 +2,61 @@ import { resolve } from 'node:path';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { fireEvent, render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
-import { describe, expect, it } from 'vitest';
+import { beforeEach, describe, expect, it } from 'vitest';
 import { App, AppRoutes } from '@/App';
+import type { GitHubApiClient, RepoSnapshot } from '@/admin';
+import { SettleScreen } from '@/admin/screens/SettleScreen';
+import { TipEntryScreen } from '@/admin/screens/TipEntryScreen';
 import { PreloadedDatasetProvider } from '@/data';
+import { I18nProvider, LOCALE_STORAGE_KEY, type Locale } from '@/i18n';
 import { loadAndValidateDataDir } from '../scripts/validate';
 
 const dataDir = resolve(import.meta.dirname, '..', 'data');
 const { dataset } = loadAndValidateDataDir(dataDir);
 
-function renderAt(path: string) {
+function renderAt(path: string, initialLocale?: Locale) {
   const queryClient = new QueryClient({
     defaultOptions: { queries: { retry: false } },
   });
   return render(
-    <QueryClientProvider client={queryClient}>
-      <PreloadedDatasetProvider dataset={dataset!}>
-        <MemoryRouter initialEntries={[path]}>
-          <AppRoutes />
-        </MemoryRouter>
-      </PreloadedDatasetProvider>
-    </QueryClientProvider>,
+    <I18nProvider initialLocale={initialLocale}>
+      <QueryClientProvider client={queryClient}>
+        <PreloadedDatasetProvider dataset={dataset!}>
+          <MemoryRouter initialEntries={[path]}>
+            <AppRoutes />
+          </MemoryRouter>
+        </PreloadedDatasetProvider>
+      </QueryClientProvider>
+    </I18nProvider>,
   );
 }
 
 describe('App routes, shell, and public pages (Season 4)', () => {
+  beforeEach(() => {
+    window.localStorage.clear();
+  });
+
   it.each([
-    { path: '/', heading: 'Dashboard', expectedText: 'Group Bank' },
-    { path: '/players', heading: 'Players', expectedText: 'José Magrinho' },
-    { path: '/players/jose-magrinho', heading: 'José Magrinho', expectedText: 'Form (Last 5)' },
-    { path: '/clubs', heading: 'Clubs', expectedText: 'Sporting CP' },
-    { path: '/clubs/sporting-cp', heading: 'Sporting CP', expectedText: 'Who Tipped This Club' },
-    { path: '/tips', heading: 'Tips Explorer', expectedText: 'Showing' },
-    { path: '/multiples', heading: 'Multiples', expectedText: 'Boosted' },
-    { path: '/rounds', heading: 'Rounds', expectedText: 'Round 1' },
-    { path: '/rounds/1', heading: 'Round 1', expectedText: '19.49' },
-    { path: '/rounds/19', heading: 'Round 19', expectedText: 'Round 19' },
-    { path: '/stats', heading: 'Overall Stats', expectedText: 'By Market' },
-    { path: '/money', heading: 'Money', expectedText: 'Combined Bank' },
+    { path: '/', heading: 'Painel', expectedText: 'Banco do Grupo' },
+    { path: '/players', heading: 'Jogadores', expectedText: 'José Magrinho' },
+    { path: '/players/jose-magrinho', heading: 'José Magrinho', expectedText: 'Forma (Últimas 5)' },
+    { path: '/clubs', heading: 'Clubes', expectedText: 'Sporting CP' },
+    {
+      path: '/clubs/sporting-cp',
+      heading: 'Sporting CP',
+      expectedText: 'Quem Apostou Neste Clube',
+    },
+    { path: '/tips', heading: 'Explorador de Tips', expectedText: 'A mostrar' },
+    { path: '/multiples', heading: 'Múltiplas', expectedText: 'Com Boost' },
+    { path: '/rounds', heading: 'Jornadas', expectedText: 'Jornada 1' },
+    { path: '/rounds/1', heading: 'Jornada 1', expectedText: '19.49' },
+    { path: '/rounds/19', heading: 'Jornada 19', expectedText: 'Jornada 19' },
+    { path: '/stats', heading: 'Estatísticas Gerais', expectedText: 'Por Mercado' },
+    { path: '/money', heading: 'Contas', expectedText: 'Banco Combinado' },
     { path: '/admin', heading: 'Admin', expectedText: 'Personal Access Token' },
-    { path: '/admin/draw', heading: 'Admin', expectedText: 'Sign in' },
-    { path: '/does-not-exist', heading: 'Page Not Found' },
-  ])('renders $path -> $heading', ({ path, heading, expectedText }) => {
+    { path: '/admin/draw', heading: 'Admin', expectedText: 'Entrar' },
+    { path: '/does-not-exist', heading: 'Página Não Encontrada' },
+  ])('renders $path -> $heading (Portuguese default)', ({ path, heading, expectedText }) => {
     renderAt(path);
     expect(screen.getByRole('heading', { level: 1, name: heading })).toBeInTheDocument();
     if (expectedText) {
@@ -50,18 +64,18 @@ describe('App routes, shell, and public pages (Season 4)', () => {
     }
   });
 
-  it('renders all primary navigation links in the header', () => {
+  it('renders all primary navigation links in the header in Portuguese by default', () => {
     renderAt('/');
-    const nav = screen.getByRole('navigation', { name: 'Primary navigation' });
+    const nav = screen.getByRole('navigation', { name: 'Navegação principal' });
     const labels = [
-      'Dashboard',
-      'Players',
-      'Clubs',
+      'Painel',
+      'Jogadores',
+      'Clubes',
       'Tips',
-      'Multiples',
-      'Rounds',
-      'Stats',
-      'Money',
+      'Múltiplas',
+      'Jornadas',
+      'Estatísticas',
+      'Contas',
       'Admin',
     ];
     for (const label of labels) {
@@ -71,40 +85,136 @@ describe('App routes, shell, and public pages (Season 4)', () => {
 
   it('opens mobile navigation sheet and navigates on link click', () => {
     renderAt('/');
-    const menuButton = screen.getByRole('button', { name: 'Open navigation menu' });
+    const menuButton = screen.getByRole('button', { name: 'Abrir menu de navegação' });
     fireEvent.click(menuButton);
 
-    const mobileNav = screen.getByRole('navigation', { name: 'Mobile navigation' });
+    const mobileNav = screen.getByRole('navigation', { name: 'Navegação móvel' });
     expect(mobileNav).toBeInTheDocument();
 
     const moneyLink = mobileNav.querySelector('a[href="/money"]');
     expect(moneyLink).not.toBeNull();
     fireEvent.click(moneyLink!);
 
-    expect(screen.getByRole('heading', { level: 1, name: 'Money' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 1, name: 'Contas' })).toBeInTheDocument();
   });
 
-  it('uses HashRouter at root App', () => {
+  it('uses HashRouter at root App with Portuguese default', () => {
     window.location.hash = '#/multiples';
     render(<App preloadedDataset={dataset!} />);
-    expect(screen.getByRole('heading', { level: 1, name: 'Multiples' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 1, name: 'Múltiplas' })).toBeInTheDocument();
+  });
+
+  it('switches UI between Portuguese and English while keeping dataset values unchanged', () => {
+    renderAt('/stats');
+
+    const ptBtn = screen.getByRole('button', { name: 'PT' });
+    const enBtn = screen.getByRole('button', { name: 'EN' });
+
+    // Default is Portuguese
+    expect(ptBtn).toHaveAttribute('aria-pressed', 'true');
+    expect(enBtn).toHaveAttribute('aria-pressed', 'false');
+    expect(document.documentElement.lang).toBe('pt');
+    expect(
+      screen.getByRole('heading', { level: 1, name: 'Estatísticas Gerais' }),
+    ).toBeInTheDocument();
+    expect(screen.getAllByText('Resultado').length).toBeGreaterThan(0);
+
+    // Switch to English
+    fireEvent.click(enBtn);
+    expect(enBtn).toHaveAttribute('aria-pressed', 'true');
+    expect(ptBtn).toHaveAttribute('aria-pressed', 'false');
+    expect(document.documentElement.lang).toBe('en');
+    expect(window.localStorage.getItem(LOCALE_STORAGE_KEY)).toBe('en');
+    expect(screen.getByRole('heading', { level: 1, name: 'Overall Stats' })).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', { level: 2, name: 'Multiples Lost by 1 Game' }),
+    ).toBeInTheDocument();
+    // Market data label remains unchanged
+    expect(screen.getAllByText('Resultado').length).toBeGreaterThan(0);
+
+    // Switch back to Portuguese
+    fireEvent.click(ptBtn);
+    expect(ptBtn).toHaveAttribute('aria-pressed', 'true');
+    expect(document.documentElement.lang).toBe('pt');
+    expect(window.localStorage.getItem(LOCALE_STORAGE_KEY)).toBe('pt');
+    expect(
+      screen.getByRole('heading', { level: 1, name: 'Estatísticas Gerais' }),
+    ).toBeInTheDocument();
   });
 
   it('renders multiples lost by 1 game on Overall Stats and Player Detail pages', () => {
     const { unmount } = renderAt('/stats');
     expect(
-      screen.getByRole('heading', { level: 2, name: 'Multiples Lost by 1 Game' }),
+      screen.getByRole('heading', { level: 2, name: 'Múltiplas Perdidas por 1 Jogo' }),
     ).toBeInTheDocument();
     expect(
-      screen.getByRole('heading', { level: 3, name: 'Sole Losing Tip by Player' }),
+      screen.getByRole('heading', { level: 3, name: 'Única Tip Perdida por Jogador' }),
     ).toBeInTheDocument();
     expect(screen.getAllByText('João Ovelheira').length).toBeGreaterThan(0);
     unmount();
 
     renderAt('/players/joao-ovelheira');
-    expect(screen.getByText('Multiples Lost by 1')).toBeInTheDocument();
+    expect(screen.getByText('Múltiplas Perdidas por 1')).toBeInTheDocument();
     expect(
-      screen.getByRole('heading', { level: 2, name: 'Multiples Lost by 1 Game' }),
+      screen.getByRole('heading', { level: 2, name: 'Múltiplas Perdidas por 1 Jogo' }),
     ).toBeInTheDocument();
+  });
+
+  it('orders players alphabetically on TipEntryScreen and SettleScreen', () => {
+    const s4 = dataset!.seasons[0]!;
+    const expectedOrder = [...s4.season.players]
+      .map((id) => dataset!.players.players.find((p) => p.id === id)?.name ?? id)
+      .sort((a, b) => a.localeCompare(b, 'pt'));
+
+    const stubClient = {} as GitHubApiClient;
+    const stubSnapshot: RepoSnapshot = {
+      headSha: 'abc1234',
+      files: {},
+      dataset: dataset!,
+      errors: [],
+      warnings: [],
+    };
+
+    const { unmount } = render(
+      <I18nProvider>
+        <TipEntryScreen
+          client={stubClient}
+          snapshot={stubSnapshot}
+          dataset={dataset!}
+          seasonDataset={s4}
+          onCommitted={() => {}}
+          onReload={() => {}}
+          isReloading={false}
+        />
+      </I18nProvider>,
+    );
+
+    const multipleGroups = screen.getAllByRole('group', { name: /^Multiple for / });
+    const tipEntryNames = multipleGroups.map((el) =>
+      (el.getAttribute('aria-label') ?? '').replace(/^Multiple for /, ''),
+    );
+    expect(tipEntryNames).toEqual(expectedOrder);
+    unmount();
+
+    render(
+      <I18nProvider>
+        <SettleScreen
+          client={stubClient}
+          snapshot={stubSnapshot}
+          dataset={dataset!}
+          seasonDataset={s4}
+          onCommitted={() => {}}
+          onReload={() => {}}
+          isReloading={false}
+        />
+      </I18nProvider>,
+    );
+
+    const settleRows = screen.getAllByText(/^\[(A|B)\]\s/);
+    const settleNames = settleRows.map((el) => {
+      const text = el.textContent ?? '';
+      return text.replace(/^\[(A|B)\]\s/, '').split(' · ')[0]!;
+    });
+    expect(settleNames).toEqual(expectedOrder);
   });
 });

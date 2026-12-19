@@ -1,13 +1,14 @@
 import { Link } from 'react-router-dom';
 import { PagePlaceholder } from '@/components/PagePlaceholder';
 import { Button } from '@/components/ui/button';
-import { en } from '@/i18n';
+import { useT } from '@/i18n';
 
 export function NotFoundPage() {
+  const t = useT();
   return (
-    <PagePlaceholder title={en.pages.notFound.title} description={en.pages.notFound.placeholder}>
+    <PagePlaceholder title={t.pages.notFound.title} description={t.pages.notFound.placeholder}>
       <Button asChild variant="outline">
-        <Link to="/">{en.pages.notFound.backToDashboard}</Link>
+        <Link to="/">{t.pages.notFound.backToDashboard}</Link>
       </Button>
     </PagePlaceholder>
   );

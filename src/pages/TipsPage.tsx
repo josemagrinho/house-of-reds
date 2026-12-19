@@ -8,7 +8,7 @@ import { StatusBadge } from '@/components/StatusBadge';
 import { Button } from '@/components/ui/button';
 import { useDataset } from '@/data';
 import { formatTipLabel, indexMasterData } from '@/domain';
-import { t } from '@/i18n';
+import { useT, type Translations } from '@/i18n';
 import { fmtOdds } from '@/lib/format';
 
 interface ExplorerTipRow {
@@ -31,78 +31,83 @@ interface ExplorerTipRow {
 }
 
 const helper = createColumnHelper<ExplorerTipRow>();
-const columns = [
-  helper.accessor('roundNumber', {
-    header: t.columns.round,
-    cell: (info) => (
-      <Link
-        to={`/rounds/${info.getValue()}`}
-        className="font-medium hover:text-primary hover:underline"
-      >
-        R{info.getValue()}
-      </Link>
-    ),
-  }),
-  helper.accessor('multiple', { header: t.columns.multiple }),
-  helper.accessor('playerName', {
-    header: t.columns.player,
-    cell: (info) => (
-      <Link
-        to={`/players/${info.row.original.playerSlug}`}
-        className="font-medium hover:text-primary hover:underline"
-      >
-        {info.getValue()}
-      </Link>
-    ),
-  }),
-  helper.accessor('competitionName', {
-    header: t.columns.competition,
-    cell: (info) => <span className="text-muted-foreground">{info.getValue() || '—'}</span>,
-  }),
-  helper.display({
-    id: 'match',
-    header: t.columns.match,
-    cell: ({ row }) => {
-      const r = row.original;
-      if (!r.homeId || !r.awayId) return <span className="text-muted-foreground">—</span>;
-      return (
-        <span>
-          <Link to={`/clubs/${r.homeId}`} className="hover:text-primary hover:underline">
-            {r.homeName}
-          </Link>
-          {' vs '}
-          <Link to={`/clubs/${r.awayId}`} className="hover:text-primary hover:underline">
-            {r.awayName}
-          </Link>
-        </span>
-      );
-    },
-  }),
-  helper.accessor('tipLabel', {
-    header: t.columns.tip,
-    cell: (info) => (
-      <div className="flex items-center gap-1.5">
-        <span>{info.getValue()}</span>
-        {info.row.original.note ? (
-          <span className="rounded bg-muted px-1.5 py-0.5 text-xs font-medium">
-            {info.row.original.note}
+function getColumns(t: Translations) {
+  return [
+    helper.accessor('roundNumber', {
+      header: t.columns.round,
+      cell: (info) => (
+        <Link
+          to={`/rounds/${info.getValue()}`}
+          className="font-medium hover:text-primary hover:underline"
+        >
+          {t.common.roundShort}
+          {info.getValue()}
+        </Link>
+      ),
+    }),
+    helper.accessor('multiple', { header: t.columns.multiple }),
+    helper.accessor('playerName', {
+      header: t.columns.player,
+      cell: (info) => (
+        <Link
+          to={`/players/${info.row.original.playerSlug}`}
+          className="font-medium hover:text-primary hover:underline"
+        >
+          {info.getValue()}
+        </Link>
+      ),
+    }),
+    helper.accessor('competitionName', {
+      header: t.columns.competition,
+      cell: (info) => <span className="text-muted-foreground">{info.getValue() || '—'}</span>,
+    }),
+    helper.display({
+      id: 'match',
+      header: t.columns.match,
+      cell: ({ row }) => {
+        const r = row.original;
+        if (!r.homeId || !r.awayId) return <span className="text-muted-foreground">—</span>;
+        return (
+          <span>
+            <Link to={`/clubs/${r.homeId}`} className="hover:text-primary hover:underline">
+              {r.homeName}
+            </Link>
+            {` ${t.common.vs} `}
+            <Link to={`/clubs/${r.awayId}`} className="hover:text-primary hover:underline">
+              {r.awayName}
+            </Link>
           </span>
-        ) : null}
-      </div>
-    ),
-  }),
-  helper.accessor('odds', {
-    header: t.columns.odds,
-    cell: (info) => <span className="font-semibold">{fmtOdds(info.getValue())}</span>,
-  }),
-  helper.accessor('status', {
-    header: t.columns.status,
-    cell: (info) => <StatusBadge status={info.getValue()} />,
-  }),
-];
+        );
+      },
+    }),
+    helper.accessor('tipLabel', {
+      header: t.columns.tip,
+      cell: (info) => (
+        <div className="flex items-center gap-1.5">
+          <span>{info.getValue()}</span>
+          {info.row.original.note ? (
+            <span className="rounded bg-muted px-1.5 py-0.5 text-xs font-medium">
+              {info.row.original.note}
+            </span>
+          ) : null}
+        </div>
+      ),
+    }),
+    helper.accessor('odds', {
+      header: t.columns.odds,
+      cell: (info) => <span className="font-semibold">{fmtOdds(info.getValue())}</span>,
+    }),
+    helper.accessor('status', {
+      header: t.columns.status,
+      cell: (info) => <StatusBadge status={info.getValue()} />,
+    }),
+  ];
+}
 
 export function TipsPage() {
+  const t = useT();
   const { dataset, season, isLoading, error } = useDataset();
+  const columns = useMemo(() => getColumns(t), [t]);
 
   const [roundFilter, setRoundFilter] = useState('');
   const [playerFilter, setPlayerFilter] = useState('');
@@ -163,7 +168,7 @@ export function TipsPage() {
       }
     }
     return out;
-  }, [dataset, season]);
+  }, [dataset, season, t.common.noBet]);
 
   const filteredRows = useMemo(() => {
     const minVal = minOdds.trim() ? Number(minOdds) : null;
@@ -255,11 +260,13 @@ export function TipsPage() {
               className={selectClass}
             >
               <option value="">{t.common.all}</option>
-              {dataset.players.players.map((p) => (
-                <option key={p.id} value={p.id}>
-                  {p.name}
-                </option>
-              ))}
+              {[...dataset.players.players]
+                .sort((a, b) => a.name.localeCompare(b.name, 'pt'))
+                .map((p) => (
+                  <option key={p.id} value={p.id}>
+                    {p.name}
+                  </option>
+                ))}
             </select>
           </label>
 
@@ -335,7 +342,7 @@ export function TipsPage() {
               min="1"
               value={minOdds}
               onChange={(e) => setMinOdds(e.target.value)}
-              placeholder="e.g. 1.50"
+              placeholder={t.pages.tips.minOddsPlaceholder}
               className={selectClass}
             />
           </label>
@@ -348,7 +355,7 @@ export function TipsPage() {
               min="1"
               value={maxOdds}
               onChange={(e) => setMaxOdds(e.target.value)}
-              placeholder="e.g. 3.00"
+              placeholder={t.pages.tips.maxOddsPlaceholder}
               className={selectClass}
             />
           </label>
@@ -372,7 +379,7 @@ export function TipsPage() {
         data={filteredRows}
         columns={columns}
         searchable
-        searchPlaceholder="Search tips, teams, notes…"
+        searchPlaceholder={t.pages.tips.searchPlaceholder}
       />
     </div>
   );

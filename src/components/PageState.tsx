@@ -1,18 +1,21 @@
 import { Link } from 'react-router-dom';
 import { ArrowLeft } from 'lucide-react';
-import { t } from '@/i18n';
+import { useT } from '@/i18n';
 
 export function PageHeader({
   title,
   subtitle,
   backTo,
-  backLabel = t.common.back,
+  backLabel,
 }: {
   title: string;
   subtitle?: string;
   backTo?: string;
   backLabel?: string;
 }) {
+  const t = useT();
+  const resolvedBackLabel = backLabel ?? t.common.back;
+
   return (
     <div className="space-y-1">
       {backTo ? (
@@ -21,7 +24,7 @@ export function PageHeader({
           className="inline-flex items-center gap-1 text-xs font-medium text-muted-foreground hover:text-foreground"
         >
           <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
-          {backLabel}
+          {resolvedBackLabel}
         </Link>
       ) : null}
       <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">{title}</h1>
@@ -31,6 +34,7 @@ export function PageHeader({
 }
 
 export function LoadingState() {
+  const t = useT();
   return (
     <div className="space-y-4 py-6" role="status" aria-live="polite">
       <div className="h-8 w-48 animate-pulse rounded-md bg-muted" />
@@ -46,6 +50,7 @@ export function LoadingState() {
 }
 
 export function ErrorState({ error }: { error: Error }) {
+  const t = useT();
   return (
     <div className="rounded-lg border border-destructive/40 bg-destructive/5 p-6">
       <h2 className="text-base font-semibold text-destructive">{t.common.errorTitle}</h2>
@@ -57,12 +62,15 @@ export function ErrorState({ error }: { error: Error }) {
 export function NotFoundBlock({
   message,
   backTo,
-  backLabel = t.common.back,
+  backLabel,
 }: {
   message: string;
   backTo: string;
   backLabel?: string;
 }) {
+  const t = useT();
+  const resolvedBackLabel = backLabel ?? t.common.back;
+
   return (
     <div className="space-y-3 rounded-lg border border-border bg-card p-6">
       <p className="text-sm text-muted-foreground">{message}</p>
@@ -71,7 +79,7 @@ export function NotFoundBlock({
         className="inline-flex items-center gap-1 text-sm font-medium text-primary hover:underline"
       >
         <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-        {backLabel}
+        {resolvedBackLabel}
       </Link>
     </div>
   );

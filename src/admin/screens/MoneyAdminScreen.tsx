@@ -60,9 +60,6 @@ export function MoneyAdminScreen({
 
   const visiblePlayers = useMemo(() => {
     const sorted = [...summary.players].sort((a, b) => {
-      if (b.combinedTotalOwed !== a.combinedTotalOwed) {
-        return b.combinedTotalOwed - a.combinedTotalOwed;
-      }
       const nameA = master.playersById.get(a.playerId)?.name ?? a.playerId;
       const nameB = master.playersById.get(b.playerId)?.name ?? b.playerId;
       return nameA.localeCompare(nameB, 'pt');

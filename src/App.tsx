@@ -4,6 +4,7 @@ import { HashRouter, Route, Routes } from 'react-router-dom';
 import type { Dataset } from '../schema';
 import { AppShell } from '@/components/AppShell';
 import { PreloadedDatasetProvider } from '@/data';
+import { I18nProvider, type Locale } from '@/i18n';
 import {
   AdminPage,
   ClubDetailPage,
@@ -46,7 +47,10 @@ export function AppRoutes() {
   );
 }
 
-export function App({ preloadedDataset }: { preloadedDataset?: Dataset } = {}) {
+export function App({
+  preloadedDataset,
+  initialLocale,
+}: { preloadedDataset?: Dataset; initialLocale?: Locale } = {}) {
   const [queryClient] = useState(
     () =>
       new QueryClient({
@@ -66,13 +70,15 @@ export function App({ preloadedDataset }: { preloadedDataset?: Dataset } = {}) {
   );
 
   return (
-    <QueryClientProvider client={queryClient}>
-      {preloadedDataset ? (
-        <PreloadedDatasetProvider dataset={preloadedDataset}>{router}</PreloadedDatasetProvider>
-      ) : (
-        router
-      )}
-    </QueryClientProvider>
+    <I18nProvider initialLocale={initialLocale}>
+      <QueryClientProvider client={queryClient}>
+        {preloadedDataset ? (
+          <PreloadedDatasetProvider dataset={preloadedDataset}>{router}</PreloadedDatasetProvider>
+        ) : (
+          router
+        )}
+      </QueryClientProvider>
+    </I18nProvider>
   );
 }
 

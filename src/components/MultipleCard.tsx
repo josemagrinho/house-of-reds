@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import { ExternalLink } from 'lucide-react';
 import { isActiveTip } from '../../schema';
 import { formatTipLabel, type MasterIndex, type MultipleOutcome } from '@/domain';
-import { t } from '@/i18n';
+import { useT } from '@/i18n';
 import { fmtEur, fmtOdds, fmtSignedEur } from '@/lib/format';
 import { BoostBadge, StatusBadge } from './StatusBadge';
 
@@ -15,6 +15,7 @@ export function MultipleCard({
   master: MasterIndex;
   showRoundLink?: boolean;
 }) {
+  const t = useT();
   return (
     <div className="flex flex-col rounded-lg border border-border bg-card shadow-xs">
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border bg-muted/30 px-4 py-3">
@@ -43,7 +44,7 @@ export function MultipleCard({
             <strong className="text-foreground">{fmtOdds(outcome.effectiveOdds)}</strong>
           </span>
           <span>
-            <span className="text-muted-foreground">Ret: </span>
+            <span className="text-muted-foreground">{t.common.retShort}: </span>
             <strong className="text-foreground">{fmtEur(outcome.returnAmount)}</strong>
           </span>
           <span
@@ -127,10 +128,10 @@ export function MultipleCard({
                       href={tip.matchUrl}
                       target="_blank"
                       rel="noreferrer"
-                      title="Open match link (SofaScore)"
+                      title={t.common.openMatchLink}
                       className="inline-flex items-center gap-0.5 text-[11px] font-medium text-primary hover:underline"
                     >
-                      Match
+                      {t.common.matchLinkLabel}
                       <ExternalLink className="h-3 w-3" />
                     </a>
                   ) : null}

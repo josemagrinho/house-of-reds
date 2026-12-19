@@ -1,5 +1,5 @@
 import { Zap } from 'lucide-react';
-import { t } from '@/i18n';
+import { useT } from '@/i18n';
 import { cn } from '@/lib/utils';
 
 type BadgeStatus =
@@ -19,6 +19,7 @@ const STATUS_STYLES: Record<BadgeStatus, string> = {
 };
 
 export function StatusBadge({ status, className }: { status: BadgeStatus; className?: string }) {
+  const t = useT();
   return (
     <span
       className={cn(
@@ -33,6 +34,7 @@ export function StatusBadge({ status, className }: { status: BadgeStatus; classN
 }
 
 export function BoostBadge({ rawOdds, reason }: { rawOdds: number; reason: string | null }) {
+  const t = useT();
   const title = `${t.common.rawOdds}: ${rawOdds.toFixed(2)}${reason ? ` — ${reason}` : ''}`;
   return (
     <span

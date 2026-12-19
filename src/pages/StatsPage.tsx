@@ -1,3 +1,4 @@
+import { useMemo } from 'react';
 import {
   Bar,
   BarChart,
@@ -10,11 +11,11 @@ import {
   YAxis,
 } from 'recharts';
 import {
-  competitionColumns,
-  lostByOneItemColumns,
-  lostByOnePlayerColumns,
-  marketColumns,
-  oddsRangeColumns,
+  getCompetitionColumns,
+  getLostByOneItemColumns,
+  getLostByOnePlayerColumns,
+  getMarketColumns,
+  getOddsRangeColumns,
 } from '@/components/BreakdownColumns';
 import { DataTable } from '@/components/DataTable';
 import { ErrorState, LoadingState, PageHeader } from '@/components/PageState';
@@ -27,11 +28,18 @@ import {
   computeMultiplesLostByOne,
   computeOddsRangeBreakdown,
 } from '@/domain';
-import { t } from '@/i18n';
+import { useT } from '@/i18n';
 import { fmtEur, fmtPct } from '@/lib/format';
 
 export function StatsPage() {
+  const t = useT();
   const { dataset, season, seasonId, isLoading, error } = useDataset();
+
+  const marketColumns = useMemo(() => getMarketColumns(t), [t]);
+  const competitionColumns = useMemo(() => getCompetitionColumns(t), [t]);
+  const oddsRangeColumns = useMemo(() => getOddsRangeColumns(t), [t]);
+  const lostByOnePlayerColumns = useMemo(() => getLostByOnePlayerColumns(t), [t]);
+  const lostByOneItemColumns = useMemo(() => getLostByOneItemColumns(t), [t]);
 
   if (isLoading) return <LoadingState />;
   if (error) return <ErrorState error={error} />;
@@ -40,7 +48,10 @@ export function StatsPage() {
   const markets = computeMarketBreakdown(dataset, seasonId);
   const competitions = computeCompetitionBreakdown(dataset, seasonId);
   const oddsRanges = computeOddsRangeBreakdown(dataset, seasonId);
-  const trendSeries = computeGlobalTrendSeries(season);
+  const trendSeries = computeGlobalTrendSeries(season).map((pt) => ({
+    ...pt,
+    roundLabel: `${t.common.roundShort}${pt.roundNumber}`,
+  }));
   const lostByOne = computeMultiplesLostByOne(dataset, seasonId);
 
   const lostByOneShare =
@@ -66,8 +77,8 @@ export function StatsPage() {
             value={String(lostByOne.total)}
             subtext={
               lostByOne.multiplesLost > 0
-                ? `${lostByOne.total} of ${lostByOne.multiplesLost} lost multiples (${fmtPct(lostByOneShare)})`
-                : 'No lost multiples yet'
+                ? `${lostByOne.total} ${t.common.ofWord} ${lostByOne.multiplesLost} ${t.pages.stats.lostMultiplesSuffix} (${fmtPct(lostByOneShare)})`
+                : t.pages.stats.noLostMultiplesYet
             }
             tone={lostByOne.total > 0 ? 'negative' : 'positive'}
           />
@@ -75,13 +86,15 @@ export function StatsPage() {
             label={t.kpi.lostByOnePlayers}
             value={String(lostByOne.byPlayer.length)}
             subtext={
-              topCulprit ? `Most: ${topCulprit.playerName} (${topCulprit.count})` : 'No players yet'
+              topCulprit
+                ? `${t.pages.stats.mostPrefix}: ${topCulprit.playerName} (${topCulprit.count})`
+                : t.pages.stats.noPlayersYet
             }
           />
           <StatCard
             label={t.kpi.missedReturn}
             value={fmtEur(lostByOne.totalPotentialReturn)}
-            subtext="Total payout if the 1 red had won"
+            subtext={t.pages.stats.missedReturnSubtext}
             tone={lostByOne.totalPotentialReturn > 0 ? 'negative' : 'default'}
           />
         </div>
@@ -121,8 +134,8 @@ export function StatsPage() {
                 <XAxis dataKey="label" tick={{ fontSize: 12 }} />
                 <YAxis tick={{ fontSize: 12 }} />
                 <Tooltip />
-                <Bar dataKey="greens" name="Greens" stackId="a" fill="#10b981" />
-                <Bar dataKey="reds" name="Reds" stackId="a" fill="#ef4444" />
+                <Bar dataKey="greens" name={t.columns.greens} stackId="a" fill="#10b981" />
+                <Bar dataKey="reds" name={t.columns.reds} stackId="a" fill="#ef4444" />
               </BarChart>
             </ResponsiveContainer>
           </div>
@@ -130,13 +143,13 @@ export function StatsPage() {
 
         <section className="rounded-lg border border-border bg-card p-4 shadow-xs">
           <h2 className="mb-4 text-base font-semibold tracking-tight">
-            Group Cumulative Win Rate Over Rounds (%)
+            {t.pages.stats.groupWinRateChartTitle}
           </h2>
           <div className="h-64 w-full">
             <ResponsiveContainer width="100%" height="100%">
               <LineChart data={trendSeries} margin={{ top: 8, right: 16, left: 0, bottom: 4 }}>
                 <CartesianGrid strokeDasharray="3 3" className="stroke-border" />
-                <XAxis dataKey="round" tick={{ fontSize: 12 }} />
+                <XAxis dataKey="roundLabel" tick={{ fontSize: 12 }} />
                 <YAxis
                   domain={[0, 100]}
                   tick={{ fontSize: 12 }}
@@ -145,7 +158,9 @@ export function StatsPage() {
                 <Tooltip
                   formatter={(value, name) => [
                     typeof value === 'number' ? `${value.toFixed(1)}%` : String(value ?? ''),
-                    name === 'cumulativeWinRatePct' ? 'Cumulative Win %' : 'Round Win %',
+                    name === 'cumulativeWinRatePct'
+                      ? t.pages.stats.cumulativeWinPctLabel
+                      : t.pages.stats.roundWinPctLabel,
                   ]}
                 />
                 <Line
@@ -180,7 +195,7 @@ export function StatsPage() {
           data={markets}
           columns={marketColumns}
           searchable
-          searchPlaceholder="Search markets…"
+          searchPlaceholder={t.pages.stats.searchMarketsPlaceholder}
         />
       </section>
 
@@ -190,7 +205,7 @@ export function StatsPage() {
           data={competitions}
           columns={competitionColumns}
           searchable
-          searchPlaceholder="Search competitions…"
+          searchPlaceholder={t.pages.stats.searchCompetitionsPlaceholder}
         />
       </section>
     </div>

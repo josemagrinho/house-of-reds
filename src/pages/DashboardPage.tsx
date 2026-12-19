@@ -1,6 +1,7 @@
+import { useMemo } from 'react';
 import { Link } from 'react-router-dom';
+import { getLeaderboardColumns } from '@/components/BreakdownColumns';
 import { DataTable } from '@/components/DataTable';
-import { leaderboardColumns } from '@/components/BreakdownColumns';
 import { MultipleCard } from '@/components/MultipleCard';
 import { ErrorState, LoadingState, PageHeader } from '@/components/PageState';
 import { StatCard } from '@/components/StatCard';
@@ -11,11 +12,13 @@ import {
   computeRoundBreakdown,
   indexMasterData,
 } from '@/domain';
-import { t } from '@/i18n';
+import { useT } from '@/i18n';
 import { fmtEur, fmtPct, fmtSignedEur } from '@/lib/format';
 
 export function DashboardPage() {
+  const t = useT();
   const { dataset, season, seasonId, isLoading, error } = useDataset();
+  const leaderboardColumns = useMemo(() => getLeaderboardColumns(t), [t]);
 
   if (isLoading) return <LoadingState />;
   if (error) return <ErrorState error={error} />;
@@ -35,24 +38,24 @@ export function DashboardPage() {
         <StatCard
           label={t.kpi.totalTips}
           value={String(global.totalTips)}
-          subtext={`${t.kpi.realBets}: ${global.realBets} · ${global.pushes}P · ${global.noBets}NB`}
+          subtext={`${t.kpi.realBets}: ${global.realBets} · ${global.pushes}${t.common.pushShort} · ${global.noBets}${t.common.noBetShort}`}
         />
         <StatCard
           label={t.kpi.winRate}
           value={fmtPct(global.winRate)}
-          subtext={`${global.greens}G / ${global.reds}R`}
+          subtext={`${global.greens}${t.common.greenShort} / ${global.reds}${t.common.redShort}`}
           tone="positive"
         />
         <StatCard
           label={t.kpi.profit}
           value={fmtSignedEur(global.profit)}
-          subtext={`${fmtEur(global.totalReturns)} ret / ${fmtEur(global.totalStaked)} staked`}
+          subtext={`${fmtEur(global.totalReturns)} ${t.common.retShort.toLowerCase()} / ${fmtEur(global.totalStaked)} ${t.common.stakedShort}`}
           tone={global.profit >= 0 ? 'positive' : 'negative'}
         />
         <StatCard
           label={t.kpi.groupBank}
           value={fmtEur(global.groupBank)}
-          subtext={`${t.kpi.combinedBank}: ${fmtEur(global.combinedBank)} (+${fmtEur(global.paidLateFines)} late)`}
+          subtext={`${t.kpi.combinedBank}: ${fmtEur(global.combinedBank)} (+${fmtEur(global.paidLateFines)} ${t.common.lateShort})`}
           tone="brand"
         />
       </section>

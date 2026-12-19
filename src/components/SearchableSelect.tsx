@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Check, ChevronDown, Plus, Search, X } from 'lucide-react';
+import { useT } from '@/i18n';
 import { cn } from '@/lib/utils';
 
 export interface SearchableOption {
@@ -96,12 +97,15 @@ export function SearchableSelect({
   value,
   onChange,
   disabled = false,
-  placeholder = 'Select…',
-  searchPlaceholder = 'Type to search…',
+  placeholder,
+  searchPlaceholder,
   addNewLabel,
   onAddNew,
   className,
 }: SearchableSelectProps) {
+  const t = useT();
+  const resolvedPlaceholder = placeholder ?? t.common.selectPlaceholder;
+  const resolvedSearchPlaceholder = searchPlaceholder ?? t.common.typeToSearch;
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState('');
   const containerRef = useRef<HTMLDivElement>(null);
@@ -171,7 +175,7 @@ export function SearchableSelect({
         onClick={() => setOpen((o) => !o)}
         className="flex h-9 w-full items-center justify-between gap-2 rounded-md border border-input bg-background px-2.5 text-left text-xs text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-50"
       >
-        <span className="truncate">{selectedOption?.label ?? placeholder}</span>
+        <span className="truncate">{selectedOption?.label ?? resolvedPlaceholder}</span>
         <ChevronDown className="h-3.5 w-3.5 shrink-0 text-muted-foreground" />
       </button>
 
@@ -188,14 +192,14 @@ export function SearchableSelect({
               type="text"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder={searchPlaceholder}
+              placeholder={resolvedSearchPlaceholder}
               className="h-8 w-full rounded border border-input bg-background pr-7 pl-7 text-xs text-foreground outline-none focus-visible:ring-1 focus-visible:ring-ring"
             />
             {query ? (
               <button
                 type="button"
                 onClick={() => setQuery('')}
-                aria-label="Clear search"
+                aria-label={t.common.clearSearch}
                 className="absolute top-1/2 right-3 -translate-y-1/2 text-muted-foreground hover:text-foreground"
               >
                 <X className="h-3.5 w-3.5" />
@@ -207,7 +211,7 @@ export function SearchableSelect({
           <div className="max-h-56 overflow-y-auto py-1">
             {filtered.length === 0 ? (
               <div className="px-3 py-2 text-xs text-muted-foreground">
-                No matches for &ldquo;{query.trim()}&rdquo;
+                {t.common.noMatchesFor} &ldquo;{query.trim()}&rdquo;
               </div>
             ) : (
               filtered.map((opt) => {

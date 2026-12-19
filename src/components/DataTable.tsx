@@ -9,7 +9,7 @@ import {
   type SortingState,
 } from '@tanstack/react-table';
 import { ArrowDown, ArrowUp, ArrowUpDown, Search } from 'lucide-react';
-import { t } from '@/i18n';
+import { useT } from '@/i18n';
 import { cn } from '@/lib/utils';
 
 export interface DataTableProps<TData> {
@@ -28,10 +28,13 @@ export function DataTable<TData>({
   columns,
   initialSorting = [],
   searchable = false,
-  searchPlaceholder = t.common.searchPlaceholder,
-  emptyMessage = t.common.empty,
+  searchPlaceholder,
+  emptyMessage,
   className,
 }: DataTableProps<TData>) {
+  const t = useT();
+  const resolvedSearchPlaceholder = searchPlaceholder ?? t.common.searchPlaceholder;
+  const resolvedEmptyMessage = emptyMessage ?? t.common.empty;
   const [sorting, setSorting] = useState<SortingState>(initialSorting);
   const [globalFilter, setGlobalFilter] = useState('');
 
@@ -64,7 +67,7 @@ export function DataTable<TData>({
             type="search"
             value={globalFilter}
             onChange={(e) => setGlobalFilter(e.target.value)}
-            placeholder={searchPlaceholder}
+            placeholder={resolvedSearchPlaceholder}
             className="h-9 w-full rounded-md border border-input bg-background pr-3 pl-9 text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring"
           />
         </div>
@@ -115,7 +118,7 @@ export function DataTable<TData>({
                   colSpan={columns.length}
                   className="px-4 py-8 text-center text-sm text-muted-foreground"
                 >
-                  {emptyMessage}
+                  {resolvedEmptyMessage}
                 </td>
               </tr>
             ) : (

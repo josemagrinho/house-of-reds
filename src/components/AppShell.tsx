@@ -10,7 +10,7 @@ import {
   SheetTitle,
   SheetTrigger,
 } from '@/components/ui/sheet';
-import { en } from '@/i18n';
+import { useI18n, type Locale } from '@/i18n';
 import { cn } from '@/lib/utils';
 
 interface NavItem {
@@ -18,18 +18,6 @@ interface NavItem {
   label: string;
   end?: boolean;
 }
-
-const NAV_ITEMS: readonly NavItem[] = [
-  { to: '/', label: en.nav.dashboard, end: true },
-  { to: '/players', label: en.nav.players },
-  { to: '/clubs', label: en.nav.clubs },
-  { to: '/tips', label: en.nav.tips },
-  { to: '/multiples', label: en.nav.multiples },
-  { to: '/rounds', label: en.nav.rounds },
-  { to: '/stats', label: en.nav.stats },
-  { to: '/money', label: en.nav.money },
-  { to: '/admin', label: en.nav.admin },
-];
 
 function navLinkClasses(isActive: boolean, mobile = false): string {
   return cn(
@@ -41,11 +29,29 @@ function navLinkClasses(isActive: boolean, mobile = false): string {
   );
 }
 
+const LOCALES: readonly { code: Locale; label: string }[] = [
+  { code: 'pt', label: 'PT' },
+  { code: 'en', label: 'EN' },
+];
+
 /**
- * Top-level responsive layout with desktop navigation bar and mobile drawer.
+ * Top-level responsive layout with desktop navigation bar, language switcher, and mobile drawer.
  */
 export function AppShell() {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const { locale, setLocale, t } = useI18n();
+
+  const navItems: readonly NavItem[] = [
+    { to: '/', label: t.nav.dashboard, end: true },
+    { to: '/players', label: t.nav.players },
+    { to: '/clubs', label: t.nav.clubs },
+    { to: '/tips', label: t.nav.tips },
+    { to: '/multiples', label: t.nav.multiples },
+    { to: '/rounds', label: t.nav.rounds },
+    { to: '/stats', label: t.nav.stats },
+    { to: '/money', label: t.nav.money },
+    { to: '/admin', label: t.nav.admin },
+  ];
 
   return (
     <div className="min-h-screen bg-background text-foreground">
@@ -53,7 +59,7 @@ export function AppShell() {
         href="#main-content"
         className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-md focus:bg-background focus:px-3 focus:py-2 focus:text-sm focus:font-medium focus:shadow"
       >
-        {en.app.skipToContent}
+        {t.app.skipToContent}
       </a>
 
       <header className="sticky top-0 z-40 border-b bg-background/95 backdrop-blur supports-backdrop-filter:bg-background/80">
@@ -63,11 +69,11 @@ export function AppShell() {
               aria-hidden="true"
               className="inline-block size-3 rounded-full bg-red-600 ring-2 ring-red-600/20"
             />
-            <span>{en.app.title}</span>
+            <span>{t.app.title}</span>
           </Link>
 
-          <nav aria-label="Primary navigation" className="hidden items-center gap-1 md:flex">
-            {NAV_ITEMS.map((item) => (
+          <nav aria-label={t.app.primaryNavLabel} className="hidden items-center gap-1 md:flex">
+            {navItems.map((item) => (
               <NavLink
                 key={item.to}
                 to={item.to}
@@ -79,37 +85,62 @@ export function AppShell() {
             ))}
           </nav>
 
-          <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
-            <SheetTrigger asChild>
-              <Button
-                variant="outline"
-                size="icon"
-                className="md:hidden"
-                aria-label={en.app.openMenu}
-              >
-                <Menu className="size-4" />
-              </Button>
-            </SheetTrigger>
-            <SheetContent side="right" className="w-64">
-              <SheetHeader>
-                <SheetTitle>{en.app.menuTitle}</SheetTitle>
-                <SheetDescription>{en.app.menuDescription}</SheetDescription>
-              </SheetHeader>
-              <nav aria-label="Mobile navigation" className="flex flex-col gap-1 px-4 pb-6">
-                {NAV_ITEMS.map((item) => (
-                  <NavLink
-                    key={item.to}
-                    to={item.to}
-                    end={item.end}
-                    onClick={() => setMobileOpen(false)}
-                    className={({ isActive }) => navLinkClasses(isActive, true)}
-                  >
-                    {item.label}
-                  </NavLink>
-                ))}
-              </nav>
-            </SheetContent>
-          </Sheet>
+          <div className="flex items-center gap-2">
+            <div
+              role="group"
+              aria-label={t.app.languageLabel}
+              className="inline-flex items-center rounded-md border border-border bg-muted/40 p-0.5 text-xs font-semibold"
+            >
+              {LOCALES.map(({ code, label }) => (
+                <button
+                  key={code}
+                  type="button"
+                  onClick={() => setLocale(code)}
+                  aria-pressed={locale === code}
+                  className={cn(
+                    'rounded-xs px-2 py-1 transition-colors',
+                    locale === code
+                      ? 'bg-background text-foreground shadow-xs'
+                      : 'text-muted-foreground hover:text-foreground',
+                  )}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
+
+            <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
+              <SheetTrigger asChild>
+                <Button
+                  variant="outline"
+                  size="icon"
+                  className="md:hidden"
+                  aria-label={t.app.openMenu}
+                >
+                  <Menu className="size-4" />
+                </Button>
+              </SheetTrigger>
+              <SheetContent side="right" className="w-64">
+                <SheetHeader>
+                  <SheetTitle>{t.app.menuTitle}</SheetTitle>
+                  <SheetDescription>{t.app.menuDescription}</SheetDescription>
+                </SheetHeader>
+                <nav aria-label={t.app.mobileNavLabel} className="flex flex-col gap-1 px-4 pb-6">
+                  {navItems.map((item) => (
+                    <NavLink
+                      key={item.to}
+                      to={item.to}
+                      end={item.end}
+                      onClick={() => setMobileOpen(false)}
+                      className={({ isActive }) => navLinkClasses(isActive, true)}
+                    >
+                      {item.label}
+                    </NavLink>
+                  ))}
+                </nav>
+              </SheetContent>
+            </Sheet>
+          </div>
         </div>
       </header>
 

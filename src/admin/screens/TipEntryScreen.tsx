@@ -180,8 +180,15 @@ export function TipEntryScreen({
   const countB = activeRound.draw.B.length;
   const isBalanced = countA === targetPerMultiple && countB === targetPerMultiple;
 
-  const orderedPlayers: Array<{ playerId: string; multiple: MultipleLetter }> =
-    seasonDataset.season.players.map((playerId) => ({
+  const orderedPlayers: Array<{ playerId: string; multiple: MultipleLetter }> = [
+    ...seasonDataset.season.players,
+  ]
+    .sort((a, b) => {
+      const nameA = master.playersById.get(a)?.name ?? a;
+      const nameB = master.playersById.get(b)?.name ?? b;
+      return nameA.localeCompare(nameB, 'pt');
+    })
+    .map((playerId) => ({
       playerId,
       multiple: activeRound.draw.A.includes(playerId) ? 'A' : 'B',
     }));

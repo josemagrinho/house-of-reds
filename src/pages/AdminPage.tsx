@@ -33,19 +33,21 @@ import { SettleScreen } from '@/admin/screens/SettleScreen';
 import { TipEntryScreen } from '@/admin/screens/TipEntryScreen';
 import { PageHeader } from '@/components/PageState';
 import { Button } from '@/components/ui/button';
+import { useT } from '@/i18n';
 
 type AdminTab = 'round' | 'messages' | 'tips' | 'settle' | 'money' | 'master';
 
-const ADMIN_TABS: Array<{ id: AdminTab; label: string; icon: typeof Dices }> = [
-  { id: 'round', label: 'Round & Draw', icon: Dices },
-  { id: 'messages', label: 'Messages', icon: MessageSquare },
-  { id: 'tips', label: 'Tip Entry', icon: ListChecks },
-  { id: 'settle', label: 'Settle', icon: CheckSquare },
-  { id: 'money', label: 'Money', icon: Wallet },
-  { id: 'master', label: 'Master Data', icon: Database },
+const ADMIN_TAB_ICONS: Array<{ id: AdminTab; icon: typeof Dices }> = [
+  { id: 'round', icon: Dices },
+  { id: 'messages', icon: MessageSquare },
+  { id: 'tips', icon: ListChecks },
+  { id: 'settle', icon: CheckSquare },
+  { id: 'money', icon: Wallet },
+  { id: 'master', icon: Database },
 ];
 
 export function AdminPage() {
+  const t = useT();
   const [tokenInput, setTokenInput] = useState('');
   const [rememberMe, setRememberMe] = useState(true);
   const [authError, setAuthError] = useState<string | null>(null);
@@ -57,30 +59,33 @@ export function AdminPage() {
   const [isLoadingRepo, setIsLoadingRepo] = useState(false);
   const [activeTab, setActiveTab] = useState<AdminTab>('round');
 
-  const authenticate = useCallback(async (token: string, persist: boolean) => {
-    setIsChecking(true);
-    setAuthError(null);
-    try {
-      const gh = createGitHubClient(token);
-      const verified = await verifyToken(gh);
-      saveStoredToken(token, persist);
-      setClient(gh);
-      setSession(verified);
+  const authenticate = useCallback(
+    async (token: string, persist: boolean) => {
+      setIsChecking(true);
+      setAuthError(null);
+      try {
+        const gh = createGitHubClient(token);
+        const verified = await verifyToken(gh);
+        saveStoredToken(token, persist);
+        setClient(gh);
+        setSession(verified);
 
-      setIsLoadingRepo(true);
-      const snap = await readDatasetFromRepo(gh);
-      setSnapshot(snap);
-    } catch (err) {
-      clearStoredToken();
-      setClient(null);
-      setSession(null);
-      setSnapshot(null);
-      setAuthError(err instanceof Error ? err.message : 'Failed to verify token with GitHub.');
-    } finally {
-      setIsChecking(false);
-      setIsLoadingRepo(false);
-    }
-  }, []);
+        setIsLoadingRepo(true);
+        const snap = await readDatasetFromRepo(gh);
+        setSnapshot(snap);
+      } catch (err) {
+        clearStoredToken();
+        setClient(null);
+        setSession(null);
+        setSnapshot(null);
+        setAuthError(err instanceof Error ? err.message : t.pages.admin.verifyFailedError);
+      } finally {
+        setIsChecking(false);
+        setIsLoadingRepo(false);
+      }
+    },
+    [t.pages.admin.verifyFailedError],
+  );
 
   useEffect(() => {
     const stored = loadStoredToken();
@@ -102,7 +107,7 @@ export function AdminPage() {
       } catch (err) {
         if (!active) return;
         clearStoredToken();
-        setAuthError(err instanceof Error ? err.message : 'Failed to verify token with GitHub.');
+        setAuthError(err instanceof Error ? err.message : t.pages.admin.verifyFailedError);
       } finally {
         if (active) {
           setIsChecking(false);
@@ -115,12 +120,12 @@ export function AdminPage() {
     return () => {
       active = false;
     };
-  }, []);
+  }, [t.pages.admin.verifyFailedError]);
 
   async function handleLoginSubmit(e: FormEvent) {
     e.preventDefault();
     if (!tokenInput.trim()) {
-      setAuthError('Please paste a GitHub fine-grained personal access token.');
+      setAuthError(t.pages.admin.emptyTokenError);
       return;
     }
     await authenticate(tokenInput.trim(), rememberMe);
@@ -142,7 +147,7 @@ export function AdminPage() {
       const snap = await readDatasetFromRepo(client);
       setSnapshot(snap);
     } catch (err) {
-      setAuthError(err instanceof Error ? err.message : 'Failed to reload repository data.');
+      setAuthError(err instanceof Error ? err.message : t.pages.admin.reloadFailedError);
     } finally {
       setIsLoadingRepo(false);
     }
@@ -163,8 +168,8 @@ export function AdminPage() {
     return (
       <div className="mx-auto max-w-md space-y-6 py-4">
         <PageHeader
-          title="Admin"
-          subtitle={`Sign in with a GitHub fine-grained PAT for ${REPO_OWNER}/${REPO_NAME}.`}
+          title={t.pages.admin.title}
+          subtitle={`${t.pages.admin.loginSubtitlePrefix} ${REPO_OWNER}/${REPO_NAME}.`}
         />
 
         <form
@@ -173,7 +178,7 @@ export function AdminPage() {
         >
           <div className="space-y-1.5">
             <label htmlFor="pat-input" className="text-xs font-medium text-muted-foreground">
-              Personal Access Token (fine-grained)
+              {t.pages.admin.patLabel}
             </label>
             <input
               id="pat-input"
@@ -193,7 +198,7 @@ export function AdminPage() {
               onChange={(e) => setRememberMe(e.target.checked)}
               className="h-4 w-4 rounded border-input accent-primary"
             />
-            <span>Remember token on this device (localStorage; uncheck for session only)</span>
+            <span>{t.pages.admin.rememberTokenLabel}</span>
           </label>
 
           {authError ? (
@@ -207,16 +212,17 @@ export function AdminPage() {
 
           <Button type="submit" className="w-full" disabled={isChecking}>
             <KeyRound className="mr-1.5 h-4 w-4" />
-            {isChecking ? 'Verifying token…' : 'Sign in'}
+            {isChecking ? t.pages.admin.verifyingToken : t.pages.admin.signIn}
           </Button>
 
           <p className="text-[11px] leading-relaxed text-muted-foreground">
-            Required scope: <strong>Contents: Read and write</strong> on{' '}
+            {t.pages.admin.requiredScopePrefix} <strong>{t.pages.admin.requiredScopeValue}</strong>{' '}
+            {t.pages.admin.requiredScopeOn}{' '}
             <code className="font-mono">
               {REPO_OWNER}/{REPO_NAME}
             </code>
-            . Optional: <strong>Actions: Read</strong> to poll live deploy status. The token stays
-            only in your browser.
+            . {t.pages.admin.optionalScopePrefix}{' '}
+            <strong>{t.pages.admin.optionalScopeValue}</strong> {t.pages.admin.optionalScopeSuffix}
           </p>
         </form>
       </div>
@@ -230,8 +236,8 @@ export function AdminPage() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <PageHeader
-          title="Admin"
-          subtitle={`Connected to ${session.repoFullName} as @${session.login}`}
+          title={t.pages.admin.title}
+          subtitle={`${t.pages.admin.connectedTo} ${session.repoFullName} ${t.pages.admin.asUser} @${session.login}`}
         />
 
         <div className="flex flex-wrap items-center gap-2">
@@ -247,21 +253,21 @@ export function AdminPage() {
             disabled={isLoadingRepo}
           >
             <RefreshCw className={`mr-1.5 h-3.5 w-3.5 ${isLoadingRepo ? 'animate-spin' : ''}`} />
-            Reload
+            {t.pages.admin.reload}
           </Button>
           <Button type="button" variant="outline" size="sm" onClick={handleSignOut}>
             <LogOut className="mr-1.5 h-3.5 w-3.5" />
-            Sign out
+            {t.pages.admin.signOut}
           </Button>
         </div>
       </div>
 
       {/* Mobile-friendly scrollable tab bar */}
       <nav
-        aria-label="Admin workflow sections"
+        aria-label={t.pages.admin.workflowNavLabel}
         className="flex gap-1.5 overflow-x-auto border-b border-border pb-2"
       >
-        {ADMIN_TABS.map(({ id, label, icon: Icon }) => (
+        {ADMIN_TAB_ICONS.map(({ id, icon: Icon }) => (
           <Button
             key={id}
             type="button"
@@ -271,14 +277,14 @@ export function AdminPage() {
             className="shrink-0"
           >
             <Icon className="mr-1.5 h-4 w-4" />
-            {label}
+            {t.pages.admin.tabs[id]}
           </Button>
         ))}
       </nav>
 
       {isLoadingRepo && !snapshot ? (
         <div className="rounded-lg border border-border bg-card p-6 text-sm text-muted-foreground">
-          Loading latest data files from <code className="font-mono">main</code>…
+          {t.pages.admin.loadingRepoFilesPrefix} <code className="font-mono">main</code>…
         </div>
       ) : snapshot && dataset && seasonDataset ? (
         <div>

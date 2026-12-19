@@ -201,7 +201,9 @@ export function MasterDataScreen({
 
   const currentList: Array<{ id: string; label: string; aliases: string[] }> =
     tab === 'players'
-      ? players.map((p) => ({ id: p.id, label: p.name, aliases: p.aliases }))
+      ? [...players]
+          .sort((a, b) => a.name.localeCompare(b.name, 'pt'))
+          .map((p) => ({ id: p.id, label: p.name, aliases: p.aliases }))
       : tab === 'teams'
         ? teams.map((t) => ({ id: t.id, label: t.name, aliases: t.aliases }))
         : tab === 'competitions'
