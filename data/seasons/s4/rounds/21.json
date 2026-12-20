@@ -118,8 +118,8 @@
       "kickoffAt": null,
       "note": "Donyell Malen",
       "matchUrl": "https://www.zerozero.pt/live-ao-minuto/2026-12-19-roma-juventus/12240858",
-      "status": "lost",
-      "matchResult": "0-3"
+      "matchResult": "0-3",
+      "status": "lost"
     },
     {
       "player": "joao-ovelheira",
@@ -149,8 +149,8 @@
       "kickoffAt": null,
       "note": null,
       "matchUrl": "https://www.zerozero.pt/jogo/2026-12-19-ac-milan-como-1907/12240855",
-      "status": "won",
-      "matchResult": "1-1"
+      "matchResult": "1-1",
+      "status": "won"
     },
     {
       "player": "carlos-carvalho",
@@ -165,8 +165,8 @@
       "kickoffAt": null,
       "note": null,
       "matchUrl": "https://www.zerozero.pt/jogo/2026-12-19-fc-arouca-casa-pia-ac/12278341",
-      "status": "lost",
-      "matchResult": "1-1"
+      "matchResult": "1-1",
+      "status": "lost"
     },
     {
       "player": "pedro-gaitas",
