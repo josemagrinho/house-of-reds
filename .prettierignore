@@ -1,6 +1,7 @@
 /dist/
 /public/data/
 /data/
+/awards/
 pnpm-lock.yaml
 plan.md
 PROGRESS.md
