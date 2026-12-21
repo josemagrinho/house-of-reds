@@ -1944,6 +1944,510 @@
       "kind": "late_fine",
       "paidAt": null,
       "note": "imported from Season 4 workbook"
+    },
+    {
+      "player": "alexandre-rodrigues",
+      "round": 18,
+      "kind": "fee",
+      "paidAt": "2026-12-21"
+    },
+    {
+      "player": "alexandre-rodrigues",
+      "round": 18,
+      "kind": "fine",
+      "paidAt": "2026-12-21"
+    },
+    {
+      "player": "alexandre-rodrigues",
+      "round": 19,
+      "kind": "fee",
+      "paidAt": "2026-12-21"
+    },
+    {
+      "player": "alexandre-rodrigues",
+      "round": 20,
+      "kind": "fee",
+      "paidAt": "2026-12-21"
+    },
+    {
+      "player": "alexandre-rodrigues",
+      "round": 21,
+      "kind": "fee",
+      "paidAt": "2026-12-21"
+    },
+    {
+      "player": "carlos-carvalho",
+      "round": 18,
+      "kind": "fee",
+      "paidAt": "2026-12-21"
+    },
+    {
+      "player": "carlos-carvalho",
+      "round": 18,
+      "kind": "late_fine",
+      "paidAt": "2026-12-21"
+    },
+    {
+      "player": "carlos-carvalho",
+      "round": 19,
+      "kind": "fee",
+      "paidAt": "2026-12-21"
+    },
+    {
+      "player": "carlos-carvalho",
+      "round": 19,
+      "kind": "fine",
+      "paidAt": "2026-12-21"
+    },
+    {
+      "player": "carlos-carvalho",
+      "round": 20,
+      "kind": "fee",
+      "paidAt": "2026-12-21"
+    },
+    {
+      "player": "carlos-carvalho",
+      "round": 20,
+      "kind": "fine",
+      "paidAt": "2026-12-21"
+    },
+    {
+      "player": "carlos-carvalho",
+      "round": 21,
+      "kind": "fee",
+      "paidAt": "2026-12-21"
+    },
+    {
+      "player": "carlos-carvalho",
+      "round": 21,
+      "kind": "fine",
+      "paidAt": "2026-12-21"
+    },
+    {
+      "player": "david-freixa",
+      "round": 18,
+      "kind": "fee",
+      "paidAt": "2026-12-21"
+    },
+    {
+      "player": "david-freixa",
+      "round": 19,
+      "kind": "fee",
+      "paidAt": "2026-12-21"
+    },
+    {
+      "player": "david-freixa",
+      "round": 19,
+      "kind": "fine",
+      "paidAt": "2026-12-21"
+    },
+    {
+      "player": "david-freixa",
+      "round": 20,
+      "kind": "fee",
+      "paidAt": "2026-12-21"
+    },
+    {
+      "player": "david-freixa",
+      "round": 21,
+      "kind": "fee",
+      "paidAt": "2026-12-21"
+    },
+    {
+      "player": "diogo-cardinhos",
+      "round": 17,
+      "kind": "fee",
+      "paidAt": "2026-12-21"
+    },
+    {
+      "player": "diogo-cardinhos",
+      "round": 18,
+      "kind": "fee",
+      "paidAt": "2026-12-21"
+    },
+    {
+      "player": "diogo-cardinhos",
+      "round": 19,
+      "kind": "fee",
+      "paidAt": "2026-12-21"
+    },
+    {
+      "player": "diogo-cardinhos",
+      "round": 20,
+      "kind": "fee",
+      "paidAt": "2026-12-21"
+    },
+    {
+      "player": "diogo-cardinhos",
+      "round": 20,
+      "kind": "fine",
+      "paidAt": "2026-12-21"
+    },
+    {
+      "player": "diogo-cardinhos",
+      "round": 21,
+      "kind": "fee",
+      "paidAt": "2026-12-21"
+    },
+    {
+      "player": "filipe-galveias",
+      "round": 18,
+      "kind": "fee",
+      "paidAt": "2026-12-21"
+    },
+    {
+      "player": "filipe-galveias",
+      "round": 18,
+      "kind": "fine",
+      "paidAt": "2026-12-21"
+    },
+    {
+      "player": "filipe-galveias",
+      "round": 19,
+      "kind": "fee",
+      "paidAt": "2026-12-21"
+    },
+    {
+      "player": "filipe-galveias",
+      "round": 19,
+      "kind": "fine",
+      "paidAt": "2026-12-21"
+    },
+    {
+      "player": "filipe-galveias",
+      "round": 20,
+      "kind": "fee",
+      "paidAt": "2026-12-21"
+    },
+    {
+      "player": "filipe-galveias",
+      "round": 21,
+      "kind": "fee",
+      "paidAt": "2026-12-21"
+    },
+    {
+      "player": "joao-facas",
+      "round": 18,
+      "kind": "fee",
+      "paidAt": "2026-12-21"
+    },
+    {
+      "player": "joao-facas",
+      "round": 18,
+      "kind": "fine",
+      "paidAt": "2026-12-21"
+    },
+    {
+      "player": "joao-facas",
+      "round": 19,
+      "kind": "fee",
+      "paidAt": "2026-12-21"
+    },
+    {
+      "player": "joao-facas",
+      "round": 20,
+      "kind": "fee",
+      "paidAt": "2026-12-21"
+    },
+    {
+      "player": "joao-facas",
+      "round": 20,
+      "kind": "late_fine",
+      "paidAt": "2026-12-21"
+    },
+    {
+      "player": "joao-facas",
+      "round": 21,
+      "kind": "fee",
+      "paidAt": "2026-12-21"
+    },
+    {
+      "player": "joao-facas",
+      "round": 21,
+      "kind": "fine",
+      "paidAt": "2026-12-21"
+    },
+    {
+      "player": "joao-ovelheira",
+      "round": 18,
+      "kind": "fee",
+      "paidAt": "2026-12-21"
+    },
+    {
+      "player": "joao-ovelheira",
+      "round": 18,
+      "kind": "fine",
+      "paidAt": "2026-12-21"
+    },
+    {
+      "player": "joao-ovelheira",
+      "round": 19,
+      "kind": "fee",
+      "paidAt": "2026-12-21"
+    },
+    {
+      "player": "joao-ovelheira",
+      "round": 20,
+      "kind": "fee",
+      "paidAt": "2026-12-21"
+    },
+    {
+      "player": "joao-ovelheira",
+      "round": 21,
+      "kind": "fee",
+      "paidAt": "2026-12-21"
+    },
+    {
+      "player": "joao-ovelheira",
+      "round": 21,
+      "kind": "fine",
+      "paidAt": "2026-12-21"
+    },
+    {
+      "player": "jose-magrinho",
+      "round": 18,
+      "kind": "fee",
+      "paidAt": "2026-12-21"
+    },
+    {
+      "player": "jose-magrinho",
+      "round": 19,
+      "kind": "fee",
+      "paidAt": "2026-12-21"
+    },
+    {
+      "player": "jose-magrinho",
+      "round": 19,
+      "kind": "late_fine",
+      "paidAt": "2026-12-21"
+    },
+    {
+      "player": "jose-magrinho",
+      "round": 20,
+      "kind": "fee",
+      "paidAt": "2026-12-21"
+    },
+    {
+      "player": "jose-magrinho",
+      "round": 20,
+      "kind": "fine",
+      "paidAt": "2026-12-21"
+    },
+    {
+      "player": "jose-magrinho",
+      "round": 21,
+      "kind": "fee",
+      "paidAt": "2026-12-21"
+    },
+    {
+      "player": "miguel-fradinho",
+      "round": 18,
+      "kind": "fee",
+      "paidAt": "2026-12-21"
+    },
+    {
+      "player": "miguel-fradinho",
+      "round": 18,
+      "kind": "fine",
+      "paidAt": "2026-12-21"
+    },
+    {
+      "player": "miguel-fradinho",
+      "round": 19,
+      "kind": "fee",
+      "paidAt": "2026-12-21"
+    },
+    {
+      "player": "miguel-fradinho",
+      "round": 19,
+      "kind": "fine",
+      "paidAt": "2026-12-21"
+    },
+    {
+      "player": "miguel-fradinho",
+      "round": 20,
+      "kind": "fee",
+      "paidAt": "2026-12-21"
+    },
+    {
+      "player": "miguel-fradinho",
+      "round": 21,
+      "kind": "fee",
+      "paidAt": "2026-12-21"
+    },
+    {
+      "player": "miguel-fradinho",
+      "round": 21,
+      "kind": "fine",
+      "paidAt": "2026-12-21"
+    },
+    {
+      "player": "pedro-gaitas",
+      "round": 18,
+      "kind": "fee",
+      "paidAt": "2026-12-21"
+    },
+    {
+      "player": "pedro-gaitas",
+      "round": 19,
+      "kind": "fee",
+      "paidAt": "2026-12-21"
+    },
+    {
+      "player": "pedro-gaitas",
+      "round": 20,
+      "kind": "fee",
+      "paidAt": "2026-12-21"
+    },
+    {
+      "player": "pedro-gaitas",
+      "round": 20,
+      "kind": "late_fine",
+      "paidAt": "2026-12-21"
+    },
+    {
+      "player": "pedro-gaitas",
+      "round": 21,
+      "kind": "fee",
+      "paidAt": "2026-12-21"
+    },
+    {
+      "player": "pedro-lascas",
+      "round": 18,
+      "kind": "fee",
+      "paidAt": "2026-12-21"
+    },
+    {
+      "player": "pedro-lascas",
+      "round": 19,
+      "kind": "fee",
+      "paidAt": "2026-12-21"
+    },
+    {
+      "player": "pedro-lascas",
+      "round": 19,
+      "kind": "fine",
+      "paidAt": "2026-12-21"
+    },
+    {
+      "player": "pedro-lascas",
+      "round": 20,
+      "kind": "fee",
+      "paidAt": "2026-12-21"
+    },
+    {
+      "player": "pedro-lascas",
+      "round": 21,
+      "kind": "fee",
+      "paidAt": "2026-12-21"
+    },
+    {
+      "player": "pedro-regouga",
+      "round": 18,
+      "kind": "fee",
+      "paidAt": "2026-12-21"
+    },
+    {
+      "player": "pedro-regouga",
+      "round": 18,
+      "kind": "fine",
+      "paidAt": "2026-12-21"
+    },
+    {
+      "player": "pedro-regouga",
+      "round": 19,
+      "kind": "fee",
+      "paidAt": "2026-12-21"
+    },
+    {
+      "player": "pedro-regouga",
+      "round": 20,
+      "kind": "fee",
+      "paidAt": "2026-12-21"
+    },
+    {
+      "player": "pedro-regouga",
+      "round": 21,
+      "kind": "fee",
+      "paidAt": "2026-12-21"
+    },
+    {
+      "player": "ricardo-pe-leve",
+      "round": 18,
+      "kind": "fee",
+      "paidAt": "2026-12-21"
+    },
+    {
+      "player": "ricardo-pe-leve",
+      "round": 19,
+      "kind": "fee",
+      "paidAt": "2026-12-21"
+    },
+    {
+      "player": "ricardo-pe-leve",
+      "round": 20,
+      "kind": "fee",
+      "paidAt": "2026-12-21"
+    },
+    {
+      "player": "ricardo-pe-leve",
+      "round": 20,
+      "kind": "fine",
+      "paidAt": "2026-12-21"
+    },
+    {
+      "player": "ricardo-pe-leve",
+      "round": 21,
+      "kind": "fee",
+      "paidAt": "2026-12-21"
+    },
+    {
+      "player": "ricardo-pe-leve",
+      "round": 21,
+      "kind": "fine",
+      "paidAt": "2026-12-21"
+    },
+    {
+      "player": "ricardo-santos",
+      "round": 18,
+      "kind": "fee",
+      "paidAt": "2026-12-21"
+    },
+    {
+      "player": "ricardo-santos",
+      "round": 18,
+      "kind": "fine",
+      "paidAt": "2026-12-21"
+    },
+    {
+      "player": "ricardo-santos",
+      "round": 19,
+      "kind": "fee",
+      "paidAt": "2026-12-21"
+    },
+    {
+      "player": "ricardo-santos",
+      "round": 19,
+      "kind": "fine",
+      "paidAt": "2026-12-21"
+    },
+    {
+      "player": "ricardo-santos",
+      "round": 20,
+      "kind": "fee",
+      "paidAt": "2026-12-21"
+    },
+    {
+      "player": "ricardo-santos",
+      "round": 21,
+      "kind": "fee",
+      "paidAt": "2026-12-21"
+    },
+    {
+      "player": "ricardo-santos",
+      "round": 21,
+      "kind": "late_fine",
+      "paidAt": "2026-12-21"
     }
   ]
 }
