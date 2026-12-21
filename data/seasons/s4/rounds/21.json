@@ -200,8 +200,8 @@
       "odds": 1.57,
       "kickoffAt": null,
       "note": null,
-      "status": "won",
-      "matchResult": "0-3"
+      "matchResult": "0-3",
+      "status": "won"
     },
     {
       "player": "jose-magrinho",
