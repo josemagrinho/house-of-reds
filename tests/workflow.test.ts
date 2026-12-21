@@ -120,23 +120,63 @@ describe('Seeded draw and WhatsApp messages (plan §8.2, §8.5)', () => {
     const files = readAllDataFiles(dataDir);
     const { dataset } = validateRepoFiles(files);
     const s4 = dataset!.seasons.find((s) => s.season.id === 's4')!;
-    const r19Dataset = {
+    const r19Rounds = s4.rounds.filter((r) => r.number <= 19);
+    const allPaid = r19Rounds.flatMap((round) => [
+      ...s4.season.players.map((player) => ({
+        player,
+        round: round.number,
+        kind: 'fee' as const,
+        paidAt: '2026-12-21',
+      })),
+      ...round.tips
+        .filter((t) => t.status === 'lost')
+        .map((t) => ({
+          player: t.player,
+          round: round.number,
+          kind: 'fine' as const,
+          paidAt: '2026-12-21',
+        })),
+      ...round.lateFines.map((lf) => ({
+        player: lf.player,
+        round: round.number,
+        kind: 'late_fine' as const,
+        paidAt: '2026-12-21',
+      })),
+    ]);
+
+    const makeDatasetWithPayments = (payments: typeof allPaid) => ({
       ...dataset!,
       seasons: dataset!.seasons.map((s) =>
         s.season.id === 's4'
           ? {
               season: { ...s4.season, rounds: s4.season.rounds.filter((n) => n <= 19) },
-              rounds: s4.rounds.filter((r) => r.number <= 19),
-              payments: { payments: s4.payments.payments.filter((p) => p.round <= 19) },
+              rounds: r19Rounds,
+              payments: { payments },
             }
           : s,
       ),
-    };
-    const debtMsg = formatDebtMessage(r19Dataset, 's4');
+    });
+
+    const unpaidKeys = new Set([
+      'jose-magrinho:18:fee',
+      'jose-magrinho:19:fee',
+      'jose-magrinho:19:late_fine',
+      'pedro-gaitas:1:fee',
+      'pedro-gaitas:1:fine',
+    ]);
+    const debtMsg = formatDebtMessage(
+      makeDatasetWithPayments(
+        allPaid.filter((p) => !unpaidKeys.has(`${p.player}:${p.round}:${p.kind}`)),
+      ),
+      's4',
+    );
 
     expect(debtMsg).toContain('*Livro do Judeu:*');
     expect(debtMsg).toContain('José Magrinho - €4.00 + €5.00 (1x) multa atraso');
-    expect(debtMsg).toContain('João Facas - €17.25');
+    expect(debtMsg).toContain('Pedro Gaitas - €7.00');
+
+    const settledMsg = formatDebtMessage(makeDatasetWithPayments(allPaid), 's4');
+    expect(settledMsg).toBe('*Livro do Judeu:*\nNenhuma dívida pendente!');
   });
 });
 

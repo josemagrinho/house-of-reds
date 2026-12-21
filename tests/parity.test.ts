@@ -76,18 +76,56 @@ describe('Season 4 parity via src/domain stats engine (plan §12)', () => {
     expect(globalStats.profit).toBe(1088.43);
   });
 
-  it('matches total loss fines, paid loss fines (group bank), late fines, and combined bank', () => {
+  it('matches total loss fines, late fines, and payment bank invariants', () => {
+    // Immutable Round 1–19 totals from settled rounds
     expect(globalStats.totalLossFines).toBe(664.15);
-    expect(globalStats.groupBank).toBe(585.3);
     expect(globalStats.lateFinesCount).toBe(3);
     expect(globalStats.totalLateFines).toBe(15);
-    expect(globalStats.paidLateFinesCount).toBe(1);
-    expect(globalStats.paidLateFines).toBe(5);
-    expect(globalStats.combinedBank).toBe(590.3);
 
-    expect(money.groupBank).toBe(585.3);
-    expect(money.paidLateFines).toBe(5);
-    expect(money.combinedBank).toBe(590.3);
+    // Live payment-derived invariants (must hold as players pay off debts in Admin UI)
+    expect(globalStats.groupBank).toBe(money.groupBank);
+    expect(globalStats.groupBank).toBeGreaterThanOrEqual(0);
+    expect(globalStats.groupBank).toBeLessThanOrEqual(globalStats.totalLossFines);
+    expect(globalStats.paidLateFines).toBe(money.paidLateFines);
+    expect(globalStats.paidLateFines).toBe(
+      globalStats.paidLateFinesCount * s4.season.rules.lateFine,
+    );
+    expect(globalStats.combinedBank).toBe(money.combinedBank);
+    expect(globalStats.combinedBank).toBe(
+      roundCents(globalStats.groupBank + globalStats.paidLateFines),
+    );
+
+    // Deterministic bank math on an explicit in-memory payments fixture (independent of live payments.json)
+    const samplePayments = [
+      // Round 1 has 3 lost tips totaling €15.00 in loss fines
+      ...s4.rounds
+        .find((r) => r.number === 1)!
+        .tips.filter((t) => t.status === 'lost')
+        .map((t) => ({
+          player: t.player,
+          round: 1,
+          kind: 'fine' as const,
+          paidAt: '2026-12-21',
+        })),
+      // 1 of 3 late fines paid (€5.00)
+      {
+        player: 'diogo-cardinhos',
+        round: 17,
+        kind: 'late_fine' as const,
+        paidAt: '2026-12-21',
+      },
+    ];
+    const fixtureS4 = { ...s4, payments: { payments: samplePayments } };
+    const fixtureStats = computeGlobalStats(fixtureS4);
+    const fixtureMoney = calcMoneySummary(fixtureS4);
+
+    expect(fixtureStats.groupBank).toBe(15);
+    expect(fixtureStats.paidLateFinesCount).toBe(1);
+    expect(fixtureStats.paidLateFines).toBe(5);
+    expect(fixtureStats.combinedBank).toBe(20);
+    expect(fixtureMoney.groupBank).toBe(15);
+    expect(fixtureMoney.paidLateFines).toBe(5);
+    expect(fixtureMoney.combinedBank).toBe(20);
   });
 
   it('matches Sporting CP club breakdown', () => {
@@ -113,17 +151,60 @@ describe('Season 4 parity via src/domain stats engine (plan §12)', () => {
     expect(round1.fines).toBe(15);
   });
 
-  it('matches pending debt (unpaid fees + unpaid loss fines) for benchmark players', () => {
-    const byId = new Map(leaderboard.map((r) => [r.playerId, r]));
-    expect(byId.get('ricardo-pe-leve')?.pendingDebt).toBe(4);
-    expect(byId.get('joao-facas')?.pendingDebt).toBe(17.25);
-    expect(byId.get('filipe-galveias')?.pendingDebt).toBe(19.6);
-    expect(byId.get('miguel-fradinho')?.pendingDebt).toBe(14);
+  it('matches pending debt (unpaid fees + unpaid loss fines) and late fines on a fixed payments fixture', () => {
+    // Build a deterministic in-memory payments list where all Round 1–19 items are paid
+    // except a known set of unpaid fees, loss fines, and late fines.
+    const allPaid = s4.rounds.flatMap((round) => [
+      ...s4.season.players.map((player) => ({
+        player,
+        round: round.number,
+        kind: 'fee' as const,
+        paidAt: '2026-12-21',
+      })),
+      ...round.tips
+        .filter((t) => t.status === 'lost')
+        .map((t) => ({
+          player: t.player,
+          round: round.number,
+          kind: 'fine' as const,
+          paidAt: '2026-12-21',
+        })),
+      ...round.lateFines.map((lf) => ({
+        player: lf.player,
+        round: round.number,
+        kind: 'late_fine' as const,
+        paidAt: '2026-12-21',
+      })),
+    ]);
+
+    const unpaidKeys = new Set([
+      'ricardo-pe-leve:18:fee',
+      'ricardo-pe-leve:19:fee',
+      'pedro-gaitas:1:fee',
+      'pedro-gaitas:1:fine',
+      'jose-magrinho:18:fee',
+      'jose-magrinho:19:fee',
+      'jose-magrinho:19:late_fine',
+    ]);
+    const fixturePayments = allPaid.filter(
+      (p) => !unpaidKeys.has(`${p.player}:${p.round}:${p.kind}`),
+    );
+    const fixtureS4 = { ...s4, payments: { payments: fixturePayments } };
+    const fixtureDataset = {
+      ...workbookDataset,
+      seasons: workbookDataset.seasons.map((s) => (s.season.id === 's4' ? fixtureS4 : s)),
+    };
+
+    const byId = new Map(computeLeaderboard(fixtureDataset, 's4').map((r) => [r.playerId, r]));
+    expect(byId.get('ricardo-pe-leve')?.pendingDebt).toBe(4); // 2 × €2 fee
+    expect(byId.get('pedro-gaitas')?.pendingDebt).toBe(7); // €2 fee + €5 loss fine (R1 @ 1.49)
+    expect(byId.get('joao-facas')?.pendingDebt).toBe(0);
 
     // Late fines tracked separately and combined (D-6)
-    const jose = computePlayerStats(workbookDataset, 's4', 'jose-magrinho');
+    const jose = computePlayerStats(fixtureDataset, 's4', 'jose-magrinho');
+    expect(jose.money.pendingDebt).toBe(4);
     expect(jose.money.unpaidLateFines).toBe(5);
-    expect(jose.money.combinedTotalOwed).toBe(roundCents(jose.money.pendingDebt + 5));
+    expect(jose.money.combinedTotalOwed).toBe(9);
   });
 
   it('keeps breakdown totals consistent with global realBets (264)', () => {
