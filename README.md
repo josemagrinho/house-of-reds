@@ -2,7 +2,7 @@
 
 Stats website and round-management admin area for the **House of Reds** betting group. No backend and no database: all data lives as JSON files in this repository and the static site is hosted on GitHub Pages.
 
-- **Live site:** https://josemagrinho.github.io/house-of-reds/
+- **Live site:** https://houseofreds.jmagrinho.com/
 - **Project plan & status:** see [plan.md](./plan.md) and [PROGRESS.md](./PROGRESS.md)
 
 ## Local development
@@ -16,7 +16,7 @@ Stats website and round-management admin area for the **House of Reds** betting 
 
 ```bash
 pnpm install        # install dependencies
-pnpm dev            # start Vite dev server (base: /house-of-reds/)
+pnpm dev            # start Vite dev server (base: /)
 pnpm typecheck      # run TypeScript strict check (tsc --noEmit)
 pnpm lint           # run ESLint
 pnpm format:check   # check Prettier formatting
@@ -35,7 +35,7 @@ pnpm preview        # preview production build locally
 - **Pull requests & pushes to `main` (`.github/workflows/ci.yml`):** installs dependencies with `--frozen-lockfile` and runs `typecheck`, `lint`, `format:check`, `validate`, `test`, and `build`.
 - **Pushes to `main` & manual `workflow_dispatch` (`.github/workflows/deploy.yml`):**
   1. `validate` job runs all checks and data validation. If anything fails, deployment stops and the live site stays on the previous working build.
-  2. `build` job runs `pnpm run build-data` and `vite build` with `base: "/house-of-reds/"`, then uploads `dist/` as a GitHub Pages artifact.
+  2. `build` job runs `pnpm run build-data` and `vite build` with `base: "/"`, then uploads `dist/` as a GitHub Pages artifact.
   3. `deploy` job publishes the artifact to GitHub Pages.
   4. A `pages` concurrency group serializes deployments so quick consecutive commits do not collide.
 
@@ -54,13 +54,13 @@ The admin area (`/#/admin`) commits edits straight to this repository through th
    - **Actions**: **Read-only** _(optional, lets the admin UI poll `deploy.yml` until live)_
    - Leave all other permissions as **No access**.
 6. Click **Generate token** and copy it immediately.
-7. Open `https://josemagrinho.github.io/house-of-reds/#/admin` and paste the token to sign in.
+7. Open `https://houseofreds.jmagrinho.com/#/admin` and paste the token to sign in.
 
 To revoke browser access at any time, delete or revoke the token in GitHub Settings.
 
 ## Running a round (Admin runbook & Round 20 cutover)
 
-1. **Sign in:** open `https://josemagrinho.github.io/house-of-reds/#/admin` and paste your fine-grained PAT.
+1. **Sign in:** open `https://houseofreds.jmagrinho.com/#/admin` and paste your fine-grained PAT.
 2. **Create round & seeded draw (`Round & Draw` tab):**
    - Click **Create Round N**, set the closing date/time, review the generated A/B draw (7 players each), and click **Commit to main**.
    - You can click **Redraw A/B** any time before tips are entered.
