@@ -43,8 +43,8 @@
       "kickoffAt": null,
       "note": null,
       "matchUrl": "https://www.zerozero.pt/jogo/2026-12-20-celta-de-vigo-atletico-de-madrid/12272331",
-      "status": "lost",
-      "matchResult": "0-2"
+      "matchResult": "0-2",
+      "status": "lost"
     },
     {
       "player": "pedro-regouga",
@@ -74,8 +74,8 @@
       "odds": 1.51,
       "kickoffAt": null,
       "note": "T. Van Bergen / B. Willumsson",
-      "status": "won",
-      "matchResult": "1-2"
+      "matchResult": "1-2",
+      "status": "won"
     },
     {
       "player": "alexandre-rodrigues",
@@ -90,8 +90,8 @@
       "kickoffAt": null,
       "note": null,
       "matchUrl": "https://www.zerozero.pt/jogo/2026-12-20-usc-paredes-varzim/12311674",
-      "status": "won",
-      "matchResult": "2-1"
+      "matchResult": "2-1",
+      "status": "won"
     },
     {
       "player": "pedro-lascas",
@@ -137,8 +137,8 @@
       "kickoffAt": null,
       "note": null,
       "matchUrl": "https://www.zerozero.pt/jogo/2026-12-20-fc-vaduz-fc-lugano/12250272",
-      "status": "lost",
-      "matchResult": "2-2"
+      "matchResult": "2-2",
+      "status": "lost"
     },
     {
       "player": "diogo-cardinhos",
@@ -200,7 +200,8 @@
       "odds": 1.57,
       "kickoffAt": null,
       "note": null,
-      "status": "pending"
+      "status": "won",
+      "matchResult": "0-3"
     },
     {
       "player": "jose-magrinho",
