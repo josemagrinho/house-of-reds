@@ -139,8 +139,21 @@ export interface LeaderboardRow {
   winRate: number | null;
   avgOdds: number | null;
   avgWonOdds: number | null;
+  avgLostOdds: number | null;
+  /** Highest odds among won tips (null if 0 wins). */
+  maxWonOdds: number | null;
+  /** Lowest odds among lost tips (null if 0 losses). */
+  minLostOdds: number | null;
   /** Product of odds across all won tips (null if 0 wins). */
   wonOddsMultiplier: number | null;
+  /** Product of odds across all lost tips (null if 0 losses). */
+  lostOddsMultiplier: number | null;
+  /** Number of distinct markets across the player's active bets. */
+  uniqueMarkets: number;
+  /** Number of distinct clubs (home or away) across the player's active bets. */
+  uniqueClubs: number;
+  /** Number of distinct competitions across the player's active bets. */
+  uniqueCompetitions: number;
   finesPaid: number;
   pendingDebt: number;
   lateFinesCount: number;
@@ -187,7 +200,14 @@ export function computeLeaderboard(dataset: Dataset, seasonId: string): Leaderbo
     let pending = 0;
     let oddsSum = 0;
     let wonOddsSum = 0;
+    let lostOddsSum = 0;
+    let maxWonOdds: number | null = null;
+    let minLostOdds: number | null = null;
     let wonOddsProduct = 1;
+    let lostOddsProduct = 1;
+    const marketsSet = new Set<string>();
+    const clubsSet = new Set<string>();
+    const competitionsSet = new Set<string>();
 
     for (const round of seasonDataset.rounds) {
       for (const tip of round.tips) {
@@ -199,12 +219,20 @@ export function computeLeaderboard(dataset: Dataset, seasonId: string): Leaderbo
         }
         bets += 1;
         oddsSum += tip.odds;
+        marketsSet.add(tip.market);
+        clubsSet.add(tip.home);
+        clubsSet.add(tip.away);
+        competitionsSet.add(tip.competition);
         if (tip.status === 'won') {
           won += 1;
           wonOddsSum += tip.odds;
           wonOddsProduct *= tip.odds;
+          if (maxWonOdds === null || tip.odds > maxWonOdds) maxWonOdds = tip.odds;
         } else if (tip.status === 'lost') {
           lost += 1;
+          lostOddsSum += tip.odds;
+          lostOddsProduct *= tip.odds;
+          if (minLostOdds === null || tip.odds < minLostOdds) minLostOdds = tip.odds;
         } else if (tip.status === 'push') {
           push += 1;
         } else {
@@ -229,7 +257,14 @@ export function computeLeaderboard(dataset: Dataset, seasonId: string): Leaderbo
       winRate: calcWinRate(won, lost),
       avgOdds: bets > 0 ? oddsSum / bets : null,
       avgWonOdds: won > 0 ? wonOddsSum / won : null,
+      avgLostOdds: lost > 0 ? lostOddsSum / lost : null,
+      maxWonOdds,
+      minLostOdds,
       wonOddsMultiplier: won > 0 ? wonOddsProduct : null,
+      lostOddsMultiplier: lost > 0 ? lostOddsProduct : null,
+      uniqueMarkets: marketsSet.size,
+      uniqueClubs: clubsSet.size,
+      uniqueCompetitions: competitionsSet.size,
       finesPaid: money?.lossFinesPaid ?? 0,
       pendingDebt: money?.pendingDebt ?? 0,
       lateFinesCount: money?.lateFinesCount ?? 0,

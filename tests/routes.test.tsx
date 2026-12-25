@@ -160,6 +160,31 @@ describe('App routes, shell, and public pages (Season 4)', () => {
     ).toBeInTheDocument();
   });
 
+  it('renders player profile top stats for odds, multipliers, and market/club/competition counts', () => {
+    const { unmount } = renderAt('/players/jose-magrinho');
+    expect(screen.getByText('Odd Média Ganha')).toBeInTheDocument();
+    expect(screen.getByText('Maior Odd Ganha')).toBeInTheDocument();
+    expect(screen.getByText('Multiplicador Verde')).toBeInTheDocument();
+    expect(screen.getByText('Odd Média Perdida')).toBeInTheDocument();
+    expect(screen.getByText('Menor Odd Perdida')).toBeInTheDocument();
+    expect(screen.getByText('Multiplicador Vermelho')).toBeInTheDocument();
+    expect(screen.getByText('Mercados Distintos')).toBeInTheDocument();
+    expect(screen.getByText('Clubes Distintos')).toBeInTheDocument();
+    expect(screen.getByText('Competições Distintas')).toBeInTheDocument();
+    unmount();
+
+    renderAt('/players/jose-magrinho', 'en');
+    expect(screen.getByText('Avg Won Odds')).toBeInTheDocument();
+    expect(screen.getByText('Biggest Odd Won')).toBeInTheDocument();
+    expect(screen.getByText('Green Multiplier')).toBeInTheDocument();
+    expect(screen.getByText('Avg Lost Odds')).toBeInTheDocument();
+    expect(screen.getByText('Smallest Odd Lost')).toBeInTheDocument();
+    expect(screen.getByText('Red Multiplier')).toBeInTheDocument();
+    expect(screen.getByText('Markets Bet On')).toBeInTheDocument();
+    expect(screen.getByText('Clubs Bet On')).toBeInTheDocument();
+    expect(screen.getByText('Competitions Bet On')).toBeInTheDocument();
+  });
+
   it('orders players alphabetically on TipEntryScreen and SettleScreen', () => {
     const s4 = dataset!.seasons[0]!;
     const expectedOrder = [...s4.season.players]

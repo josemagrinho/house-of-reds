@@ -205,71 +205,120 @@ export function PlayerDetailPage() {
         backLabel={t.nav.players}
       />
 
-      <section className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <StatCard
-          label={t.kpi.winRate}
-          value={fmtPct(s.winRate)}
-          subtext={`${s.won}${t.common.greenShort} / ${s.lost}${t.common.redShort}`}
-          tone="positive"
-        />
-        <StatCard
-          label={t.kpi.avgOdds}
-          value={fmtOdds(s.avgOdds)}
-          subtext={`${t.kpi.avgWonOdds}: ${fmtOdds(s.avgWonOdds)} · ${fmtMultiplier(s.wonOddsMultiplier)}`}
-        />
-        <StatCard
-          label={t.kpi.finesPaid}
-          value={fmtEur(s.finesPaid)}
-          subtext={`${t.kpi.lateFines}: ${s.lateFinesCount} (${fmtEur(s.lateFinesAmount)})`}
-        />
-        <StatCard
-          label={t.kpi.combinedOwed}
-          value={fmtEur(s.combinedTotalOwed)}
-          subtext={`${t.kpi.pendingDebt}: ${fmtEur(s.pendingDebt)} · ${t.kpi.unpaidLateFines}: ${fmtEur(s.unpaidLateFines)}`}
-          tone={s.combinedTotalOwed > 0 ? 'negative' : 'positive'}
-        />
-      </section>
+      <div className="space-y-3">
+        <section className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+          <StatCard
+            label={t.kpi.winRate}
+            value={fmtPct(s.winRate)}
+            subtext={`${s.won}${t.common.greenShort} / ${s.lost}${t.common.redShort}`}
+            tone="positive"
+          />
+          <StatCard
+            label={t.kpi.avgOdds}
+            value={fmtOdds(s.avgOdds)}
+            subtext={`${s.bets} ${t.common.totalBets}`}
+          />
+          <StatCard
+            label={t.kpi.finesPaid}
+            value={fmtEur(s.finesPaid)}
+            subtext={`${t.kpi.lateFines}: ${s.lateFinesCount} (${fmtEur(s.lateFinesAmount)})`}
+          />
+          <StatCard
+            label={t.kpi.combinedOwed}
+            value={fmtEur(s.combinedTotalOwed)}
+            subtext={`${t.kpi.pendingDebt}: ${fmtEur(s.pendingDebt)} · ${t.kpi.unpaidLateFines}: ${fmtEur(s.unpaidLateFines)}`}
+            tone={s.combinedTotalOwed > 0 ? 'negative' : 'positive'}
+          />
+        </section>
 
-      {/* Form, Streaks & Near Misses (M7 §7.4) */}
-      <section className="grid grid-cols-2 gap-3 lg:grid-cols-5">
-        <div className="rounded-lg border border-border bg-card p-4 shadow-xs">
-          <div className="text-xs font-medium tracking-wide text-muted-foreground uppercase">
-            {t.kpi.formLast5}
+        {/* Odds Extremes, Averages & Multipliers */}
+        <section className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+          <StatCard
+            label={t.kpi.avgWonOdds}
+            value={fmtOdds(s.avgWonOdds)}
+            tone={s.won > 0 ? 'positive' : 'default'}
+          />
+          <StatCard
+            label={t.kpi.maxWonOdds}
+            value={fmtOdds(s.maxWonOdds)}
+            tone={s.won > 0 ? 'positive' : 'default'}
+          />
+          <StatCard
+            label={t.kpi.greenMultiplier}
+            value={fmtMultiplier(s.wonOddsMultiplier)}
+            subtext={`${s.won} ${t.columns.greens.toLowerCase()}`}
+            tone={s.won > 0 ? 'positive' : 'default'}
+          />
+          <StatCard
+            label={t.kpi.avgLostOdds}
+            value={fmtOdds(s.avgLostOdds)}
+            tone={s.lost > 0 ? 'negative' : 'default'}
+          />
+          <StatCard
+            label={t.kpi.minLostOdds}
+            value={fmtOdds(s.minLostOdds)}
+            tone={s.lost > 0 ? 'negative' : 'default'}
+          />
+          <StatCard
+            label={t.kpi.redMultiplier}
+            value={fmtMultiplier(s.lostOddsMultiplier)}
+            subtext={`${s.lost} ${t.columns.reds.toLowerCase()}`}
+            tone={s.lost > 0 ? 'negative' : 'default'}
+          />
+        </section>
+
+        {/* Coverage: Markets, Clubs & Competitions */}
+        <section className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+          <StatCard label={t.kpi.marketsBetOn} value={String(s.uniqueMarkets)} />
+          <StatCard label={t.kpi.clubsBetOn} value={String(s.uniqueClubs)} />
+          <StatCard
+            label={t.kpi.competitionsBetOn}
+            value={String(s.uniqueCompetitions)}
+            className="col-span-2 sm:col-span-1"
+          />
+        </section>
+
+        {/* Form, Streaks & Near Misses (M7 §7.4) */}
+        <section className="grid grid-cols-2 gap-3 lg:grid-cols-5">
+          <div className="rounded-lg border border-border bg-card p-4 shadow-xs">
+            <div className="text-xs font-medium tracking-wide text-muted-foreground uppercase">
+              {t.kpi.formLast5}
+            </div>
+            <div className="mt-2">
+              <FormPills form={bundle.form.last5} />
+            </div>
           </div>
-          <div className="mt-2">
-            <FormPills form={bundle.form.last5} />
+          <div className="rounded-lg border border-border bg-card p-4 shadow-xs">
+            <div className="text-xs font-medium tracking-wide text-muted-foreground uppercase">
+              {t.kpi.currentStreak}
+            </div>
+            <div className="mt-2">
+              <StreakBadge streak={bundle.form.currentStreak} />
+            </div>
           </div>
-        </div>
-        <div className="rounded-lg border border-border bg-card p-4 shadow-xs">
-          <div className="text-xs font-medium tracking-wide text-muted-foreground uppercase">
-            {t.kpi.currentStreak}
-          </div>
-          <div className="mt-2">
-            <StreakBadge streak={bundle.form.currentStreak} />
-          </div>
-        </div>
-        <StatCard
-          label={t.kpi.longestGreenStreak}
-          value={`${bundle.form.longestGreenStreak}${t.common.winShort}`}
-          tone="positive"
-        />
-        <StatCard
-          label={t.kpi.longestRedStreak}
-          value={`${bundle.form.longestRedStreak}${t.common.lossShort}`}
-          tone="negative"
-        />
-        <StatCard
-          label={t.kpi.lostByOne}
-          value={String(bundle.lostByOne.count)}
-          subtext={
-            bundle.lostByOne.count > 0
-              ? `${bundle.lostByOne.count} ${t.common.ofWord} ${bundle.lostByOne.totalGroupCount} ${t.pages.playerDetail.groupLabel} · ${fmtEur(bundle.lostByOne.totalPotentialReturn)} ${t.common.missedWord}`
-              : `0 ${t.common.ofWord} ${bundle.lostByOne.totalGroupCount} ${t.pages.playerDetail.groupNearMissesLabel}`
-          }
-          tone={bundle.lostByOne.count > 0 ? 'negative' : 'positive'}
-          className="col-span-2 lg:col-span-1"
-        />
-      </section>
+          <StatCard
+            label={t.kpi.longestGreenStreak}
+            value={`${bundle.form.longestGreenStreak}${t.common.winShort}`}
+            tone="positive"
+          />
+          <StatCard
+            label={t.kpi.longestRedStreak}
+            value={`${bundle.form.longestRedStreak}${t.common.lossShort}`}
+            tone="negative"
+          />
+          <StatCard
+            label={t.kpi.lostByOne}
+            value={String(bundle.lostByOne.count)}
+            subtext={
+              bundle.lostByOne.count > 0
+                ? `${bundle.lostByOne.count} ${t.common.ofWord} ${bundle.lostByOne.totalGroupCount} ${t.pages.playerDetail.groupLabel} · ${fmtEur(bundle.lostByOne.totalPotentialReturn)} ${t.common.missedWord}`
+                : `0 ${t.common.ofWord} ${bundle.lostByOne.totalGroupCount} ${t.pages.playerDetail.groupNearMissesLabel}`
+            }
+            tone={bundle.lostByOne.count > 0 ? 'negative' : 'positive'}
+            className="col-span-2 lg:col-span-1"
+          />
+        </section>
+      </div>
 
       <section className="rounded-lg border border-border bg-card p-4 shadow-xs">
         <h2 className="mb-4 text-base font-semibold tracking-tight">

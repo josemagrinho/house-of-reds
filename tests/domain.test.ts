@@ -423,14 +423,85 @@ describe('stats engine (§7.1–§7.3)', () => {
     expect(alice.won).toBe(2);
     expect(alice.lost).toBe(0);
     expect(alice.winRate).toBe(1);
+    expect(alice.avgWonOdds).toBeCloseTo(1.65, 6);
+    expect(alice.avgLostOdds).toBeNull();
+    expect(alice.maxWonOdds).toBe(1.8);
+    expect(alice.minLostOdds).toBeNull();
     expect(alice.wonOddsMultiplier).toBeCloseTo(1.5 * 1.8, 6);
+    expect(alice.lostOddsMultiplier).toBeNull();
+    expect(alice.uniqueMarkets).toBe(1);
+    expect(alice.uniqueClubs).toBe(3);
+    expect(alice.uniqueCompetitions).toBe(1);
+
+    const dave = lb[2]!;
+    expect(dave.avgWonOdds).toBe(1.25);
+    expect(dave.avgLostOdds).toBe(2.35);
+    expect(dave.maxWonOdds).toBe(1.25);
+    expect(dave.minLostOdds).toBe(2.35);
+    expect(dave.wonOddsMultiplier).toBe(1.25);
+    expect(dave.lostOddsMultiplier).toBe(2.35);
+    expect(dave.uniqueMarkets).toBe(2);
+    expect(dave.uniqueClubs).toBe(3);
+    expect(dave.uniqueCompetitions).toBe(1);
 
     const bob = lb[3]!;
     expect(bob.won).toBe(0);
     expect(bob.lost).toBe(1);
     expect(bob.push).toBe(1);
     expect(bob.winRate).toBe(0);
+    expect(bob.avgWonOdds).toBeNull();
+    expect(bob.avgLostOdds).toBe(1.4);
+    expect(bob.maxWonOdds).toBeNull();
+    expect(bob.minLostOdds).toBe(1.4);
     expect(bob.wonOddsMultiplier).toBeNull();
+    expect(bob.lostOddsMultiplier).toBe(1.4);
+    expect(bob.uniqueMarkets).toBe(1);
+    expect(bob.uniqueClubs).toBe(3);
+    expect(bob.uniqueCompetitions).toBe(2);
+
+    // Multi-loss case: verify avgLostOdds, minLostOdds, and lostOddsMultiplier across 2+ losses
+    const multiLossDs: Dataset = {
+      ...ds,
+      seasons: [
+        {
+          ...s,
+          rounds: [
+            ...s.rounds,
+            {
+              number: 3,
+              status: 'settled',
+              opensAt: null,
+              closesAt: null,
+              draw: { seed: null, A: ['alice', 'bob'], B: ['carol', 'dave'] },
+              tips: [
+                {
+                  player: 'dave',
+                  multiple: 'B',
+                  competition: 'premier-league',
+                  home: 'sc-braga',
+                  away: 'sl-benfica',
+                  market: 'golos',
+                  period: 'TR',
+                  selection: 'Acima 2.5',
+                  odds: 1.45,
+                  kickoffAt: null,
+                  note: null,
+                  status: 'lost',
+                },
+              ],
+              lateFines: [],
+            },
+          ],
+        },
+      ],
+    };
+    const daveMulti = computePlayerStats(multiLossDs, 's-test', 'dave');
+    expect(daveMulti.summary.avgLostOdds).toBeCloseTo((2.35 + 1.45) / 2, 6);
+    expect(daveMulti.summary.minLostOdds).toBe(1.45);
+    expect(daveMulti.summary.lostOddsMultiplier).toBeCloseTo(2.35 * 1.45, 6);
+    expect(daveMulti.summary.uniqueMarkets).toBe(daveMulti.markets.length);
+    expect(daveMulti.summary.uniqueClubs).toBe(daveMulti.clubs.length);
+    expect(daveMulti.summary.uniqueCompetitions).toBe(daveMulti.competitions.length);
   });
 
   it('computes club, market, competition, odds-range, round, and single-player breakdowns', () => {
