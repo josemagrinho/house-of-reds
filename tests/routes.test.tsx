@@ -11,6 +11,7 @@ import { PreloadedDatasetProvider } from '@/data';
 import {
   computeClubBreakdown,
   computeCompetitionBreakdown,
+  computeGlobalStats,
   computeMarketBreakdown,
 } from '@/domain';
 import { I18nProvider, LOCALE_STORAGE_KEY, type Locale } from '@/i18n';
@@ -182,6 +183,7 @@ describe('App routes, shell, and public pages (Season 4)', () => {
     expect(screen.getByText('Mercados Distintos')).toBeInTheDocument();
     expect(screen.getByText('Clubes Distintos')).toBeInTheDocument();
     expect(screen.getByText('Competições Distintas')).toBeInTheDocument();
+    expect(screen.getByText('Golos nos Jogos')).toBeInTheDocument();
 
     const sectionNav = screen.getByRole('navigation', { name: 'Secções da página' });
     const clubsTarget = document.getElementById('clubs');
@@ -211,12 +213,14 @@ describe('App routes, shell, and public pages (Season 4)', () => {
     expect(screen.getByText('Markets Bet On')).toBeInTheDocument();
     expect(screen.getByText('Clubs Bet On')).toBeInTheDocument();
     expect(screen.getByText('Competitions Bet On')).toBeInTheDocument();
+    expect(screen.getByText('Goals in Games')).toBeInTheDocument();
   });
 
   it('renders season coverage totals and section nav on Overall Stats', () => {
     const marketsCount = computeMarketBreakdown(dataset!, 's4').length;
     const clubsCount = computeClubBreakdown(dataset!, 's4').length;
     const competitionsCount = computeCompetitionBreakdown(dataset!, 's4').length;
+    const globalGoals = computeGlobalStats(dataset!.seasons[0]!).totalGoals;
 
     renderAt('/stats');
     const coverageHeading = screen.getByRole('heading', {
@@ -227,9 +231,11 @@ describe('App routes, shell, and public pages (Season 4)', () => {
     expect(within(coverageSection).getByText('Mercados Distintos')).toBeInTheDocument();
     expect(within(coverageSection).getByText('Clubes Distintos')).toBeInTheDocument();
     expect(within(coverageSection).getByText('Competições Distintas')).toBeInTheDocument();
+    expect(within(coverageSection).getByText('Golos nos Jogos')).toBeInTheDocument();
     expect(within(coverageSection).getByText(String(marketsCount))).toBeInTheDocument();
     expect(within(coverageSection).getByText(String(clubsCount))).toBeInTheDocument();
     expect(within(coverageSection).getByText(String(competitionsCount))).toBeInTheDocument();
+    expect(within(coverageSection).getByText(String(globalGoals))).toBeInTheDocument();
 
     const sectionNav = screen.getByRole('navigation', { name: 'Secções da página' });
     expect(within(sectionNav).getByRole('button', { name: 'Abrangência' })).toBeInTheDocument();

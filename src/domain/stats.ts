@@ -16,6 +16,19 @@ import {
   type PlayerMoney,
 } from './rules';
 
+const MATCH_RESULT_RE = /^\s*(\d+)\s*[-–:]\s*(\d+)\s*$/;
+
+export function parseMatchGoals(
+  matchResult: string | null | undefined,
+): { home: number; away: number; total: number } | null {
+  if (!matchResult) return null;
+  const match = MATCH_RESULT_RE.exec(matchResult);
+  if (!match) return null;
+  const home = Number(match[1]);
+  const away = Number(match[2]);
+  return { home, away, total: home + away };
+}
+
 export interface GlobalStats {
   seasonId: string;
   roundsCount: number;
@@ -31,6 +44,12 @@ export interface GlobalStats {
   pending: number;
   /** greens / (greens + reds) (Decision D-2). */
   winRate: number | null;
+  /** Total goals scored across all active tips with a valid matchResult. */
+  totalGoals: number;
+  /** Number of active tips with a parsed matchResult. */
+  matchesWithGoals: number;
+  /** Average goals per match across tips with a parsed matchResult. */
+  avgGoalsPerMatch: number | null;
   totalStaked: number;
   totalReturns: number;
   profit: number;
@@ -60,6 +79,8 @@ export function computeGlobalStats(seasonDataset: SeasonDataset): GlobalStats {
   let pushes = 0;
   let noBets = 0;
   let pending = 0;
+  let totalGoals = 0;
+  let matchesWithGoals = 0;
 
   let totalStaked = 0;
   let totalReturns = 0;
@@ -76,6 +97,11 @@ export function computeGlobalStats(seasonDataset: SeasonDataset): GlobalStats {
         continue;
       }
       realBets += 1;
+      const parsedGoals = parseMatchGoals(tip.matchResult);
+      if (parsedGoals) {
+        totalGoals += parsedGoals.total;
+        matchesWithGoals += 1;
+      }
       if (tip.status === 'won') greens += 1;
       else if (tip.status === 'lost') reds += 1;
       else if (tip.status === 'push') pushes += 1;
@@ -108,6 +134,9 @@ export function computeGlobalStats(seasonDataset: SeasonDataset): GlobalStats {
     noBets,
     pending,
     winRate: calcWinRate(greens, reds),
+    totalGoals,
+    matchesWithGoals,
+    avgGoalsPerMatch: matchesWithGoals > 0 ? totalGoals / matchesWithGoals : null,
     totalStaked,
     totalReturns,
     profit: roundCents(totalReturns - totalStaked),
@@ -154,6 +183,12 @@ export interface LeaderboardRow {
   uniqueClubs: number;
   /** Number of distinct competitions across the player's active bets. */
   uniqueCompetitions: number;
+  /** Total goals scored across the player's games with a valid matchResult. */
+  totalGoals: number;
+  /** Number of the player's games with a parsed matchResult. */
+  matchesWithGoals: number;
+  /** Average goals per game across the player's games with a parsed matchResult. */
+  avgGoalsPerMatch: number | null;
   finesPaid: number;
   pendingDebt: number;
   lateFinesCount: number;
@@ -205,6 +240,8 @@ export function computeLeaderboard(dataset: Dataset, seasonId: string): Leaderbo
     let minLostOdds: number | null = null;
     let wonOddsProduct = 1;
     let lostOddsProduct = 1;
+    let totalGoals = 0;
+    let matchesWithGoals = 0;
     const marketsSet = new Set<string>();
     const clubsSet = new Set<string>();
     const competitionsSet = new Set<string>();
@@ -223,6 +260,11 @@ export function computeLeaderboard(dataset: Dataset, seasonId: string): Leaderbo
         clubsSet.add(tip.home);
         clubsSet.add(tip.away);
         competitionsSet.add(tip.competition);
+        const parsedGoals = parseMatchGoals(tip.matchResult);
+        if (parsedGoals) {
+          totalGoals += parsedGoals.total;
+          matchesWithGoals += 1;
+        }
         if (tip.status === 'won') {
           won += 1;
           wonOddsSum += tip.odds;
@@ -265,6 +307,9 @@ export function computeLeaderboard(dataset: Dataset, seasonId: string): Leaderbo
       uniqueMarkets: marketsSet.size,
       uniqueClubs: clubsSet.size,
       uniqueCompetitions: competitionsSet.size,
+      totalGoals,
+      matchesWithGoals,
+      avgGoalsPerMatch: matchesWithGoals > 0 ? totalGoals / matchesWithGoals : null,
       finesPaid: money?.lossFinesPaid ?? 0,
       pendingDebt: money?.pendingDebt ?? 0,
       lateFinesCount: money?.lateFinesCount ?? 0,

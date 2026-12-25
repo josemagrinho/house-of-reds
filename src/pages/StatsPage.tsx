@@ -25,6 +25,7 @@ import { useDataset } from '@/data';
 import {
   computeClubBreakdown,
   computeCompetitionBreakdown,
+  computeGlobalStats,
   computeGlobalTrendSeries,
   computeMarketBreakdown,
   computeMultiplesLostByOne,
@@ -47,6 +48,7 @@ export function StatsPage() {
   if (error) return <ErrorState error={error} />;
   if (!dataset || !season) return null;
 
+  const globalStats = computeGlobalStats(season);
   const clubs = computeClubBreakdown(dataset, seasonId);
   const markets = computeMarketBreakdown(dataset, seasonId);
   const competitions = computeCompetitionBreakdown(dataset, seasonId);
@@ -89,13 +91,18 @@ export function StatsPage() {
 
       <section id="coverage" className="scroll-mt-20 space-y-3">
         <h2 className="text-lg font-semibold tracking-tight">{t.pages.stats.coverageTitle}</h2>
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+        <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
           <StatCard label={t.kpi.marketsBetOn} value={String(markets.length)} />
           <StatCard label={t.kpi.clubsBetOn} value={String(clubs.length)} />
+          <StatCard label={t.kpi.competitionsBetOn} value={String(competitions.length)} />
           <StatCard
-            label={t.kpi.competitionsBetOn}
-            value={String(competitions.length)}
-            className="col-span-2 sm:col-span-1"
+            label={t.kpi.goalsInGames}
+            value={globalStats.matchesWithGoals > 0 ? String(globalStats.totalGoals) : '—'}
+            subtext={
+              globalStats.avgGoalsPerMatch !== null
+                ? `${globalStats.avgGoalsPerMatch.toFixed(2)} ${t.common.perGameSuffix} · ${globalStats.matchesWithGoals} ${t.common.gamesWord}`
+                : undefined
+            }
           />
         </div>
       </section>

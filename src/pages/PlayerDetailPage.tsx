@@ -319,13 +319,18 @@ export function PlayerDetailPage() {
         <h2 className="text-lg font-semibold tracking-tight">
           {t.pages.playerDetail.coverageSection}
         </h2>
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+        <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
           <StatCard label={t.kpi.marketsBetOn} value={String(s.uniqueMarkets)} />
           <StatCard label={t.kpi.clubsBetOn} value={String(s.uniqueClubs)} />
+          <StatCard label={t.kpi.competitionsBetOn} value={String(s.uniqueCompetitions)} />
           <StatCard
-            label={t.kpi.competitionsBetOn}
-            value={String(s.uniqueCompetitions)}
-            className="col-span-2 sm:col-span-1"
+            label={t.kpi.goalsInGames}
+            value={s.matchesWithGoals > 0 ? String(s.totalGoals) : '—'}
+            subtext={
+              s.avgGoalsPerMatch !== null
+                ? `${s.avgGoalsPerMatch.toFixed(2)} ${t.common.perGameSuffix} · ${s.matchesWithGoals} ${t.common.gamesWord}`
+                : undefined
+            }
           />
         </div>
       </section>

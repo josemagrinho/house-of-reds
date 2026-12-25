@@ -19,6 +19,7 @@ import {
   computeRoundBreakdown,
   formatTipLabel,
   indexMasterData,
+  parseMatchGoals,
 } from '../src/domain';
 
 const RULES: SeasonRules = {
@@ -502,6 +503,80 @@ describe('stats engine (§7.1–§7.3)', () => {
     expect(daveMulti.summary.uniqueMarkets).toBe(daveMulti.markets.length);
     expect(daveMulti.summary.uniqueClubs).toBe(daveMulti.clubs.length);
     expect(daveMulti.summary.uniqueCompetitions).toBe(daveMulti.competitions.length);
+  });
+
+  it('parses matchResult goals and aggregates total and average goals per player and globally', () => {
+    expect(parseMatchGoals('2-1')).toEqual({ home: 2, away: 1, total: 3 });
+    expect(parseMatchGoals(' 0 – 0 ')).toEqual({ home: 0, away: 0, total: 0 });
+    expect(parseMatchGoals('3:2')).toEqual({ home: 3, away: 2, total: 5 });
+    expect(parseMatchGoals(null)).toBeNull();
+    expect(parseMatchGoals(undefined)).toBeNull();
+    expect(parseMatchGoals('postponed')).toBeNull();
+
+    const goalsDs: Dataset = {
+      ...ds,
+      seasons: [
+        {
+          ...s,
+          rounds: [
+            {
+              ...s.rounds[0]!,
+              tips: s.rounds[0]!.tips.map((tip) =>
+                tip.status === 'no_bet'
+                  ? tip
+                  : tip.player === 'alice'
+                    ? { ...tip, matchResult: '2-1' }
+                    : tip.player === 'bob'
+                      ? { ...tip, matchResult: '3-2' }
+                      : tip.player === 'carol'
+                        ? { ...tip, matchResult: '0-0' }
+                        : { ...tip, matchResult: null },
+              ),
+            },
+            {
+              ...s.rounds[1]!,
+              tips: s.rounds[1]!.tips.map((tip) =>
+                tip.status === 'no_bet'
+                  ? tip
+                  : tip.player === 'alice'
+                    ? { ...tip, matchResult: '4-1' }
+                    : tip.player === 'bob'
+                      ? { ...tip, matchResult: '1-0' }
+                      : { ...tip, matchResult: '2-2' },
+              ),
+            },
+          ],
+        },
+      ],
+    };
+
+    const g = computeGlobalStats(goalsDs.seasons[0]!);
+    // 3 + 5 + 0 + (null) + 5 + 1 + 4 = 18 across 6 matches with scores
+    expect(g.totalGoals).toBe(18);
+    expect(g.matchesWithGoals).toBe(6);
+    expect(g.avgGoalsPerMatch).toBe(3);
+
+    const byId = new Map(computeLeaderboard(goalsDs, 's-test').map((r) => [r.playerId, r]));
+    expect(byId.get('alice')).toMatchObject({
+      totalGoals: 8,
+      matchesWithGoals: 2,
+      avgGoalsPerMatch: 4,
+    });
+    expect(byId.get('bob')).toMatchObject({
+      totalGoals: 6,
+      matchesWithGoals: 2,
+      avgGoalsPerMatch: 3,
+    });
+    expect(byId.get('carol')).toMatchObject({
+      totalGoals: 0,
+      matchesWithGoals: 1,
+      avgGoalsPerMatch: 0,
+    });
+    expect(byId.get('dave')).toMatchObject({
+      totalGoals: 4,
+      matchesWithGoals: 1,
+      avgGoalsPerMatch: 4,
+    });
   });
 
   it('computes club, market, competition, odds-range, round, and single-player breakdowns', () => {
