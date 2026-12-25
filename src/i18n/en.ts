@@ -73,6 +73,8 @@ export const en = {
     homeShort: 'H',
     awayShort: 'A',
     last5FormLabel: 'Last 5 form',
+    sectionNavLabel: 'Page sections',
+    mobileSectionNavLabel: 'Quick jump to section',
   },
   status: {
     won: 'Won',
@@ -198,6 +200,13 @@ export const en = {
     playerDetail: {
       title: 'Player',
       notFound: 'Player not found.',
+      overviewSection: 'Overview',
+      oddsSection: 'Odds & Multipliers',
+      coverageSection: 'Coverage',
+      formSection: 'Form & Streaks',
+      winRateShort: 'Win Rate',
+      lostByOneShort: 'Lost by 1',
+      marketsAndOddsShort: 'Markets & Odds',
       clubsSection: 'By Club',
       marketsSection: 'By Market',
       competitionsSection: 'By Competition',
@@ -269,6 +278,10 @@ export const en = {
     stats: {
       title: 'Overall Stats',
       subtitle: 'Near-miss multiples and breakdowns by market, competition, and odds range.',
+      coverageTitle: 'Season Coverage',
+      coverageShort: 'Coverage',
+      lostByOneShort: 'Lost by 1',
+      chartsShort: 'Charts',
       lostByOneTitle: 'Multiples Lost by 1 Game',
       lostByOneByPlayerTitle: 'Sole Losing Tip by Player',
       lostByOneDetailsTitle: 'Near-Miss Multiples',

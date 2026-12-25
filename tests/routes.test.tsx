@@ -1,13 +1,18 @@
 import { resolve } from 'node:path';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { fireEvent, render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
-import { beforeEach, describe, expect, it } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { App, AppRoutes } from '@/App';
 import type { GitHubApiClient, RepoSnapshot } from '@/admin';
 import { SettleScreen } from '@/admin/screens/SettleScreen';
 import { TipEntryScreen } from '@/admin/screens/TipEntryScreen';
 import { PreloadedDatasetProvider } from '@/data';
+import {
+  computeClubBreakdown,
+  computeCompetitionBreakdown,
+  computeMarketBreakdown,
+} from '@/domain';
 import { I18nProvider, LOCALE_STORAGE_KEY, type Locale } from '@/i18n';
 import { loadAndValidateDataDir } from '../scripts/validate';
 
@@ -160,8 +165,14 @@ describe('App routes, shell, and public pages (Season 4)', () => {
     ).toBeInTheDocument();
   });
 
-  it('renders player profile top stats for odds, multipliers, and market/club/competition counts', () => {
+  it('renders player profile top stats grouped by category and vertical quick-travel nav', () => {
     const { unmount } = renderAt('/players/jose-magrinho');
+    expect(screen.getByRole('heading', { level: 2, name: 'Resumo' })).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', { level: 2, name: 'Odds & Multiplicadores' }),
+    ).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 2, name: 'Abrangência' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 2, name: 'Forma & Séries' })).toBeInTheDocument();
     expect(screen.getByText('Odd Média Ganha')).toBeInTheDocument();
     expect(screen.getByText('Maior Odd Ganha')).toBeInTheDocument();
     expect(screen.getByText('Multiplicador Verde')).toBeInTheDocument();
@@ -171,9 +182,26 @@ describe('App routes, shell, and public pages (Season 4)', () => {
     expect(screen.getByText('Mercados Distintos')).toBeInTheDocument();
     expect(screen.getByText('Clubes Distintos')).toBeInTheDocument();
     expect(screen.getByText('Competições Distintas')).toBeInTheDocument();
+
+    const sectionNav = screen.getByRole('navigation', { name: 'Secções da página' });
+    const clubsTarget = document.getElementById('clubs');
+    expect(clubsTarget).not.toBeNull();
+    const scrollSpy = vi.fn();
+    clubsTarget!.scrollIntoView = scrollSpy;
+
+    const clubsBtn = within(sectionNav).getByRole('button', { name: 'Por Clube' });
+    fireEvent.click(clubsBtn);
+    expect(scrollSpy).toHaveBeenCalledWith({ behavior: 'smooth', block: 'start' });
+    expect(clubsBtn).toHaveAttribute('aria-current', 'location');
     unmount();
 
     renderAt('/players/jose-magrinho', 'en');
+    expect(screen.getByRole('heading', { level: 2, name: 'Overview' })).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', { level: 2, name: 'Odds & Multipliers' }),
+    ).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 2, name: 'Coverage' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 2, name: 'Form & Streaks' })).toBeInTheDocument();
     expect(screen.getByText('Avg Won Odds')).toBeInTheDocument();
     expect(screen.getByText('Biggest Odd Won')).toBeInTheDocument();
     expect(screen.getByText('Green Multiplier')).toBeInTheDocument();
@@ -183,6 +211,29 @@ describe('App routes, shell, and public pages (Season 4)', () => {
     expect(screen.getByText('Markets Bet On')).toBeInTheDocument();
     expect(screen.getByText('Clubs Bet On')).toBeInTheDocument();
     expect(screen.getByText('Competitions Bet On')).toBeInTheDocument();
+  });
+
+  it('renders season coverage totals and section nav on Overall Stats', () => {
+    const marketsCount = computeMarketBreakdown(dataset!, 's4').length;
+    const clubsCount = computeClubBreakdown(dataset!, 's4').length;
+    const competitionsCount = computeCompetitionBreakdown(dataset!, 's4').length;
+
+    renderAt('/stats');
+    const coverageHeading = screen.getByRole('heading', {
+      level: 2,
+      name: 'Abrangência da Temporada',
+    });
+    const coverageSection = coverageHeading.closest('section')!;
+    expect(within(coverageSection).getByText('Mercados Distintos')).toBeInTheDocument();
+    expect(within(coverageSection).getByText('Clubes Distintos')).toBeInTheDocument();
+    expect(within(coverageSection).getByText('Competições Distintas')).toBeInTheDocument();
+    expect(within(coverageSection).getByText(String(marketsCount))).toBeInTheDocument();
+    expect(within(coverageSection).getByText(String(clubsCount))).toBeInTheDocument();
+    expect(within(coverageSection).getByText(String(competitionsCount))).toBeInTheDocument();
+
+    const sectionNav = screen.getByRole('navigation', { name: 'Secções da página' });
+    expect(within(sectionNav).getByRole('button', { name: 'Abrangência' })).toBeInTheDocument();
+    expect(within(sectionNav).getByRole('button', { name: 'Por Mercado' })).toBeInTheDocument();
   });
 
   it('orders players alphabetically on TipEntryScreen and SettleScreen', () => {

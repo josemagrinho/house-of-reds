@@ -75,6 +75,8 @@ export const pt: Translations = {
     homeShort: 'C',
     awayShort: 'F',
     last5FormLabel: 'Forma dos últimos 5',
+    sectionNavLabel: 'Secções da página',
+    mobileSectionNavLabel: 'Ir para secção',
   },
   status: {
     won: 'Ganha',
@@ -200,6 +202,13 @@ export const pt: Translations = {
     playerDetail: {
       title: 'Jogador',
       notFound: 'Jogador não encontrado.',
+      overviewSection: 'Resumo',
+      oddsSection: 'Odds & Multiplicadores',
+      coverageSection: 'Abrangência',
+      formSection: 'Forma & Séries',
+      winRateShort: 'Evolução',
+      lostByOneShort: 'Perdidas por 1',
+      marketsAndOddsShort: 'Mercados & Odds',
       clubsSection: 'Por Clube',
       marketsSection: 'Por Mercado',
       competitionsSection: 'Por Competição',
@@ -270,6 +279,10 @@ export const pt: Translations = {
     stats: {
       title: 'Estatísticas Gerais',
       subtitle: 'Múltiplas perdidas por 1 jogo e detalhe por mercado, competição e faixa de odd.',
+      coverageTitle: 'Abrangência da Temporada',
+      coverageShort: 'Abrangência',
+      lostByOneShort: 'Perdidas por 1',
+      chartsShort: 'Gráficos',
       lostByOneTitle: 'Múltiplas Perdidas por 1 Jogo',
       lostByOneByPlayerTitle: 'Única Tip Perdida por Jogador',
       lostByOneDetailsTitle: 'Múltiplas Perdidas por 1',

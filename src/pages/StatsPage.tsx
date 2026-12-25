@@ -19,9 +19,11 @@ import {
 } from '@/components/BreakdownColumns';
 import { DataTable } from '@/components/DataTable';
 import { ErrorState, LoadingState, PageHeader } from '@/components/PageState';
+import { SectionNav, type SectionNavItem } from '@/components/SectionNav';
 import { StatCard } from '@/components/StatCard';
 import { useDataset } from '@/data';
 import {
+  computeClubBreakdown,
   computeCompetitionBreakdown,
   computeGlobalTrendSeries,
   computeMarketBreakdown,
@@ -45,6 +47,7 @@ export function StatsPage() {
   if (error) return <ErrorState error={error} />;
   if (!dataset || !season) return null;
 
+  const clubs = computeClubBreakdown(dataset, seasonId);
   const markets = computeMarketBreakdown(dataset, seasonId);
   const competitions = computeCompetitionBreakdown(dataset, seasonId);
   const oddsRanges = computeOddsRangeBreakdown(dataset, seasonId);
@@ -65,11 +68,39 @@ export function StatsPage() {
     winRatePct: r.winRate !== null ? Number((r.winRate * 100).toFixed(1)) : 0,
   }));
 
+  const sections: SectionNavItem[] = [
+    { id: 'coverage', label: t.pages.stats.coverageShort },
+    { id: 'lost-by-one', label: t.pages.stats.lostByOneShort },
+    { id: 'charts', label: t.pages.stats.chartsShort },
+    { id: 'odds-ranges', label: t.pages.stats.oddsRangesTitle },
+    { id: 'markets', label: t.pages.stats.marketsTitle },
+    { id: 'competitions', label: t.pages.stats.competitionsTitle },
+  ];
+
   return (
     <div className="space-y-8">
       <PageHeader title={t.pages.stats.title} subtitle={t.pages.stats.subtitle} />
 
-      <section className="space-y-4">
+      <SectionNav
+        items={sections}
+        ariaLabel={t.common.sectionNavLabel}
+        mobileAriaLabel={t.common.mobileSectionNavLabel}
+      />
+
+      <section id="coverage" className="scroll-mt-20 space-y-3">
+        <h2 className="text-lg font-semibold tracking-tight">{t.pages.stats.coverageTitle}</h2>
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+          <StatCard label={t.kpi.marketsBetOn} value={String(markets.length)} />
+          <StatCard label={t.kpi.clubsBetOn} value={String(clubs.length)} />
+          <StatCard
+            label={t.kpi.competitionsBetOn}
+            value={String(competitions.length)}
+            className="col-span-2 sm:col-span-1"
+          />
+        </div>
+      </section>
+
+      <section id="lost-by-one" className="scroll-mt-20 space-y-4">
         <h2 className="text-lg font-semibold tracking-tight">{t.pages.stats.lostByOneTitle}</h2>
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
           <StatCard
@@ -122,7 +153,7 @@ export function StatsPage() {
         )}
       </section>
 
-      <div className="grid gap-6 lg:grid-cols-2">
+      <div id="charts" className="scroll-mt-20 grid gap-6 lg:grid-cols-2">
         <section className="rounded-lg border border-border bg-card p-4 shadow-xs">
           <h2 className="mb-4 text-base font-semibold tracking-tight">
             {t.pages.stats.oddsChartTitle}
@@ -184,12 +215,12 @@ export function StatsPage() {
         </section>
       </div>
 
-      <section className="space-y-3">
+      <section id="odds-ranges" className="scroll-mt-20 space-y-3">
         <h2 className="text-lg font-semibold tracking-tight">{t.pages.stats.oddsRangesTitle}</h2>
         <DataTable data={oddsRanges} columns={oddsRangeColumns} />
       </section>
 
-      <section className="space-y-3">
+      <section id="markets" className="scroll-mt-20 space-y-3">
         <h2 className="text-lg font-semibold tracking-tight">{t.pages.stats.marketsTitle}</h2>
         <DataTable
           data={markets}
@@ -199,7 +230,7 @@ export function StatsPage() {
         />
       </section>
 
-      <section className="space-y-3">
+      <section id="competitions" className="scroll-mt-20 space-y-3">
         <h2 className="text-lg font-semibold tracking-tight">{t.pages.stats.competitionsTitle}</h2>
         <DataTable
           data={competitions}

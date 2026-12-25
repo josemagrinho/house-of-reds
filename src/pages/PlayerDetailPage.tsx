@@ -21,6 +21,7 @@ import {
 import { DataTable } from '@/components/DataTable';
 import { FormPills, StreakBadge } from '@/components/FormPills';
 import { ErrorState, LoadingState, NotFoundBlock, PageHeader } from '@/components/PageState';
+import { SectionNav, type SectionNavItem } from '@/components/SectionNav';
 import { StatCard } from '@/components/StatCard';
 import { MatchResultCell, StatusBadge } from '@/components/StatusBadge';
 import { useDataset } from '@/data';
@@ -196,6 +197,21 @@ export function PlayerDetailPage() {
       ];
     });
 
+  const sections: SectionNavItem[] = [
+    { id: 'overview', label: t.pages.playerDetail.overviewSection },
+    { id: 'odds', label: t.pages.playerDetail.oddsSection },
+    { id: 'coverage', label: t.pages.playerDetail.coverageSection },
+    { id: 'form', label: t.pages.playerDetail.formSection },
+    { id: 'win-rate', label: t.pages.playerDetail.winRateShort },
+    ...(bundle.lostByOne.items.length > 0
+      ? [{ id: 'lost-by-one', label: t.pages.playerDetail.lostByOneShort }]
+      : []),
+    { id: 'tips', label: t.pages.playerDetail.tipsSection },
+    { id: 'markets', label: t.pages.playerDetail.marketsAndOddsShort },
+    { id: 'competitions', label: t.pages.playerDetail.competitionsSection },
+    { id: 'clubs', label: t.pages.playerDetail.clubsSection },
+  ];
+
   return (
     <div className="space-y-8">
       <PageHeader
@@ -205,8 +221,17 @@ export function PlayerDetailPage() {
         backLabel={t.nav.players}
       />
 
-      <div className="space-y-3">
-        <section className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+      <SectionNav
+        items={sections}
+        ariaLabel={t.common.sectionNavLabel}
+        mobileAriaLabel={t.common.mobileSectionNavLabel}
+      />
+
+      <section id="overview" className="scroll-mt-20 space-y-3">
+        <h2 className="text-lg font-semibold tracking-tight">
+          {t.pages.playerDetail.overviewSection}
+        </h2>
+        <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
           <StatCard
             label={t.kpi.winRate}
             value={fmtPct(s.winRate)}
@@ -229,46 +254,69 @@ export function PlayerDetailPage() {
             subtext={`${t.kpi.pendingDebt}: ${fmtEur(s.pendingDebt)} · ${t.kpi.unpaidLateFines}: ${fmtEur(s.unpaidLateFines)}`}
             tone={s.combinedTotalOwed > 0 ? 'negative' : 'positive'}
           />
-        </section>
+        </div>
+      </section>
 
-        {/* Odds Extremes, Averages & Multipliers */}
-        <section className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
-          <StatCard
-            label={t.kpi.avgWonOdds}
-            value={fmtOdds(s.avgWonOdds)}
-            tone={s.won > 0 ? 'positive' : 'default'}
-          />
-          <StatCard
-            label={t.kpi.maxWonOdds}
-            value={fmtOdds(s.maxWonOdds)}
-            tone={s.won > 0 ? 'positive' : 'default'}
-          />
-          <StatCard
-            label={t.kpi.greenMultiplier}
-            value={fmtMultiplier(s.wonOddsMultiplier)}
-            subtext={`${s.won} ${t.columns.greens.toLowerCase()}`}
-            tone={s.won > 0 ? 'positive' : 'default'}
-          />
-          <StatCard
-            label={t.kpi.avgLostOdds}
-            value={fmtOdds(s.avgLostOdds)}
-            tone={s.lost > 0 ? 'negative' : 'default'}
-          />
-          <StatCard
-            label={t.kpi.minLostOdds}
-            value={fmtOdds(s.minLostOdds)}
-            tone={s.lost > 0 ? 'negative' : 'default'}
-          />
-          <StatCard
-            label={t.kpi.redMultiplier}
-            value={fmtMultiplier(s.lostOddsMultiplier)}
-            subtext={`${s.lost} ${t.columns.reds.toLowerCase()}`}
-            tone={s.lost > 0 ? 'negative' : 'default'}
-          />
-        </section>
+      <section id="odds" className="scroll-mt-20 space-y-4">
+        <h2 className="text-lg font-semibold tracking-tight">{t.pages.playerDetail.oddsSection}</h2>
+        <div className="space-y-3">
+          <div className="space-y-1.5">
+            <div className="text-xs font-semibold tracking-wider text-emerald-600 uppercase dark:text-emerald-400">
+              {t.columns.greens}
+            </div>
+            <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+              <StatCard
+                label={t.kpi.avgWonOdds}
+                value={fmtOdds(s.avgWonOdds)}
+                tone={s.won > 0 ? 'positive' : 'default'}
+              />
+              <StatCard
+                label={t.kpi.maxWonOdds}
+                value={fmtOdds(s.maxWonOdds)}
+                tone={s.won > 0 ? 'positive' : 'default'}
+              />
+              <StatCard
+                label={t.kpi.greenMultiplier}
+                value={fmtMultiplier(s.wonOddsMultiplier)}
+                subtext={`${s.won} ${t.columns.greens.toLowerCase()}`}
+                tone={s.won > 0 ? 'positive' : 'default'}
+                className="col-span-2 sm:col-span-1"
+              />
+            </div>
+          </div>
 
-        {/* Coverage: Markets, Clubs & Competitions */}
-        <section className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+          <div className="space-y-1.5">
+            <div className="text-xs font-semibold tracking-wider text-red-600 uppercase dark:text-red-400">
+              {t.columns.reds}
+            </div>
+            <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+              <StatCard
+                label={t.kpi.avgLostOdds}
+                value={fmtOdds(s.avgLostOdds)}
+                tone={s.lost > 0 ? 'negative' : 'default'}
+              />
+              <StatCard
+                label={t.kpi.minLostOdds}
+                value={fmtOdds(s.minLostOdds)}
+                tone={s.lost > 0 ? 'negative' : 'default'}
+              />
+              <StatCard
+                label={t.kpi.redMultiplier}
+                value={fmtMultiplier(s.lostOddsMultiplier)}
+                subtext={`${s.lost} ${t.columns.reds.toLowerCase()}`}
+                tone={s.lost > 0 ? 'negative' : 'default'}
+                className="col-span-2 sm:col-span-1"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="coverage" className="scroll-mt-20 space-y-3">
+        <h2 className="text-lg font-semibold tracking-tight">
+          {t.pages.playerDetail.coverageSection}
+        </h2>
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
           <StatCard label={t.kpi.marketsBetOn} value={String(s.uniqueMarkets)} />
           <StatCard label={t.kpi.clubsBetOn} value={String(s.uniqueClubs)} />
           <StatCard
@@ -276,10 +324,13 @@ export function PlayerDetailPage() {
             value={String(s.uniqueCompetitions)}
             className="col-span-2 sm:col-span-1"
           />
-        </section>
+        </div>
+      </section>
 
-        {/* Form, Streaks & Near Misses (M7 §7.4) */}
-        <section className="grid grid-cols-2 gap-3 lg:grid-cols-5">
+      {/* Form, Streaks & Near Misses (M7 §7.4) */}
+      <section id="form" className="scroll-mt-20 space-y-3">
+        <h2 className="text-lg font-semibold tracking-tight">{t.pages.playerDetail.formSection}</h2>
+        <div className="grid grid-cols-2 gap-3 lg:grid-cols-5">
           <div className="rounded-lg border border-border bg-card p-4 shadow-xs">
             <div className="text-xs font-medium tracking-wide text-muted-foreground uppercase">
               {t.kpi.formLast5}
@@ -317,10 +368,13 @@ export function PlayerDetailPage() {
             tone={bundle.lostByOne.count > 0 ? 'negative' : 'positive'}
             className="col-span-2 lg:col-span-1"
           />
-        </section>
-      </div>
+        </div>
+      </section>
 
-      <section className="rounded-lg border border-border bg-card p-4 shadow-xs">
+      <section
+        id="win-rate"
+        className="scroll-mt-20 rounded-lg border border-border bg-card p-4 shadow-xs"
+      >
         <h2 className="mb-4 text-base font-semibold tracking-tight">
           {t.pages.playerDetail.winRateChartTitle}
         </h2>
@@ -354,7 +408,7 @@ export function PlayerDetailPage() {
       </section>
 
       {bundle.lostByOne.items.length > 0 ? (
-        <section className="space-y-3">
+        <section id="lost-by-one" className="scroll-mt-20 space-y-3">
           <h2 className="text-lg font-semibold tracking-tight">
             {t.pages.playerDetail.lostByOneSection}
           </h2>
@@ -362,12 +416,12 @@ export function PlayerDetailPage() {
         </section>
       ) : null}
 
-      <section className="space-y-3">
+      <section id="tips" className="scroll-mt-20 space-y-3">
         <h2 className="text-lg font-semibold tracking-tight">{t.pages.playerDetail.tipsSection}</h2>
         <DataTable data={playerTips} columns={tipColumns} />
       </section>
 
-      <div className="grid gap-8 lg:grid-cols-2">
+      <div id="markets" className="scroll-mt-20 grid gap-8 lg:grid-cols-2">
         <section className="space-y-3">
           <h2 className="text-lg font-semibold tracking-tight">
             {t.pages.playerDetail.marketsSection}
@@ -383,14 +437,14 @@ export function PlayerDetailPage() {
         </section>
       </div>
 
-      <section className="space-y-3">
+      <section id="competitions" className="scroll-mt-20 space-y-3">
         <h2 className="text-lg font-semibold tracking-tight">
           {t.pages.playerDetail.competitionsSection}
         </h2>
         <DataTable data={bundle.competitions} columns={competitionColumns} />
       </section>
 
-      <section className="space-y-3">
+      <section id="clubs" className="scroll-mt-20 space-y-3">
         <h2 className="text-lg font-semibold tracking-tight">
           {t.pages.playerDetail.clubsSection}
         </h2>
