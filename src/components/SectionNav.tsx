@@ -121,7 +121,7 @@ export function SectionNav({ items, ariaLabel, mobileAriaLabel }: SectionNavProp
       {/* Desktop / tablet fixed vertical dotted rail */}
       <nav
         aria-label={ariaLabel}
-        className="group fixed top-1/2 right-2.5 z-30 hidden -translate-y-1/2 flex-col items-end md:flex xl:right-5"
+        className="group fixed top-1/2 right-2.5 z-30 hidden -translate-y-1/2 flex-col items-end md:flex xl:right-4"
       >
         <div className="relative flex flex-col items-end">
           <span

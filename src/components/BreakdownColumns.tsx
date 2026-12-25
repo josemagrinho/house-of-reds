@@ -388,6 +388,7 @@ function makeLostByOneItemColumns(t: Translations, includePlayer: boolean) {
     lostByOneItemHelper.display({
       id: 'match',
       header: t.columns.match,
+      meta: { wrap: true },
       cell: ({ row }) => {
         const r = row.original;
         return (
@@ -414,8 +415,9 @@ function makeLostByOneItemColumns(t: Translations, includePlayer: boolean) {
     }),
     lostByOneItemHelper.accessor('tipLabel', {
       header: t.columns.tip,
+      meta: { wrap: true },
       cell: (info) => (
-        <div className="flex items-center gap-1.5">
+        <div className="flex flex-wrap items-center gap-1.5">
           <span>{info.getValue()}</span>
           {info.row.original.note ? (
             <span className="rounded bg-muted px-1.5 py-0.5 text-xs font-medium">

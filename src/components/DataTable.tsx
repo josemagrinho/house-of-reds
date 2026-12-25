@@ -6,11 +6,21 @@ import {
   getSortedRowModel,
   useReactTable,
   type ColumnDef,
+  type RowData,
   type SortingState,
 } from '@tanstack/react-table';
 import { ArrowDown, ArrowUp, ArrowUpDown, ChevronLeft, ChevronRight, Search } from 'lucide-react';
 import { useT } from '@/i18n';
 import { cn } from '@/lib/utils';
+
+declare module '@tanstack/react-table' {
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  interface ColumnMeta<TData extends RowData, TValue> {
+    headerClassName?: string;
+    cellClassName?: string;
+    wrap?: boolean;
+  }
+}
 
 export interface DataTableProps<TData> {
   data: TData[];
@@ -20,6 +30,7 @@ export interface DataTableProps<TData> {
   searchable?: boolean;
   searchPlaceholder?: string;
   emptyMessage?: string;
+  compact?: boolean;
   className?: string;
 }
 
@@ -30,6 +41,7 @@ export function DataTable<TData>({
   searchable = false,
   searchPlaceholder,
   emptyMessage,
+  compact = false,
   className,
 }: DataTableProps<TData>) {
   const t = useT();
@@ -190,11 +202,16 @@ export function DataTable<TData>({
                   {headerGroup.headers.map((header) => {
                     const canSort = header.column.getCanSort();
                     const sorted = header.column.getIsSorted();
+                    const meta = header.column.columnDef.meta;
                     return (
                       <th
                         key={header.id}
                         scope="col"
-                        className="px-3 py-2.5 text-left text-xs font-semibold tracking-wide text-muted-foreground whitespace-nowrap uppercase"
+                        className={cn(
+                          compact ? 'px-2.5 py-2' : 'px-3 py-2.5',
+                          'text-left text-xs font-semibold tracking-wide text-muted-foreground whitespace-nowrap uppercase',
+                          meta?.headerClassName,
+                        )}
                       >
                         {header.isPlaceholder ? null : canSort ? (
                           <button
@@ -233,11 +250,22 @@ export function DataTable<TData>({
               ) : (
                 rows.map((row) => (
                   <tr key={row.id} className="transition-colors hover:bg-muted/30">
-                    {row.getVisibleCells().map((cell) => (
-                      <td key={cell.id} className="px-3 py-2.5 whitespace-nowrap tabular-nums">
-                        {flexRender(cell.column.columnDef.cell, cell.getContext())}
-                      </td>
-                    ))}
+                    {row.getVisibleCells().map((cell) => {
+                      const meta = cell.column.columnDef.meta;
+                      return (
+                        <td
+                          key={cell.id}
+                          className={cn(
+                            compact ? 'px-2.5 py-2' : 'px-3 py-2.5',
+                            meta?.wrap ? 'whitespace-normal' : 'whitespace-nowrap',
+                            'tabular-nums',
+                            meta?.cellClassName,
+                          )}
+                        >
+                          {flexRender(cell.column.columnDef.cell, cell.getContext())}
+                        </td>
+                      );
+                    })}
                   </tr>
                 ))
               )}

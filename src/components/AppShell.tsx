@@ -63,7 +63,7 @@ export function AppShell() {
       </a>
 
       <header className="sticky top-0 z-40 border-b bg-background/95 backdrop-blur supports-backdrop-filter:bg-background/80">
-        <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
+        <div className="mx-auto flex h-14 max-w-[1600px] items-center justify-between gap-4 px-4 sm:px-6 md:px-10 xl:px-12">
           <Link to="/" className="flex items-center gap-2 font-semibold tracking-tight">
             <span
               aria-hidden="true"
@@ -144,7 +144,10 @@ export function AppShell() {
         </div>
       </header>
 
-      <main id="main-content" className="mx-auto w-full max-w-6xl px-4 py-6 sm:px-6">
+      <main
+        id="main-content"
+        className="mx-auto w-full max-w-[1600px] px-4 py-6 sm:px-6 md:px-10 xl:px-12"
+      >
         <Outlet />
       </main>
     </div>

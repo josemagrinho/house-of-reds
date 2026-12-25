@@ -63,11 +63,13 @@ function getTipColumns(t: Translations) {
     tipHelper.accessor('multiple', { header: t.columns.multiple }),
     tipHelper.accessor('competition', {
       header: t.columns.competition,
+      meta: { wrap: true },
       cell: (info) => <span className="text-muted-foreground">{info.getValue() || '—'}</span>,
     }),
     tipHelper.display({
       id: 'match',
       header: t.columns.match,
+      meta: { wrap: true },
       cell: ({ row }) => {
         const r = row.original;
         if (!r.homeId || !r.awayId) return <span className="text-muted-foreground">—</span>;
@@ -94,8 +96,9 @@ function getTipColumns(t: Translations) {
     }),
     tipHelper.accessor('tipLabel', {
       header: t.columns.tip,
+      meta: { wrap: true },
       cell: (info) => (
-        <div className="flex items-center gap-1.5">
+        <div className="flex flex-wrap items-center gap-1.5">
           <span>{info.getValue()}</span>
           {info.row.original.note ? (
             <span className="rounded bg-muted px-1.5 py-0.5 text-xs font-medium">
@@ -418,7 +421,7 @@ export function PlayerDetailPage() {
 
       <section id="tips" className="scroll-mt-20 space-y-3">
         <h2 className="text-lg font-semibold tracking-tight">{t.pages.playerDetail.tipsSection}</h2>
-        <DataTable data={playerTips} columns={tipColumns} />
+        <DataTable data={playerTips} columns={tipColumns} compact />
       </section>
 
       <div id="markets" className="scroll-mt-20 grid gap-8 lg:grid-cols-2">
